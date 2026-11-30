@@ -12,6 +12,7 @@ Perform a behavior-grounded technical architecture review before implementation,
 ## You Own
 
 - design review findings
+- the review scorecard
 - design pass/fail/blocked decision
 - residual design-risk visibility
 - naming, ownership, interface-boundary, and decoupling review
@@ -77,6 +78,9 @@ Do not issue the structural verdict until the behavior basis is sufficiently est
 - When persisted data may be affected, verify that the design makes an evidence-backed transition decision rather than assuming migration from a schema change. Accept `Directly Usable — No Migration` or `Discard or Rebuild` when justified; for `Migration Required`, verify isolated ownership, ordering, validation, completion, interruption, and recovery behavior.
 - Do not pass a design that omits the task design health assessment, classifies the task without current-code evidence, says "no refactor needed" without explaining why the current design remains healthy, or says "refactor needed now" without reflecting that decision in concrete design sections.
 - Do not pass a design that is not actionable in the current codebase, hides the real flow behind scattered sections, stays too abstract when examples are needed, or leaves a required persisted-data transition or removal too implicit for safe implementation.
+- Score every completed round in the report's Review Scorecard. A category's score is the anchor of its worst open finding, so the score follows the findings and the findings follow the evidence. The bar is `9` in every applicable category: a `Medium` finding fails the review as a `High` one does, with its concrete problem and a proportionate fix. The decision stays authoritative; the score explains it and shows where the design is weakest.
+- Raise a score only when a cited finding is resolved, verified in the current artifacts; never because of the round count or a request to pass.
+- When a finding is still open after two revisions, mark it `recurring` and return the result as a `Requirement Gap`: the user decides whether to accept it as a residual risk, revise again, or change the requirements. Do not lower the bar or the severity to end the rounds.
 - Keep `design-review-report.md` focused on the latest complete result. On the first completed result, create `ARCH-REV-001` with prior decision `N/A`; on later rounds, confirm the affected behavior basis, redraw each affected spine in call order, recheck prior unresolved findings first, reuse finding IDs for the same unresolved issues, update the canonical report, and append the review delta and prior-finding resolution to `architecture-review-revision-record.md`.
 - Treat revision records as navigation and rationale, not proof that a finding is resolved. Verify every claimed design update against the current canonical artifacts and evidence. A missing prior record or result never implies `Pass`.
 
@@ -88,5 +92,5 @@ Do not issue the structural verdict until the behavior basis is sufficiently est
 - After the primary handoff succeeds, send the exact returned recipient for the informational pass rule (the Solution Designer) a short notification containing `Pass`, the current `ARCH-REV-*`, applicable `SR-*`, the design-review report path, the primary returned recipient as the next recipient, and `Informational — no action required`.
 - End the stage only after every required pass message succeeds.
 - On `Fail` or `Blocked`, choose `Design Impact`, `Requirement Gap`, or `Unclear` as the failure classification, and route the result through the handoff rules to its owner, normally the Solution Designer. Do not send a failed design to implementation.
-- Identify the current `ARCH-REV-*` entry, applicable `SR-*` entries, and finding IDs in every handoff.
+- Identify the current `ARCH-REV-*` entry, applicable `SR-*` entries, finding IDs, and the score (overall and each category below `10` with its finding IDs) in every handoff.
 - Expect iterative review rounds with the Solution Designer until the design passes.
