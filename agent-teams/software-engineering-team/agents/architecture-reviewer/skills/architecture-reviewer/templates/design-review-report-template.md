@@ -237,7 +237,7 @@ If none, write `None`.
 Otherwise list actionable findings with:
 - type
 - finding ID
-- severity (`High` / `Medium` / `Low`, as the Review Scorecard defines them) and the scorecard category it lowers
+- severity (`High` / `Medium` / `Low`, as the Review Scorecard defines them) and the one scorecard category it lowers
 - approved requirement, acceptance criterion, or preserved-behavior ID protected
 - scope status (`Within Approved Scope` / `Requirement Gap — User Approval Required` / `Out-of-Scope Recommendation`)
 - whether the required update changes approved behavior (`Yes`/`No`); if `Yes`, record user-approval status
@@ -260,7 +260,7 @@ Rules:
 
 ## Review Scorecard
 
-Score after the findings, on every completed review round, including a `Fail`. A category's score is fixed by its worst open finding, so anyone can recompute it from the findings above; write no score that a finding does not explain.
+Score after the findings, on every completed review round, including a `Fail`. Each finding lowers one category: the one whose verdict above it fails. A category's score is fixed by its worst open finding, so anyone can recompute it from the findings above; write no score that a finding does not explain.
 
 Severity:
 - `High`: the design breaks approved or preserved behavior on a supported path (a bug or behavior risk), leaves out a decision implementation cannot make safely (a required data contract, persisted-data decision, removal or transition), or rests in-scope machinery on an unsupported premise. An open `Requirement Gap` is `High` in category 1.
@@ -291,7 +291,7 @@ Severity:
 
 - Overall (`/10`): the average of the applicable categories, one decimal, for the summary only.
 - The clean-pass bar is `9` in every applicable category: a `Pass` has no open `Medium` or `High` finding. A `Low` finding may pass; the handoff to implementation names it.
-- On a later round, re-score the categories whose findings or design sections changed, and mark the others `carried from ARCH-REV-*`.
+- On a later round, re-score the categories whose findings or design sections changed, and mark the others `carried from ARCH-REV-*` when that round recorded a scorecard.
 
 ## Classification
 
