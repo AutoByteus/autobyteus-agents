@@ -21,7 +21,11 @@ Findings:
   foreign-path     a marker, or a path outside the allowed roots, in the subject's own tool calls
   resource         an out-of-memory, killed, crash, no-space or limit marker in a command's output or error, or in
                    the subject's own message (text it only read from a file is not scanned)
+  secret           something shaped like a provider key, an access token or a node credential, anywhere in a call, a
+                   result or a message; printed as its kind only, never its text
 
+Trace files that are symbolic links, or that resolve outside the folder given, are skipped: a sandbox writes its
+folders, so a link there can point anywhere on this computer.
 A path counts only when its first folder exists on this host, so URL paths such as /orders/1042 are not paths.
 Exit 0 when nothing is found, 1 when something is. Read each finding before calling the run affected: a resource
 line can be source text a command printed.
@@ -48,6 +52,12 @@ RESOURCE = re.compile(
     r"[Bb]rowser (?:has )?(?:crashed|disconnected)|Failed to launch (?:the )?browser|No space left on device|"
     r"\bENOSPC\b|[Dd]isk quota exceeded|Too many open files|\bEMFILE\b|Resource temporarily unavailable|"
     r"fork: retry")
+SECRETS = {  # kind -> shape; matches are reported by kind, never printed
+    "anthropic-key": r"sk-ant-[\w-]{20,}", "openai-key": r"sk-(?:proj-)?[A-Za-z0-9_-]{32,}", "xai-key": r"xai-[A-Za-z0-9]{32,}",
+    "google-key": r"AIza[\w-]{35}", "github-token": r"(?:ghp_|gho_|ghs_|github_pat_)[A-Za-z0-9_]{30,}",
+    "node-credential": r"\b(?:own|mra|mhub|mcpg)_[A-Za-z0-9_-]{20,}", "bearer": r"[Bb]earer\s+[A-Za-z0-9._~+/-]{24,}",
+}
+SECRET = re.compile("|".join(f"(?P<{k.replace('-', '_')}>{v})" for k, v in SECRETS.items()))
 
 
 def texts(value):
@@ -80,8 +90,11 @@ def trace_files(items):
     for item in items:
         p = Path(item)
         if p.is_dir():
-            yield from sorted(p.rglob("raw_traces*.jsonl"))
-        elif p.exists():
+            root = os.path.realpath(p)
+            for f in sorted(p.rglob("raw_traces*.jsonl")):
+                if not f.is_symlink() and os.path.realpath(f).startswith(root + os.sep):
+                    yield f
+        elif p.exists() and not p.is_symlink():
             yield p
 
 
@@ -130,9 +143,14 @@ def main():
         except (TypeError, ValueError):
             when = str(ts)
         findings.append({"kind": kind, "time_utc": when, "tool": r.get("tool_name"), "file": str(f), "line_no": n,
-                         "detail": detail, "text": line.strip()[:240], "command": command[:160]})
+                         "detail": detail, "text": SECRET.sub("(secret)", line.strip())[:240],
+                         "command": SECRET.sub("(secret)", command)[:160]})
 
     for f, n, r in records:
+        for field in ("tool_args", "tool_result", "tool_error", "content"):
+            for s in texts(r.get(field)):
+                for m in SECRET.finditer(s):
+                    add("secret", f, n, r, m.lastgroup.replace("_", "-"), "(not shown)")
         kind = r.get("trace_type")
         if kind == "tool_call":
             for s in texts(r.get("tool_args")):
@@ -164,7 +182,7 @@ def main():
             for m in RESOURCE.finditer(s):
                 add("resource", f, n, r, m.group(0).strip(), s[max(0, m.start() - 80):m.end() + 80])
 
-    counts = {k: sum(1 for x in findings if x["kind"] == k) for k in ("foreign-process", "foreign-path", "resource")}
+    counts = {k: sum(1 for x in findings if x["kind"] == k) for k in ("foreign-process", "foreign-path", "resource", "secret")}
     print(f"records: {len(records)}  tool calls: {len(calls)}  findings: {counts}")
     for x in findings:
         print(f"- {x['kind']} {x['time_utc']} {x['tool']}: {x['detail']}\n    {x['text']}")

@@ -6,10 +6,14 @@
     "run_bash",
     "search_memory",
     "get_handoff_rules",
-    "send_message_to"
+    "send_message_to",
+    "create_sandbox",
+    "run_in_sandbox",
+    "destroy_sandbox"
   ],
   "skillNames": [
     "agent-package-creation",
-    "agent-package-evaluation"
+    "agent-package-evaluation",
+    "autobyteus-sandboxes"
   ]
 }
