@@ -197,8 +197,9 @@ specialist depends on the delivered result and evidence, not the producer's
 implementation details.
 
 For Creator-produced package results, the Creator's
-[result and handoff contract](../agents/agent-package-creator/skills/agent-package-creation/references/result-and-handoff-contract.md)
-owns result fields, classification, and routing. Other specialists' skills own
+[result template](../agents/agent-package-creator/skills/agent-package-creation/templates/agent-package-result-template.md)
+owns the result's fields, and its skill's step 5 the classification; routing follows
+[principles §6](../agents/agent-package-creator/skills/agent-package-creation/references/package-design-principles.md#6-design-team-coordination-and-routing). Other specialists' skills own
 their own result fields. This guide covers the shared packaging convention.
 
 Treat communication as email with attachments: `send_message_to` carries a

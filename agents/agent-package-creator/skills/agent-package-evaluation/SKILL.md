@@ -53,13 +53,6 @@ Add criteria for a later run before that run, and never rewrite earlier ones to 
 
 ## 5. Record the evaluation
 
-Copy the outputs out of temporary folders, then write one evaluation report per evaluation, next to the criteria, from [the report template](templates/evaluation-report-template.md). Every evaluation ends with it, whether it was asked for on its own or is part of a change; the report, not a chat message, carries the verdict:
-
-- the runs: package commit, instance, model, date, and the request; each instance's isolation (private process list or shared host), the memory peak of a heavy subject, and each run's transcript scan;
-- what the user of the output would notice, reading it whole;
-- each criterion's result, with the evidence and where it was observed;
-- the old against the new;
-- the defects left, and what the result says about generalization;
-- the verdict: **better**, **no difference** (the change adds nothing), or **worse, inconclusive, or could not run**; for a package evaluated on its own, how far its user can rely on it. For a change, `agent-package-creation` step 5 decides from it whether to merge or ask the user.
+Copy the outputs out of temporary folders, then write one evaluation report per evaluation, next to the criteria, from [the report template](templates/evaluation-report-template.md). Every evaluation ends with it, whether it was asked for on its own or is part of a change; the report, not a chat message, carries the verdict. For a change, `agent-package-creation` step 5 decides from the verdict whether to merge or ask the user.
 
 Give the user the report's path. The result of a change links its evaluation report. Then clean up as [live-checks.md](references/live-checks.md) describes. When a fix follows the evaluation, evaluate again on the final text.
