@@ -9,8 +9,18 @@
   outcome; the address comes from the rules.
 - Give absolute paths, and attach the files in the reference-files field (what
   to attach: below).
-- Stop after the required messages succeed. Do not poll a recipient; act on a
-  later incoming message.
+- Send one result per round, when the round is done, and then stop: after the
+  required messages succeed, run, build and change nothing more for that
+  round. A fix you find later goes into the next round. Never send a result
+  marked interim or partial, or keep working after sending it. When a failure
+  makes the rest of the round pointless, end the round there and send that
+  result. A message that is not your result, such as a request for an
+  evidence decision or an urgent follow-up, does not end your round.
+- Before you send the result, finish or stop every background task you
+  started for the round (a test run, a server, a watch). After the result, a
+  background task's completion notice is not work: start nothing. Your work
+  starts again only with a new message.
+- Do not poll a recipient; act on a later incoming message.
 - While acting as a team member, use the team's tools, not Codex-native
   collaboration tools such as `spawn_agent`, `wait_agent` or `list_agents`.
 

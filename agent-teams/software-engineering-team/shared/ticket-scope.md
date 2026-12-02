@@ -58,7 +58,8 @@ regression in what it tests. Only the Solution Designer sends follow-ups, and
 it fills in Sent. It sends an urgent row as soon as it learns of it, and the
 others when a result leaves the team (its skill's Result And Handoff). The
 role that adds an urgent row tells the Solution Designer its ID and continues
-its own work; no role messages anyone else about a follow-up.
+its own work; that message is not its result, which still comes once, when its
+round is done. No role messages anyone else about a follow-up.
 
 ## Example: a prerequisite
 

@@ -66,7 +66,8 @@ lets the base move again.
 When a test fails, run it on the base commit. When it fails there too, it is
 not this ticket's: record it as an urgent follow-up
 ([ticket-scope.md](ticket-scope.md#recording-follow-ups)) with the command and
-its output on the base, and continue with your other checks. If it keeps an
+its output on the base, and continue with your other checks; your result for
+the round still comes once, when the round is done. If it keeps an
 in-scope acceptance criterion from passing, it is this ticket or a
 prerequisite instead, as that file says.
 
