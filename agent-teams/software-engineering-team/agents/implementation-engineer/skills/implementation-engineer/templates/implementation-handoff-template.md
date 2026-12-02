@@ -100,6 +100,8 @@ The implementation-scoped checks you ran, such as build, typecheck, unit tests, 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | IMP-01 | <exact command> |  | <OS, runtime> | <paths or modules> |  |  |  | <the key line quoted exactly, or the count> |
 
+- Base merged this round: `No` / the rerun plan ([reusing-test-results.md](../references/reusing-test-results.md#after-a-merge-or-rebase-of-the-base)): merged commit, commit validated before it, what each group reran (check IDs above), what stands
+
 - Not run, and why (left to API/E2E, gated, needs a live system): `None` / list
 
 ## Frontend Rendered-Result Check (When Applicable)

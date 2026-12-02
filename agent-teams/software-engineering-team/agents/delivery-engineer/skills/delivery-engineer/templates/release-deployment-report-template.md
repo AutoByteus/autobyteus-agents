@@ -27,9 +27,8 @@ Write this artifact to a canonical file path in the assigned task workspace befo
 - Local checkpoint commit result: `Completed` / `Not needed` / `Blocked`
 - Integration method: `Merge` / `Rebase` / `Already current`
 - Integration result: `Completed` / `Blocked`
-- Post-integration executable checks rerun: `Yes` / `No`
+- Rerun plan for the integrated base commits: `Not needed — already current` / the plan ([reusing-test-results.md](../references/reusing-test-results.md#after-a-merge-or-rebase-of-the-base)): what each group reran, with commands and results, and what stands
 - Post-integration verification result: `Passed` / `Blocked`
-- No-rerun rationale (only if no new base commits were integrated):
 - Delivery edits started only after integrated state was current: `Yes` / `No`
 - Handoff state current with latest tracked remote base: `Yes` / `No`
 - Blocker (if applicable):
@@ -37,7 +36,7 @@ Write this artifact to a canonical file path in the assigned task workspace befo
 ## Verification
 
 - Evidence judged: `Sufficient` / `Insufficient`
-- Evidence relied on (the execution report's proof and cases, confidence, integrated-state rerun):
+- Evidence relied on (the execution report's proof and cases, confidence, the integrated-state rerun plan):
 
 | Acceptance-Criteria ID | Cases And Files Checked | What You Saw | Judgement (`Proven`/`Not Proven`/`User Check`/`Accepted Risk (DEC-*)`) |
 | --- | --- | --- | --- |

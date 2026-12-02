@@ -12,6 +12,7 @@ Omit a section marked `(When Applicable)` when it does not apply. For any other 
 - Test progress log (when used):
 - Round and trigger:
 - Prior round reviewed:
+- Base merged since the prior round: `No` / the rerun plan used (where it is recorded, or written here when you made it) and the cases it reran
 - Deviations from the investigation's plan, and why: `None` / list
 - Evidence folder (absolute path; the handoff message gives the commit that holds it):
 
