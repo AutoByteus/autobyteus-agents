@@ -438,7 +438,8 @@ the requirements doc's "Requested by": for each, what is wrong and where, the
 evidence, why it is outside this ticket and a suggested Task description, urgent
 rows first, with the file attached. Make it part of the result when the result
 goes there. Then fill in Sent. When the user asked you directly, put them in
-your result to the user.
+your result to the user. When a role tells you of an urgent row, send that row
+the same way at once and fill in its Sent; the ticket continues meanwhile.
 
 Every result carries the stable package identifier, current SR entry when one
 exists, absolute artifact paths, approval state, scope, workspace/base/finalization

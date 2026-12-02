@@ -9,7 +9,7 @@ This file defines them; each role's skill says how it acts on them.
 | --- | --- | --- | --- |
 | **This ticket** | It is an inherent part of the ticket: the change introduced it (including a design problem in the code the change adds); it is a problem in the functionality the ticket changes, without which an in-scope acceptance criterion or preserved behavior fails; the design spec already places it in this change, such as a refactor its design-health assessment requires; or a team rule makes it part of every change, such as dead code in touched files (Core Principle 7, No Dead Code, in the team's design principles) or a file the change takes over or grows past the size limit, or a missing project document the team creates, or the local check for a problem a later stage caught (both in the team's `project-documents.md`). | Fixed in this ticket through the normal route. | As found. |
 | **Prerequisite** | It blocks the ticket: the ticket's goal cannot be reached, or cannot be reached safely, until it is fixed. **And** it belongs to other functionality, outside the ticket's scope. Its size does not decide this. | Its own Task, done first; this ticket waits for it. | As soon as the investigation shows it, not at the end of the ticket. |
-| **Follow-up** | Everything the ticket delivers works without it, as with a pre-existing bug or design problem in surrounding code, even code the change touches. When the ticket works and you are unsure, prefer a follow-up: it keeps the ticket small and loses nothing. | Added with its evidence to the ticket's `follow-ups.md` (Recording follow-ups below); the Solution Designer sends them when the ticket leaves the team. | As found. |
+| **Follow-up** | Everything the ticket delivers works without it, as with a pre-existing bug or design problem in surrounding code, even code the change touches. When the ticket works and you are unsure, prefer a follow-up: it keeps the ticket small and loses nothing. | Added with its evidence to the ticket's `follow-ups.md` (Recording follow-ups below); the Solution Designer sends them when the ticket leaves the team, an urgent one at once. | As found. |
 | **Requirement Gap** | Fixing it would need behavior the requirements do not approve. | Back to the Solution Designer, which asks the user. | As found. |
 
 ## The prerequisite test
@@ -52,10 +52,13 @@ of describing the problem again. Commit it with your other documents.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | FU-001 |  |  |  |  |  |  |  |
 
-Number rows in order. Mark a security or data-loss risk urgent. Only the
-Solution Designer sends follow-ups, when a result leaves the team (its skill's
-Result And Handoff), and it fills in Sent; no other role messages anyone about
-a follow-up.
+Number rows in order. Mark urgent a security or data-loss risk, and a test
+that also fails on the base commit: while it is red, it hides the next
+regression in what it tests. Only the Solution Designer sends follow-ups, and
+it fills in Sent. It sends an urgent row as soon as it learns of it, and the
+others when a result leaves the team (its skill's Result And Handoff). The
+role that adds an urgent row tells the Solution Designer its ID and continues
+its own work; no role messages anyone else about a follow-up.
 
 ## Example: a prerequisite
 

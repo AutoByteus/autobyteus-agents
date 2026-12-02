@@ -101,7 +101,7 @@ Test the product the way its real users and real system events use it.
 - Classify affected surfaces explicitly, such as domain/backend logic, API/transport, frontend component, browser integration, authentication/session, web-equivalent desktop renderer, desktop shell, process lifecycle, persisted-data transition, worker/queue, distributed coordination, or external integration.
 - Treat existing tests as evidence, not authority. A test's existence does not prove that its assertion still represents approved behavior.
 - Before planning cases, read the results already recorded: the implementation handoff's Checks Run, and on a later round your own earlier Cases. Reuse a result instead of repeating it when both hold:
-  - it ran on the commit you validate, or the files changed since then (`git diff --name-only <its commit> <yours>`) do not touch the code it exercises;
+  - it ran on the commit you validate, or the files changed since then (`git diff --name-only <its commit> <yours>`) do not touch the code it exercises; after a merge of the base, the merge's rerun plan decides, not that diff ([reusing-test-results.md](references/reusing-test-results.md)): use the plan already recorded, or make it when you merged or none was recorded;
   - its evidence lets you judge it: a header, and the line to look for.
 
   Plan a reused implementation check as a case of kind `Reused` that names its check ID and why it still holds; keep a reused earlier case of your own under its ID and say in Notes why it still holds. Rerun it when the code it exercises changed, its result is unclear, or its evidence is not enough. A reused result counts like your own repository evidence: it adds to confidence on the same terms, a mocked test still proves only what it exercises, and you still run what it does not cover and what realistic-system validation needs.
@@ -114,7 +114,7 @@ Test the product the way its real users and real system events use it.
 
 ## Repository Coverage Execution Rules
 
-- Execute the smallest directly relevant valid checks first, then the broader affected suites needed to detect integration or regression failures. Follow the project's documented command order when it defines one.
+- Execute the smallest directly relevant valid checks first, then the broader suites the change reaches, at the layers the testing guideline requires for that kind of change. Run a whole suite only where the guideline places it ([reusing-test-results.md](references/reusing-test-results.md#whole-suites)). Follow the project's documented command order when it defines one.
 - Distinguish the evidence provided by unit, integration, API, repository-resident browser E2E, contract, lifecycle, and other suites. A passing mocked test does not prove a boundary the mock bypasses.
 - Record each case's exact command, working directory and important configuration in its Cases row, with its environment, result and evidence.
 - If new evidence changes a test-validity or coverage decision, update the investigation before continuing.

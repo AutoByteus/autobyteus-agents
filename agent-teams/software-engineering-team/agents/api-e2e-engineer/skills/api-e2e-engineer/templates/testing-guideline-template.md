@@ -48,10 +48,19 @@ to get an isolated one (a test-owned database, a test vault, an isolated app
 instance); how credentials reach a test without being committed; and what must
 never be a test target, such as the user's own data or a production system.
 
+## After A Merge And Whole Suites
+
+What reruns where two changes meet, as the team's reuse rule defines it: the
+cheap whole-tree checks to run after every merge (typecheck, build, generated
+code), the shared foundations whose change reruns the checks that rely on
+them, and where whole suites run (for which changes, at which stage, or once
+per release candidate).
+
 ## Rules
 
 Rules every test run in this project follows, such as testing a build of the
-current source rather than an installed copy, or stopping what you started.
+current source rather than an installed copy, stopping what you started, or
+the limits on parallel workers and heavy runs on a shared machine.
 
 ## Evidence
 

@@ -74,7 +74,9 @@ and the design spec's Change Scope. [shared/ticket-scope.md](shared/ticket-scope
 says whether a problem found is part of this ticket, a prerequisite (its own
 Task first, which the Solution Designer asks the delegating agent to create), or
 a follow-up, recorded in the ticket's `follow-ups.md` and sent by the Solution
-Designer when the ticket leaves the team.
+Designer when the ticket leaves the team, an urgent one at once. The roles that
+run tests reuse each other's recorded results and, after a merge, rerun only
+where the two sides meet ([shared/reusing-test-results.md](shared/reusing-test-results.md)).
 
 ## Project Documents
 
