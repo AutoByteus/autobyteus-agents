@@ -3,14 +3,18 @@
 setup exchange. Writes it to OUT (mode 0600) and never prints it."""
 import json, os, socket, sys, urllib.request
 data_dir, port, out = sys.argv[1], sys.argv[2], sys.argv[3]
-s = socket.socket(socket.AF_UNIX); s.connect(os.path.join(data_dir, "server-data", "node-access", "local-control.sock"))
-s.sendall(b"setup-code\n"); buf = b""
-while True:
-    c = s.recv(4096)
-    if not c: break
-    buf += c
-code = json.loads(buf.decode().strip())
-code = code.get("setupCode") or code.get("result", {}).get("setupCode")
+def ask(request):
+    s = socket.socket(socket.AF_UNIX); s.connect(os.path.join(data_dir, "server-data", "node-access", "local-control.sock"))
+    s.sendall(request + b"\n"); buf = b""
+    while True:
+        c = s.recv(4096)
+        if not c: break
+        buf += c
+    return json.loads(buf.decode().strip())
+# Nodes from 1.5.15-beta.7 answer "access-code" (an access code's parts, setupCode among them); older ones "setup-code".
+reply = ask(b"access-code")
+if reply.get("error") == "UNKNOWN_REQUEST": reply = ask(b"setup-code")
+code = reply.get("setupCode") or reply.get("result", {}).get("setupCode")
 req = urllib.request.Request(f"http://127.0.0.1:{port}/rest/node-access/setup-exchanges",
     data=json.dumps({"setupCode": code, "desktopName": "creator-eval"}).encode(), headers={"Content-Type": "application/json"})
 issued = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())
