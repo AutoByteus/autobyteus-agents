@@ -6,9 +6,9 @@ The latest `design-review-report.md` remains authoritative. Record only the init
 
 ## Revision Index
 
-| Revision ID | Review Round / Trigger | Related Solution Revision IDs | Prior Decision | Current Decision | Affected Finding IDs |
-| --- | --- | --- | --- | --- | --- |
-| ARCH-REV-001 |  |  | N/A |  |  |
+| Revision ID | Review Round / Trigger | Related Solution Revision IDs | Prior Decision | Current Decision | Score (overall; lowest category) | Affected Finding IDs |
+| --- | --- | --- | --- | --- | --- | --- |
+| ARCH-REV-001 |  |  | N/A |  |  |  |
 
 ## Revision Entries
 
@@ -32,6 +32,7 @@ If no prior finding applies to this review revision, write `None`.
 
 - New or remaining finding IDs:
 - Material classification changes:
+- Score change and the resolved or new findings behind it:
 - Recommended recipient:
 - Remaining risks or uncertainty:
 

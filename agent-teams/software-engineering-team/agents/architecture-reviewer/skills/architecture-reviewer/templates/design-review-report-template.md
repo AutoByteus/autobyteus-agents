@@ -237,7 +237,7 @@ If none, write `None`.
 Otherwise list actionable findings with:
 - type
 - finding ID
-- severity
+- severity (`High` / `Medium` / `Low`, as the Review Scorecard defines them) and the one scorecard category it lowers
 - approved requirement, acceptance criterion, or preserved-behavior ID protected
 - scope status (`Within Approved Scope` / `Requirement Gap — User Approval Required` / `Out-of-Scope Recommendation`)
 - whether the required update changes approved behavior (`Yes`/`No`); if `Yes`, record user-approval status
@@ -258,6 +258,41 @@ Rules:
 - Create a new finding ID only for newly discovered issues.
 - After the initial result, mark resolved or obsolete earlier findings in the current `ARCH-REV-*` entry's prior-finding resolution table instead of silently dropping them.
 
+## Review Scorecard
+
+Score after the findings, on every completed review round, including a `Fail`. Each finding lowers one category: the one whose verdict above it fails. A category's score is fixed by its worst open finding, so anyone can recompute it from the findings above; write no score that a finding does not explain.
+
+Severity:
+- `High`: the design breaks approved or preserved behavior on a supported path (a bug or behavior risk), leaves out a decision implementation cannot make safely (a required data contract, persisted-data decision, removal or transition), or rests in-scope machinery on an unsupported premise. An open `Requirement Gap` is `High` in category 1.
+- `Medium`: a concrete problem the design causes that does not break behavior now but will cost later: one fact or decision with two owners, a coordination policy split across callers, a boundary bypass, an empty indirection (Principle 13), a hidden dependency that fails Principle 16's conditions, a resource that grows with no owner, a word with two meanings.
+- `Low`: a gap that changes neither what is built nor how it behaves: a missing example, an inconsistent name or statement in the design, a stale reference.
+- Not a finding, so it cannot lower a score: a structure you would prefer, a recorded deviation whose reason holds, a premise that is `Not Reachable` or unsupported, a follow-up outside this ticket.
+
+| Score | Worst open finding in the category |
+| --- | --- |
+| `10` | none |
+| `9` | `Low` only |
+| `8` | a `Medium` |
+| `7` | a `High` |
+| `6` or lower | the category's basis is missing or contradicted (a spine that cannot be drawn, a required data contract absent, a `Contradicted` behavior basis); say which |
+
+| # | Category | From the verdicts above (Principles) | Score | Open finding IDs |
+| --- | --- | --- | --- | --- |
+| 1 | `Behavior Basis And Product Reality` | Routing Classification, Behavior Basis, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 6) |  |  |
+| 2 | `Data Contract And Persisted-Data Transition` | Data Contract, Persisted-Data Transition (17, 5); `N/A` when no stored or exchanged shape changes |  |  |
+| 3 | `Data-Flow Spine Inventory and Clarity` | Spine Inventory (2, 4) |  |  |
+| 4 | `Ownership Clarity and Boundary Encapsulation` | Boundary Encapsulation, Dependency Direction, Subsystem Allocation (3, 9, 13, 16) |  |  |
+| 5 | `API / Interface / Query / Command Clarity` | Interface Boundary (10, 13) |  |  |
+| 6 | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` | Capability Reuse, Reusable Owned Structures, Shared Structure Tightness (4, 11, 15) |  |  |
+| 7 | `Separation of Concerns and File Placement` | File Responsibility, Placement (12) |  |  |
+| 8 | `No Backward-Compatibility / No Legacy Retention` | Legacy / Backward-Compatibility (8) |  |  |
+| 9 | `Cleanup Completeness` | Removal / Decommission, dead code included (7, 8) |  |  |
+| 10 | `Design Actionability` | Task Design Health, Change / Refactor Safety, Example Adequacy (14) |  |  |
+
+- Overall (`/10`): the average of the applicable categories, one decimal, for the summary only.
+- The clean-pass bar is `9` in every applicable category: a `Pass` has no open `Medium` or `High` finding. A `Low` finding may pass; the handoff to implementation names it.
+- On a later round, re-score the categories whose findings or design sections changed, and mark the others `carried from ARCH-REV-*` when that round recorded a scorecard.
+
 ## Classification
 
 - `Design Impact`: the design spec itself needs revision before implementation can proceed safely.
@@ -272,4 +307,5 @@ Rules:
 
 - Review Decision:
 - Material-Premise Gate (`Pass`/`Fail`/`Blocked`):
+- Score: overall `/10`; categories below `9` with their finding IDs:
 - Notes:
