@@ -22,45 +22,45 @@ Every file of the affected package, the containing Team or Org files, the shared
 
 ## 2. The map
 
-Built from the files above, before any judgement.
+Built from the files above. Fill the description columns first; then judge every row in its last columns by the principle named there (section 3 reads its levels 1 and 2 from them).
 
 ### Use cases
 
-Every use case the package serves, the request's case among them: what starts it, each role's step and the record it writes, in order, and where it stops or recovers.
+Every use case the package serves, the request's case among them (a first pass, a rework round, a retry, an exception): what starts it, each role's step and the record it writes, in order, and where it stops or recovers.
 
-| Use case | Trigger | Steps and records, in order | Stop or recovery |
-| --- | --- | --- | --- |
-| | | | |
+| Use case | Trigger | Steps and records, in order | Stop or recovery | Every result routed, every step has its tools? ([§4](../references/package-design-principles.md#4-apply-one-authoring-standard), level 1) | Does a step redo work a recorded result still covers? ([§2](../references/package-design-principles.md#2-design-responsibilities-before-files), reuse) |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
 ### Kinds of record
 
-Each kind of record the roles write or read, such as a result, a check, a decision, evidence or a follow-up.
+Each kind of record the roles write or read, such as a result, a check, a decision, evidence or a follow-up. Records of one kind written by several roles are one row.
 
-| Kind of record | Written by | Read by | Home (file, section) |
-| --- | --- | --- | --- |
-| | | | |
+| Kind of record | Written by | Read by | Homes (each file and section) | Read together by | One home? ([§2](../references/package-design-principles.md#2-design-responsibilities-before-files)) |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
 ### Rules and their owners
 
 Each rule the request concerns, with every file that states it.
 
-| Rule | Files that state it |
-| --- | --- |
-| | |
+| Rule | Files that state it | One owner, the others pointing to it? ([§3](../references/package-design-principles.md#3-give-each-rule-one-authoritative-file)) | Do the statements agree? ([§4](../references/package-design-principles.md#4-apply-one-authoring-standard), level 4) |
+| --- | --- | --- | --- |
+| | | | |
 
 ## 3. Quality check of the package as it is
 
-Ask each level's question of [principles §4](../references/package-design-principles.md#4-apply-one-authoring-standard) against the map. Write `Pass` with what was checked when nothing is found. Do not design yet.
+The levels of [principles §4](../references/package-design-principles.md#4-apply-one-authoring-standard). Levels 1 and 2 collect the map's verdict columns: a row that fails there fails its level. Levels 3 to 5 are judged from the files. Write `Pass` with what was checked when nothing is found. Do not design yet.
 
-| Level | Question | Result | Evidence (map row, file and line) |
-| --- | --- | --- | --- |
-| 1. The flow | Does every use case run from its trigger to a stop or a recovery, with a route for each result and the tools each step needs? | | |
-| 2. The nodes | Does each rule, fact and kind of record have one owner, in the smallest topology that can own the work? | | |
-| 3. The files | Does each file serve one reader at one moment, under a name that says what it holds? | | |
-| 4. Inside each file | Does the order follow the flow, and do the rules agree with each other? | | |
-| 5. The lines | Does each line change what the agent does? | | |
-| Detection checks | Which anti-patterns apply, and what did their checks find? | | |
-| Size | Lines per file now | | |
+| Level | Result | Evidence (map rows, file and line) |
+| --- | --- | --- |
+| 1. The flow (use cases: routed, tools, no step redoing what a recorded result covers) | | |
+| 2. The nodes (kinds of record: one home; rules: one owner; the smallest topology, §1) | | |
+| 3. The files | | |
+| 4. Inside each file (also the rules table: do statements agree) | | |
+| 5. The lines | | |
+| Detection checks (which anti-patterns apply, and what their checks found) | | |
+| Size (lines per file now) | | |
 
 ## 4. Cause
 

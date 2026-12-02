@@ -12,8 +12,8 @@ An analysis is written for `analyze` and before editing in `update`, its fields 
 | `operation` | `analyze` or `update`. |
 | `package_type`, `target_package`, `scope`, `request_reference` | As defined for the result. |
 | `files_read` | Every file of the affected package and the linked shared files, from a listing, with the commit read, how each was read, and what it currently owns. |
-| `map` | Use cases from trigger to stop, kinds of record with writer, readers and home, and the rules the request concerns with every file that states them. |
-| `quality_check` | Two passes. First on the package as it is, each level of principles §4 asked against the map, with the anti-pattern detection checks run and each file's size, before any design. Then with the design in it, with each changed file's size before and after. Each with result and evidence; `Pass` rows say what was checked. |
+| `map` | Use cases from trigger to stop, kinds of record with writer, readers and homes, and the rules the request concerns with every file that states them; each row judged in its verdict columns by the principle they name. |
+| `quality_check` | Two passes. First on the package as it is, before any design: levels 1 and 2 of principles §4 collected from the map's verdicts, levels 3 to 5 judged from the files, with the anti-pattern detection checks run and each file's size. Then with the design in it, with each changed file's size before and after. Each with result and evidence; `Pass` rows say what was checked. |
 | `cause` | The highest failing level, its owner and how it produces the reported problem; for a review, the question. |
 | `design` | The change that follows from the cause, the behavior it keeps intact (triggers, outputs, approvals, routes, safeguards), and the alternatives weighed, the request's own proposal among them. |
 | `findings` | Each defect, missing behavior, or risk with evidence (file and line or observed check), owning file, impact, and recommended change, ordered by level. |
