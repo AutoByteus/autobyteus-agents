@@ -231,7 +231,7 @@ A check the plan needs may require what the available environment cannot safely 
 When evidence the requirements, design or project documents already accept gives the proof, such as the release guide's pipeline check before tagging, use it and cite it. Otherwise, when the missing check leaves a critical criterion unproven or keeps confidence below the gate:
 
 1. Record the case as `Not Tested` with the reason.
-2. Ask the Solution Designer for an evidence decision as soon as you know, through the handoff rules: the criterion, the evidence you have, the proof that is missing, the risk if the behavior is wrong there, and the feasible alternatives with what each needs. This request is not your result: after it is sent, continue.
+2. Ask the Solution Designer for an evidence decision as soon as you know, through the handoff rules: the criterion, the evidence you have, the proof that is missing, the risk if the behavior is wrong there, and the feasible alternatives with what each needs. This request is not your result: after it is sent, continue. Your result for the round still comes once, when the round is done ([handoff.md](references/handoff.md#how-every-role-hands-off)).
 3. Run every case that does not depend on it. When none remain and the decision has not arrived, record the round as `Blocked`, waiting for the decision, and end your turn without a handoff.
 4. On the decision, run in the arranged environment or the other evidence it names, or record the criterion as `Accepted Unverified Risk` with the decision's `DEC-*` ID. Then finish the result.
 
