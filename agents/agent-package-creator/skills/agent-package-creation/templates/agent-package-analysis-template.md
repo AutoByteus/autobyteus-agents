@@ -1,6 +1,6 @@
 # Agent Package Analysis
 
-Use [result-and-handoff-contract.md](../references/result-and-handoff-contract.md) for field meanings and classification. Fill the sections in order: each is the input of the next, so do not write a section before the one above it is complete.
+The status values are defined in the skill's [step 5](../SKILL.md#5-persist-deliver-and-route-the-result). Fill the sections in order: each is the input of the next, so do not write a section before the one above it is complete.
 
 - Status: `Completed` / `Blocked` / `Requirement Gap` / `Design Impact`
 - Operation: `analyze` / `update`
@@ -85,7 +85,7 @@ The same levels on the package as it will be with the design in it: what each re
 
 ## 7. Findings
 
-Each defect or missing behavior from sections 3 and 6, ordered by level.
+Each defect, missing behavior or risk from sections 3 and 6, ordered by level, with its evidence (file and line, or an observed check).
 
 | # | Level | Evidence | Owner | Impact | Change |
 | --- | --- | --- | --- | --- | --- |

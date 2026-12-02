@@ -1,10 +1,10 @@
 # Agent Package Creation Result
 
-Use [result-and-handoff-contract.md](../references/result-and-handoff-contract.md) for field meanings and classification.
+The status values are defined in the skill's [step 5](../SKILL.md#5-persist-deliver-and-route-the-result).
 
 - Status: `Completed` / `Blocked` / `Requirement Gap` / `Design Impact`
 - Operation: `create` / `update`
-- Package type: `skill` / `agent` / `team` / `org`
+- Package type: `skill` / `agent` / `team` / `org` (the requested top-level target; nested definitions go under Changed paths)
 - Update intent: `new-package` / `<reason for update>`
 - Target package: `<name and absolute or repository-relative path>`
 - Scope included: `<what was in scope>`
@@ -17,8 +17,7 @@ Use [result-and-handoff-contract.md](../references/result-and-handoff-contract.m
 
 ## Ownership and design decisions
 
-- `<concern>`: `<canonical owner and boundary>`
-- `<concern>`: `<canonical owner and boundary>`
+- `<concern>`: `<canonical owner and boundary; for a skill, standalone or bundled>`
 
 ## Changed paths
 
