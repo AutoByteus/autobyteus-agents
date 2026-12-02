@@ -34,9 +34,9 @@ Every use case the package serves, the request's case among them (a first pass, 
 
 ### Kinds of record
 
-Each kind of record the roles write or read, such as a result, a check, a decision, evidence or a follow-up. Records of one kind written by several roles are one row.
+Each kind of record the roles write or read, such as a result, a check, a decision, evidence or a follow-up. Records of one kind written by several roles are one row, judged as one kind: one document per writer is several homes. Fill every column.
 
-| Kind of record | Written by | Read by | Homes (each file and section) | Read together by | One home? ([§2](../references/package-design-principles.md#2-design-responsibilities-before-files)) |
+| Kind of record | Written by | Read by | Homes (each file and section) | Read together by (who needs several writers' records at once, and for what step) | One home for the kind? ([§2](../references/package-design-principles.md#2-design-responsibilities-before-files): `Fail` when it has several homes and someone reads them together) |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
