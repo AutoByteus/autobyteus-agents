@@ -13,8 +13,8 @@ A review request file names:
 - the draft (file and revision, or the record and its question IDs) and its SHA-256;
 - what it is: the channel or form, the type (post, reply, article, script, answer), and the post or question it answers;
 - the standards: the user's voice or writing rules, the channel or form guide, the positioning or product facts;
-- the user's corrections file (rejected text, the user's words, approved text), with reviewer misses to read first;
-- the sources: the brief or source material, the post being answered, the earlier pieces the draft builds on;
+- the user's corrections file (the user's words, the sentences the user rejected and what replaced them), with reviewer misses to read first;
+- the sources: the brief or source material, the post being answered, the earlier pieces the draft builds on, and the documents behind statements about the product (its documentation, its agent definitions, the user's own explanations);
 - text the user wrote or approved word for word, and disputed findings from the last round.
 
 Read before the draft:
@@ -36,12 +36,14 @@ A paragraph on another topic is stitched on even when a bridge phrase joins it; 
 Then, sentence by sentence:
 - **Against the corrections:** does the sentence read like an approved text or like a rejected one? Name the closest correction.
 - **Against the standards:** which rule does it break (an opening, a closing, a claim, a format)? Name the fault kind.
-- **Facts:** find each claim about the user, the product, numbers and dates in the sources or the standards. A claim you cannot find is a finding, "fact without a source", whatever else is right.
-- **Words:** internal terms or jargon the reader would not know, wordy phrasing, a redundant tail, a sentence the user would not say.
+- **Facts:** find each claim about the user, numbers and dates in the sources or the standards. A claim you cannot find is a finding, "fact without a source", whatever else is right.
+- **The product:** each statement about what the product does or how its parts work (who does which step, in which order, what is supported, what exists) must match a source that describes it, not only one that mentions it. A statement that differs from that source is a finding, "wrong product statement"; one stated more strongly than the source ("always", "only", "impossible", "100%", "first") is "overclaiming". A brief or Task may carry internal detail (a deployment level, a build channel, a ticket name): that is a source for what is true, not a reason to tell readers.
+- **Words:** restate each phrase in plain words for a reader outside the team; a phrase you cannot restate, or one the user would ask "what do you mean?" about, is a finding. Also internal terms, wordy phrasing, a redundant tail, a sentence that does not follow from the one before, detail the reader does not need, and a sentence the user would not say.
+- **For readers:** a remark the user made to the author, the making of the piece, or a description of its own media does not belong in the text.
 
 Every finding names the sentence (quoted), the fault kind, the closest correction or rule, and a concrete fix: the plain sentence you would accept, built from the user's approved wording where it exists. A finding without a fix is not finished.
 
-Fault kinds: wrong angle, stitched texts, re-explains what earlier pieces said, not straightforward, wordy, redundant, abstract or meta, connector line, internal jargon, promotional, mirrors the source, person drift ("we", "I", "you" inconsistent with the standards), fact without a source, too thin, format (breaks the channel or form rules).
+Fault kinds: wrong angle, stitched texts, re-explains what earlier pieces said, not straightforward, unclear (cannot be restated plainly), does not follow, wordy, redundant, too detailed for the reader, abstract or meta, not for readers, connector line, internal jargon, tone (flattering, lecturing, selling, bragging), promotional, mirrors the source, person drift ("we", "I", "you" inconsistent with the standards), fact without a source, wrong product statement, overclaiming, too thin, format (breaks the channel or form rules).
 
 Text the user wrote or approved word for word is not judged for style; check it only for facts that contradict the sources.
 
@@ -52,7 +54,7 @@ Text the user wrote or approved word for word is not judged for style; check it 
 ## Output
 
 Write the review to the path the request names, from the [review template](templates/review-template.md): the findings, the scorecard and the verdict.
-- **Pass:** every criterion at 9.2 or above, and no fact without a source.
+- **Pass:** every criterion at 9.2 or above, no fact without a source and no wrong product statement.
 - **Send Back:** anything less. List what must change.
 
 Change nothing else: not the draft, not the user's files. Your fix is a suggestion in the review.

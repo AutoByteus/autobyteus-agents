@@ -23,7 +23,7 @@ Score each criterion from 1.0 to 10.0 with the reason and what holds it down. A 
 | 2 | One point, nothing re-explained that earlier pieces said | | |
 | 3 | Plain, straightforward sentences | | |
 | 4 | The user's voice and the channel's rules | | |
-| 5 | Facts with a source | | |
+| 5 | Facts and product statements match their sources | | |
 | 6 | Nothing extra | | |
 | 7 | Reads like the user's approved texts, not the rejected ones | | |
 
