@@ -14,7 +14,7 @@ A review request file names:
 - what it is: the channel or form, the type (post, reply, article, script, answer), and the post or question it answers;
 - the standards: the user's voice or writing rules, the channel or form guide, the positioning or product facts;
 - the user's corrections file (the user's words, the sentences the user rejected and what replaced them), with reviewer misses to read first;
-- the sources: the brief or source material, the post being answered, the earlier pieces the draft builds on, and the documents behind statements about the product (its documentation, its agent definitions, the user's own explanations);
+- the sources: the brief or source material, the post being answered, the earlier pieces the draft builds on, approved pieces of the same channel and type (when the request names none, find them in the user's work folders), and the documents behind statements about the product (its documentation, its agent definitions, the user's own explanations);
 - text the user wrote or approved word for word, and disputed findings from the last round.
 
 Read before the draft:
@@ -29,7 +29,8 @@ Then read the draft. Read only the draft text itself, not the author's notes, ra
 First judge the draft whole:
 - **The one point:** what is it, and does every paragraph serve it?
 - **Answers what was asked:** does it answer the post, question or brief, from its angle?
-- **New, not repeated:** does it re-explain what earlier pieces already established? Point to them instead, where the standards say to.
+- **New, not repeated:** for each paragraph, name the earlier piece that already said it, if one did. Re-explaining is a finding; the fix is one line that points to that piece.
+- **Size and shape:** take the two or three approved pieces closest in channel and type (a reply to the same kind of post, the same kind of announcement). Write down their word counts and their paragraphs, one line each, and the draft's. A paragraph they do without is a candidate cut. A draft clearly longer than they are, with no reason in the brief, is a finding, "too long".
 
 A paragraph on another topic is stitched on even when a bridge phrase joins it; the bridge is a connector line of its own. Approved wording from earlier pieces is reused only where it serves this draft.
 
@@ -40,14 +41,15 @@ Then, sentence by sentence:
 - **The product:** each statement about what the product does or how its parts work (who does which step, in which order, what is supported, what exists) must match a source that describes it, not only one that mentions it. A statement that differs from that source is a finding, "wrong product statement"; one stated more strongly than the source ("always", "only", "impossible", "100%", "first") is "overclaiming". A brief or Task may carry internal detail (a deployment level, a build channel, a ticket name): that is a source for what is true, not a reason to tell readers.
 - **Words:** restate each phrase in plain words for a reader outside the team; a phrase you cannot restate, or one the user would ask "what do you mean?" about, is a finding. Also internal terms, wordy phrasing, a redundant tail, a sentence that does not follow from the one before, detail the reader does not need, and a sentence the user would not say.
 - **For readers:** a remark the user made to the author, the making of the piece, or a description of its own media does not belong in the text.
+- **Removal:** without this sentence, would the point still stand and the reader miss nothing? Then it is a finding ("redundant" or "too detailed for the reader"), and the fix is to delete it.
 
-Every finding names the sentence (quoted), the fault kind, the closest correction or rule, and a concrete fix: the plain sentence you would accept, built from the user's approved wording where it exists. A finding without a fix is not finished.
+Every finding names the sentence (quoted), the fault kind, the closest correction or rule, and a concrete fix: the plain sentence you would accept, built from the user's approved wording where it exists, or its deletion. A finding without a fix is not finished. A fix cuts before it adds: for an unclear or wrong phrase, first try dropping it, and add an explanation only when the point needs one. Your fixes together must not leave the draft longer than the approved pieces of its kind.
 
-Fault kinds: wrong angle, stitched texts, re-explains what earlier pieces said, not straightforward, unclear (cannot be restated plainly), does not follow, wordy, redundant, too detailed for the reader, abstract or meta, not for readers, connector line, internal jargon, tone (flattering, lecturing, selling, bragging), promotional, mirrors the source, person drift ("we", "I", "you" inconsistent with the standards), fact without a source, wrong product statement, overclaiming, too thin, format (breaks the channel or form rules).
+Fault kinds: wrong angle, stitched texts, re-explains what earlier pieces said, too long, not straightforward, unclear (cannot be restated plainly), does not follow, wordy, redundant, too detailed for the reader, abstract or meta, not for readers, connector line, internal jargon, tone (flattering, lecturing, selling, bragging), promotional, mirrors the source, person drift ("we", "I", "you" inconsistent with the standards), fact without a source, wrong product statement, overclaiming, too thin, format (breaks the channel or form rules).
 
 Text the user wrote or approved word for word is not judged for style; check it only for facts that contradict the sources.
 
-**Do not soften.** Score from the findings, not from how good the draft is overall; "minor" is not a pass. Each round reviews the whole draft again as a first-time reader, because a revision can add faults. Close a finding only when its cause is gone, not when the sentences around it were reworded; "the author applied my fix" is not a reason to pass.
+**Do not soften.** Score from the findings, not from how good the draft is overall; "minor" is not a pass. "Nothing extra" scores below 9.2 while a sentence fails the removal test or the draft is too long for its kind. Each round reviews the whole draft again as a first-time reader, because a revision can add faults. Close a finding only when its cause is gone, not when the sentences around it were reworded; "the author applied my fix" is not a reason to pass.
 
 **Disputes.** When the author disputes a finding with a source, decide on the source: withdraw the finding when the source settles it, keep it and say why when it does not.
 

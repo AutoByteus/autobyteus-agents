@@ -3,6 +3,7 @@
 - Request: (absolute path), round
 - Draft reviewed: (absolute path), revision, SHA-256 (matches the request: yes / no)
 - Read first: reviewer misses, closest corrections (IDs), standards and sources read
+- Size and shape: the draft (words; its paragraphs, one line each) beside the closest approved pieces of its kind (path, words, paragraphs)
 - Verdict: `Pass` / `Send Back`
 
 ## Findings
