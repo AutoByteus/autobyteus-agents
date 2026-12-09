@@ -137,13 +137,16 @@ a requirement gap merely because the reviewer imagined the premise.
 
 ## Where The Weight Goes
 
-The architecture review scores the architecture itself, in six categories: use
-cases, data contract, data-flow spines, ownership, dependencies and interfaces,
-and decisions complete. The scorecard is this review's own; the code review
-scores code with different categories. Its pass bar, `9.5` in every applicable
-category, is the team's highest. In these categories any real problem in the
-architecture is at least `Medium` and fails the review; only a problem in how
-the design is written can be `Low` (the report's Review Scorecard).
+The architecture review scores the architecture itself, in eleven categories,
+one for each concrete criterion of the design path: use cases, data contract,
+data-flow spines, boundary encapsulation, ownership overlap and reuse,
+dependency graph, interfaces, shared structures, owner-to-file mapping,
+removal and legacy, and the design walk. The scorecard is this review's own;
+the code review scores code with different categories. Its pass bar, `9.5` in
+every applicable category, is the team's highest. In these categories any real
+problem in the architecture is at least `Medium` and fails the review; only a
+problem in how the design is written can be `Low` (the report's Review
+Scorecard).
 
 Within them, spend most of the review on ownership and dependencies, with code
 evidence, because a mistake there costs most to undo once code is built on it:
