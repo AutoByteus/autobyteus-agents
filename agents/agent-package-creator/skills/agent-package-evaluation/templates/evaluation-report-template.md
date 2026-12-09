@@ -11,9 +11,9 @@
 
 ## Runs
 
-| Run | Text (old/new) | Request | Model | Sandbox or instance | Isolation and scan | Output |
+| Run | Text (old/new) | Request | Model | Computer or instance | Isolation and scan | Output |
 | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | `<own process list (sandbox) or shared host (instance); memory peak of a heavy subject; scan: clean, or each finding and what was done>` | `<path>` |
+| | | | | | `<own process list (computer) or shared host (instance); memory peak of a heavy subject; scan: clean, or each finding and what was done>` | `<path>` |
 
 ## Read as its user
 
