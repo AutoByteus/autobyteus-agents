@@ -159,8 +159,9 @@ evidence, because a mistake there costs most to undo once code is built on it:
 - **Dependencies.** Dependencies are where an architecture commonly breaks,
   and the planned graph is the part of the design a static check can verify
   after implementation. So it must be explicit: each edge named by owner and
-  path, used by a spine step, and each dependency static imports do not show
-  declared. Check it against the module graph of the current code for the
+  path, used by a spine step. Each dependency is one static imports show,
+  in its explicit form where one fits; the rare one they cannot show is
+  declared with its typed contract and why no explicit form fits. Check it against the module graph of the current code for the
   common dependency breaks, and trace each break to its ownership cause, as
   step 3 of the Review Sequence describes (Principles 11, 13).
 - **Completeness.** No use case in the area is missing from the design, and no

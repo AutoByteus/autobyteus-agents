@@ -290,7 +290,11 @@ List the planned dependency graph of the area ([Principle 11](../references/desi
 | --- | --- | --- | --- |
 |  |  |  |  |
 
-Declare each dependency that static imports do not show, with where it is wired: an event subscription, a registration or injection by name, a route or plugin registration, reflection. Write `None` when there is none.
+Each dependency should be one static imports show; give events, injection and data access their explicit forms ([Principle 13](../references/design-principles.md#13-visible-dependencies-one-composition-root)). List each dependency that static imports still do not show, which should be rare: a plugin loaded at runtime, a call or event between processes, a framework callback. Write `None` when there is none.
+
+| Dependency (From → To) | Kind (Runtime Plugin, Between Processes, Framework Callback, Other) | Typed Contract Both Sides Import (Owner: Path) | Where It Is Declared And Wired (Manifest, Service Contract, Composition Root: Path) | Why No Explicit Form Fits |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
 Make boundary-bypass rules explicit when one public boundary is supposed to encapsulate a lower-level concern.
 State how each owner this change adds or touches receives its collaborators (constructor or call argument, from the composition root), and list each process-wide binding, registry, or singleton, and each collaborator connected after construction, that the design adds or uses to reach an owner, with why Principle 13's conditions hold (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership), or `None` (Principle 13).
