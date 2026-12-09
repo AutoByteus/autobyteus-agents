@@ -70,7 +70,7 @@ For API/E2E failure-origin review:
 - Use it as the canonical design authority for source and structural review.
 - The `references/` files are symbolic links into the team's `shared/` folder; a listing such as `find -type f` skips them, so open each by its path.
 - Consult [design-examples.md](references/design-examples.md) only when a concrete example is needed to judge the implementation, its alignment with the reviewed design, or a finding's scope.
-- When a prospective finding or score rationale depends on an assumed production, failure, or lifecycle scenario, consult [Example 7](references/design-examples.md#example-7-rejecting-an-unreachable-edge-case-during-technical-review) before finalizing it.
+- When a prospective finding or score rationale depends on an assumed production, failure, or lifecycle scenario, consult [Example 2](references/design-examples.md#example-2-rejecting-an-unreachable-edge-case-during-technical-review) before finalizing it.
 - For the later entry points, reread only the requirements, design, changed tests, relevant source paths, and prior findings needed for the bounded review.
 - For test-code review and failure-origin review, also read the project's testing guideline(s) that the coverage investigation records, including one the API/E2E engineer created for this project. Apply this skill's general test-review rules and respect the project's testing rules as well. When the two conflict, follow this skill and record the conflict; record a guideline rule that no longer matches the repository as a discrepancy.
 
@@ -107,7 +107,7 @@ For API/E2E failure-origin review:
 5. Collect technical observations and apply the structural and design checks
    from macro structure toward detail: data-flow spine, ownership and
    boundaries (including a second owner the change adds for a fact, rule or
-   state that already has one: Principle 18), interfaces and dependencies, then subsystem, file-responsibility,
+   state that already has one: Principle 10), interfaces and dependencies, then subsystem, file-responsibility,
    local source, test-readiness, legacy, and cleanup checks. Observations remain
    provisional until they pass the Candidate Finding And Mechanism Gate below.
 6. Apply the Candidate Finding And Mechanism Gate to every observation that
@@ -142,7 +142,7 @@ requirements or architecture basis is corrected by its owner.
 
 The upstream requirements or design package should provide the supported
 scenario basis for each behavior under review. Judge it with
-[Core Principle 6](references/design-principles.md#6-supported-product-scenario-and-reachability-gate),
+[Core Principle 2](references/design-principles.md#2-supported-product-scenario-and-reachability-gate),
 which defines the scenario classes, the complete scenario witness, and the
 independent-origin rule. Record any missing or reclassified basis in the
 canonical code-review report.

@@ -73,7 +73,7 @@ upstream behavior narrative.
 
 - Backward-compatibility mechanisms introduced: `None` / `List + redesign required`
 - Legacy old-behavior retained in scope: `No` / `Yes (blocked)`
-- Dead code in the touched files and modules removed (Core Principle 7): `Yes` / `No (blocked)`
+- Dead code in the touched files and modules removed (Core Principle 17): `Yes` / `No (blocked)`
 - Dead code found elsewhere, added to `follow-ups.md`: <FU IDs, or None>
 - Shared structures remain tight (no one-for-all base or overlapping parallel shapes introduced): `Yes` / `No (blocked)`
 - Canonical shared design guidance was reapplied during implementation, and file-level design weaknesses were routed upstream when needed: `Yes` / `No (blocked)`

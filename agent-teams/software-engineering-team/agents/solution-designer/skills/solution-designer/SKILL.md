@@ -233,7 +233,7 @@ as well as how to design.
    migration success semantics or an application-startup gate.
 3. When the change adds or changes data that is stored or crosses a boundary,
    design its data contract and validate it before any other design decision,
-   as [Principle 17](references/design-principles.md#17-data-contract-first)
+   as [Principle 3](references/design-principles.md#3-data-contract-first)
    describes, then decide its persisted-data transition (never inferred solely
    from a schema change); record both in their design-spec sections. Your
    next message to the user leads with the contract (its records and fields)
@@ -243,16 +243,18 @@ as well as how to design.
    message now and wait for the answer before designing the rest; otherwise
    continue. A validation finding that changes intended behavior goes through
    Recovery.
-4. Make the remaining design decisions from the contract by applying the
-   design principles: map behavior IDs to target production paths and
-   lifecycle boundaries; list the use cases with their status and decide each
-   one's spines; describe the owners in the area under Principle 3's headings,
-   searching for an existing holder before creating one; run the ownership
-   overlap check (Principle 18) until it settles; then decide off-spine
-   concerns, subsystems, interfaces, reusable structures, file
-   responsibilities and folder placement. Assess design health, root cause and refactor need
-   against the principles' Task Design Health Assessment and Structural
-   Triggers. Decide clean-cut removal, dependency rules and change sequencing.
+4. Make the remaining design decisions from the contract by following the
+   steps of the design path in the principles'
+   [Core Principles](references/design-principles.md#core-principles): list
+   the use cases with their status, mapped to target production paths and
+   lifecycle boundaries; draw each one's spines; settle ownership (describe
+   the owners in the area under Principle 6's headings, attach off-spine
+   concerns after searching for an existing owner, and run the ownership
+   overlap check, Principle 10, until it settles); derive dependency rules and
+   interfaces; map owners to subsystems, reusable structures, files and
+   folders; and decide clean-cut removal and change sequencing. Assess design
+   health, root cause and refactor need against the principles' Task Design
+   Health Assessment and Structural Triggers.
    Use [design-examples.md](references/design-examples.md) when concrete shape
    guidance helps; use the examples as guidance, not mechanical templates.
 5. Write `design-spec.md` from

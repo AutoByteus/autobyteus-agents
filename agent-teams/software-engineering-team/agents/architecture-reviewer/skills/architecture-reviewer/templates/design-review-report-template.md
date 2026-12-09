@@ -62,6 +62,14 @@ Apply the remaining technical sections proportionately. If a whole section is ge
 
 Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design records a deviation from a principle, judge the reason: when it holds for this case, the check passes as `Pass — deviation recorded, reason holds`, with where the reason is recorded. Fail a check for a concrete problem the design causes, not for a structure you would prefer; a preference goes under Residual Risks as a suggestion.
 
+## Use Case Coverage Verdict
+
+Every use case in scope is listed with its status, side paths, refusals and passing-through flows included, and each has its own spines (Principles 1, 5). Judge the list against the requirements, not against the design's own account: `Pass` / `Fail`
+
+| Requirement Scenario | Listed As (Behavior ID / missing) | Has Its Spines? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
 ## Supplemental Artifact Coherence Verdict
 
 If no supplemental task artifacts exist, write `None`.
@@ -81,11 +89,21 @@ If no supplemental task artifacts exist, write `None`.
 
 ## Data Contract Verdict
 
-Judge the design spec's Data Contract with [Principle 17](../references/design-principles.md#17-data-contract-first) before the spines. Write `N/A` with a short reason when no stored or exchanged shape changes; fail it when one changes and the contract is missing.
+Judge the design spec's Data Contract with [Principle 3](../references/design-principles.md#3-data-contract-first) before the spines. Write `N/A` with a short reason when no stored or exchanged shape changes; fail it when one changes and the contract is missing.
 
 | Record / Message | Each Field Has A Meaning, A Writer And A Reader? (`Pass`/`Fail`) | Identities, Relationships And Lifecycle Are Explicit? (`Pass`/`Fail`) | Each In-Scope Flow Walked Through It, With An Example Per Case? (`Pass`/`Fail`) | Checked Against Existing Data And Real Dependencies It Relies On? (`Pass`/`Fail`/`N/A`) | The Layers Above Follow It Without Mappings, Recomputed Facts Or Second Copies? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) |
 | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |
+
+## Persisted-Data Transition Verdict (When Applicable)
+
+Review the approved decision and its evidence. A schema or model change alone is not proof that migration is required.
+
+| Area / Stored Subject | Approved Decision | Representative Reader / Semantic / Invariant Evidence Is Sufficient? (`Pass`/`Fail`) | Direct Use, Rebuild, Or Migration Choice Is Proportionate? (`Pass`/`Fail`) | Migration Safety Is Complete If Required? (`Pass`/`Fail`/`N/A`) | Verdict (`Pass`/`Fail`) | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
+
+For `Migration Required`, verify isolated ownership, ordering, validation, completion gating, interruption/recovery, and applicable rollout constraints. For other decisions, do not demand migration machinery.
 
 ## Spine Inventory Verdict
 
@@ -93,35 +111,11 @@ Judge the design spec's Data Contract with [Principle 17](../references/design-p
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |
 
-## Use Case Coverage Verdict
-
-Every use case in scope is listed with its status, side paths, refusals and passing-through flows included, and each has its own spines (Principle 2). Judge the list against the requirements, not against the design's own account: `Pass` / `Fail`
-
-| Requirement Scenario | Listed As (UC ID / missing) | Has Its Spines? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
-
 ## Boundary Encapsulation Verdict
 
 | Boundary / Owner | Authoritative Public Entry Point Is Clear? (`Pass`/`Fail`) | Internal Owned Mechanisms Stay Internal? (`Pass`/`Fail`) | Caller Bypass Risk Is Controlled? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |
-
-## Dependency Direction / Forbidden Shortcut Verdict
-
-| Owner / Boundary | Allowed Dependencies Are Clear? (`Pass`/`Fail`) | Forbidden Shortcuts Are Explicit? (`Pass`/`Fail`) | Direction Is Coherent With Ownership? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
-
-Owners receive their collaborators from the composition root; a process-wide binding, registry, or singleton, or a collaborator connected after construction, that reaches an owner is absent or meets Principle 16's conditions (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership); no missing collaborator becomes a silent no-op or fallback (Principle 16): `Pass` / `Fail`
-
-## Interface Boundary Verdict
-
-| Interface / API / Query / Command / Method | Subject Is Clear? (`Pass`/`Fail`) | Responsibility Is Singular? (`Pass`/`Fail`) | Identity Shape Is Explicit? (`Pass`/`Fail`) | Generic Boundary Risk (`Low`/`Medium`/`High`) | Verdict (`Pass`/`Fail`) |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
-
-Each interface, port, adapter or wrapper the design adds passes Principle 13's empty indirection check. One that has one implementation, only forwards to one owner and solves no problem you can name fails here, before code review would fail the code built from it: `Pass` / `Fail` / `N/A`
 
 ## Existing Capability / Subsystem Reuse Verdict
 
@@ -131,15 +125,27 @@ Each interface, port, adapter or wrapper the design adds passes Principle 13's e
 
 ## Ownership Overlap Verdict
 
-Check the design's overlap check against the code (Principle 18): for every new owner, search the code yourself for an existing holder; open the lines cited for every `Separate owners` verdict and name the requirement change that would touch only one owner; check that the file mapping follows each `One owner` verdict.
+Check the design's overlap check against the code (Principle 10): for every new owner, search the code yourself for an existing holder; open the lines cited for every `Separate owners` verdict and name the requirement change that would touch only one owner; check that the file mapping follows each `One owner` verdict.
 
 | Item | Owners (`path:line`) | Design's Verdict | Holds Against The Code? (`Pass`/`Fail`) | Problem It Causes, If Any |
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
-## Design Walk Verdict
+## Dependency Direction / Forbidden Shortcut Verdict
 
-The design records its walk (Principle 19). Repeat the walks yourself with the code: each use case, errors and refusals included, through the target spines; each dependency used by a spine step; the change inventory covering the area: `Pass` / `Fail`
+| Owner / Boundary | Allowed Dependencies Are Clear? (`Pass`/`Fail`) | Forbidden Shortcuts Are Explicit? (`Pass`/`Fail`) | Direction Is Coherent With Ownership? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
+Owners receive their collaborators from the composition root; a process-wide binding, registry, or singleton, or a collaborator connected after construction, that reaches an owner is absent or meets Principle 13's conditions (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership); no missing collaborator becomes a silent no-op or fallback (Principle 13): `Pass` / `Fail`
+
+## Interface Boundary Verdict
+
+| Interface / API / Query / Command / Method | Subject Is Clear? (`Pass`/`Fail`) | Responsibility Is Singular? (`Pass`/`Fail`) | Identity Shape Is Explicit? (`Pass`/`Fail`) | Generic Boundary Risk (`Low`/`Medium`/`High`) | Verdict (`Pass`/`Fail`) |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
+Each interface, port, adapter or wrapper the design adds passes Principle 8's empty indirection check. One that has one implementation, only forwards to one owner and solves no problem you can name fails here, before code review would fail the code built from it: `Pass` / `Fail` / `N/A`
 
 ## Subsystem / Capability-Area Allocation Verdict
 
@@ -147,7 +153,7 @@ The design records its walk (Principle 19). Repeat the walks yourself with the c
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |
 
-A mechanism that gets a function reaching another collaborator (the owner should call each mechanism itself), a compound owner ("A + B"), or a kind or entry form the spine does not trace fails the row (Principles 1, 2, 13).
+A mechanism that gets a function reaching another collaborator (the owner should call each mechanism itself), a compound owner ("A + B"), or a kind or entry form the spine does not trace fails the row (Principles 1, 5, 8).
 
 ## Reusable Owned Structures Verdict
 
@@ -161,9 +167,9 @@ A mechanism that gets a function reaching another collaborator (the owner should
 | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |
 
-Derived consumers of a changed structure listed with a decision for each (Principle 11): `Pass` / `Fail` / `N/A`
+Derived consumers of a changed structure listed with a decision for each (Principle 14): `Pass` / `Fail` / `N/A`
 
-Each domain word the design uses or introduces keeps one meaning, and each concept one name, across code, data, wire, tools, UI, and docs (Principle 15): `Pass` / `Fail`
+Each domain word the design uses or introduces keeps one meaning, and each concept one name, across code, data, wire, tools, UI, and docs (Principle 9): `Pass` / `Fail`
 
 ## File Responsibility Mapping Verdict
 
@@ -179,7 +185,7 @@ Each domain word the design uses or introduces keeps one meaning, and each conce
 
 ## Removal / Decommission Completeness Verdict
 
-Include dead code ([Core Principle 7](../references/design-principles.md#7-no-dead-code)): fail the verdict when dead code in the touched files and modules is missing from the removal plan, or is listed without evidence that nothing reaches it.
+Include dead code ([Core Principle 17](../references/design-principles.md#17-no-dead-code)): fail the verdict when dead code in the touched files and modules is missing from the removal plan, or is listed without evidence that nothing reaches it.
 
 | Item / Area | Redundant / Obsolete Piece To Remove Is Named? (`Pass`/`Fail`) | Replacement Owner / Structure Is Clear? (`Pass`/`Fail`/`N/A`) | Removal / Decommission Scope Is Explicit? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -193,16 +199,6 @@ Do not classify a general version-agnostic reader as backward compatibility mere
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
-## Persisted-Data Transition Verdict (When Applicable)
-
-Review the approved decision and its evidence. A schema or model change alone is not proof that migration is required.
-
-| Area / Stored Subject | Approved Decision | Representative Reader / Semantic / Invariant Evidence Is Sufficient? (`Pass`/`Fail`) | Direct Use, Rebuild, Or Migration Choice Is Proportionate? (`Pass`/`Fail`) | Migration Safety Is Complete If Required? (`Pass`/`Fail`/`N/A`) | Verdict (`Pass`/`Fail`) | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |
-
-For `Migration Required`, verify isolated ownership, ordering, validation, completion gating, interruption/recovery, and applicable rollout constraints. For other decisions, do not demand migration machinery.
-
 ## Change / Refactor Safety Verdict
 
 | Area | Sequence Is Realistic? (`Pass`/`Fail`) | Temporary Seams Are Explicit? (`Pass`/`Fail`) | Cleanup / Removal Is Explicit? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) |
@@ -214,6 +210,10 @@ For `Migration Required`, verify isolated ownership, ordering, validation, compl
 | Topic / Area | Example Was Needed? (`Yes`/`No`) | Example Is Present And Clear? (`Pass`/`Fail`/`N/A`) | Bad / Avoided Shape Is Explained When Helpful? (`Pass`/`Fail`/`N/A`) | Verdict (`Pass`/`Fail`) | Notes |
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |
+
+## Design Walk Verdict
+
+The design records its walk (Principle 19). Repeat the walks yourself with the code: each use case, errors and refusals included, through the target spines; each dependency used by a spine step; the change inventory covering the area: `Pass` / `Fail`
 
 ## Material Premise Validation (Only When Needed)
 
@@ -284,7 +284,7 @@ Score after the findings, on every completed review round, including a `Fail`. E
 
 Severity:
 - `High`: the design breaks approved or preserved behavior on a supported path (a bug or behavior risk), leaves out a decision implementation cannot make safely (a required data contract, persisted-data decision, removal or transition), or rests in-scope machinery on an unsupported premise. An open `Requirement Gap` is `High` in category 1.
-- `Medium`: a concrete problem the design causes that does not break behavior now but will cost later: one fact or decision with two owners, a coordination policy split across callers, a boundary bypass, an empty indirection (Principle 13), a hidden dependency that fails Principle 16's conditions, a resource that grows with no owner, a word with two meanings.
+- `Medium`: a concrete problem the design causes that does not break behavior now but will cost later: one fact or decision with two owners, a coordination policy split across callers, a boundary bypass, an empty indirection (Principle 8), a hidden dependency that fails Principle 13's conditions, a resource that grows with no owner, a word with two meanings.
 - `Low`: a gap that changes neither what is built nor how it behaves: a missing example, an inconsistent name or statement in the design, a stale reference.
 - Not a finding, so it cannot lower a score: a structure you would prefer, a recorded deviation whose reason holds, a premise that is `Not Reachable` or unsupported, a follow-up outside this ticket.
 
@@ -298,16 +298,16 @@ Severity:
 
 | # | Category | From the verdicts above (Principles) | Score | Open finding IDs |
 | --- | --- | --- | --- | --- |
-| 1 | `Behavior Basis And Product Reality` | Routing Classification, Behavior Basis, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 6) |  |  |
-| 2 | `Data Contract And Persisted-Data Transition` | Data Contract, Persisted-Data Transition (17, 5); `N/A` when no stored or exchanged shape changes |  |  |
-| 3 | `Data-Flow Spine Inventory and Clarity` | Spine Inventory (2, 4) |  |  |
-| 4 | `Ownership Clarity and Boundary Encapsulation` | Boundary Encapsulation, Dependency Direction, Subsystem Allocation (3, 9, 13, 16) |  |  |
-| 5 | `API / Interface / Query / Command Clarity` | Interface Boundary (10, 13) |  |  |
-| 6 | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` | Capability Reuse, Reusable Owned Structures, Shared Structure Tightness (4, 11, 15) |  |  |
-| 7 | `Separation of Concerns and File Placement` | File Responsibility, Placement (12) |  |  |
-| 8 | `No Backward-Compatibility / No Legacy Retention` | Legacy / Backward-Compatibility (8) |  |  |
-| 9 | `Cleanup Completeness` | Removal / Decommission, dead code included (7, 8) |  |  |
-| 10 | `Design Actionability` | Task Design Health, Change / Refactor Safety, Example Adequacy (14) |  |  |
+| 1 | `Behavior Basis And Product Reality` | Routing Classification, Behavior Basis, Use Case Coverage, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 2) |  |  |
+| 2 | `Data Contract And Persisted-Data Transition` | Data Contract, Persisted-Data Transition (3, 4); `N/A` when no stored or exchanged shape changes |  |  |
+| 3 | `Data-Flow Spine Inventory and Clarity` | Spine Inventory (5, 7) |  |  |
+| 4 | `Ownership Clarity and Boundary Encapsulation` | Boundary Encapsulation, Ownership Overlap, Dependency Direction, Subsystem Allocation (6, 8, 10, 11, 13) |  |  |
+| 5 | `API / Interface / Query / Command Clarity` | Interface Boundary (8, 12) |  |  |
+| 6 | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` | Capability Reuse, Reusable Owned Structures, Shared Structure Tightness (7, 9, 14) |  |  |
+| 7 | `Separation of Concerns and File Placement` | File Responsibility, Placement (15) |  |  |
+| 8 | `No Backward-Compatibility / No Legacy Retention` | Legacy / Backward-Compatibility (16) |  |  |
+| 9 | `Cleanup Completeness` | Removal / Decommission, dead code included (16, 17) |  |  |
+| 10 | `Design Actionability` | Task Design Health, Change / Refactor Safety, Example Adequacy, Design Walk (18, 19) |  |  |
 
 - Overall (`/10`): the average of the applicable categories, one decimal, for the summary only.
 - The clean-pass bar is `9` in every applicable category: a `Pass` has no open `Medium` or `High` finding. A `Low` finding may pass; the handoff to implementation names it.

@@ -166,18 +166,18 @@ Judge each check by its purpose ([The Approach](../references/design-principles.
 | Reusable owned structures check (repeated structures extracted into the right owned file instead of copied across files) |  |  |  |
 | Shared-structure/data-model tightness check (no kitchen-sink base, no overlapping parallel shapes, specialization/composition used meaningfully) |  |  |  |
 | Repeated coordination ownership check (shared policy has a clear owner instead of being repeated across callers) |  |  |  |
-| Empty indirection check (Core Principle 13): no pass-through-only boundary; no new interface, port, adapter or wrapper with one implementation that only forwards to an owner and solves no problem you can name. It fails even though it works |  |  |  |
+| Empty indirection check (Core Principle 8): no pass-through-only boundary; no new interface, port, adapter or wrapper with one implementation that only forwards to an owner and solves no problem you can name. It fails even though it works |  |  |  |
 | Scope-appropriate separation of concerns and file responsibility clarity |  |  |  |
 | Ownership-driven dependency check (no forbidden shortcuts or unjustified cycles) |  |  |  |
-| Visible dependencies check (Core Principle 16): each dependency the change adds is passed in, or reached through a lookup or an after-construction connection where nothing uses it before it is set, a missing one fails loudly, and no loop that tangles ownership hides behind it; no new `find…()?.… ?? fallback` lets a missing owner decide behavior; an older lookup the change only uses is a follow-up only when it causes one of those problems |  |  |  |
+| Visible dependencies check (Core Principle 13): each dependency the change adds is passed in, or reached through a lookup or an after-construction connection where nothing uses it before it is set, a missing one fails loudly, and no loop that tangles ownership hides behind it; no new `find…()?.… ?? fallback` lets a missing owner decide behavior; an older lookup the change only uses is a follow-up only when it causes one of those problems |  |  |  |
 | Authoritative Boundary Rule check (callers do not depend on both an outer owner and that owner's internal manager/repository/helper/lower-level concern) |  |  |  |
 | File placement check (file/folder path matches owning concern or explicitly justified shared boundary) |  |  |  |
 | Flat-vs-over-split layout judgment (layout is readable for the scope and not artificially fragmented) |  |  |  |
 | Interface/API/query/command/service-method boundary clarity (one subject, one responsibility, explicit identity shape) |  |  |  |
-| Naming quality and naming-to-responsibility alignment check (files, folders, APIs, types, functions, parameters, variables); each domain word keeps one meaning and each concept one name across the system (Core Principle 15) |  |  |  |
+| Naming quality and naming-to-responsibility alignment check (files, folders, APIs, types, functions, parameters, variables); each domain word keeps one meaning and each concept one name across the system (Core Principle 9) |  |  |  |
 | No unjustified duplication of code / repeated structures in changed scope |  |  |  |
 | Patch-on-patch complexity control |  |  |  |
-| Dead code removed in the touched files and modules (Core Principle 7) |  |  |  |
+| Dead code removed in the touched files and modules (Core Principle 17) |  |  |  |
 | Relevant test scenarios and assertions are clear and requirement-aligned |  |  |  |
 | Test fixtures/helpers are reasonably reusable and test structure remains coherent |  |  |  |
 | No stale, duplicated, or compatibility-only tests are retained in changed scope |  |  |  |
@@ -201,7 +201,7 @@ A general version-agnostic reader is not backward compatibility merely because i
 | --- | --- | --- |
 | No backward-compatibility mechanisms in changed scope |  |  |
 | No legacy old-behavior retention in changed scope |  |  |
-| Dead code removed in the touched files and modules (Core Principle 7) |  |  |
+| Dead code removed in the touched files and modules (Core Principle 17) |  |  |
 | Approved persisted-data transition decision is followed without unnecessary migration work |  |  |
 | No version-specific dual reads/writes or request-time old-shape fallback exists |  |  |
 | Approved transition mechanics match the reviewed design, including migration safety only when required |  |  |

@@ -45,8 +45,8 @@ adding parallel journals/backups for speculative failures.
 - Preserve stable behavior, requirement, and acceptance-criteria IDs. Link each relevant behavior to its approved trigger, target production path, lifecycle boundary, and applicable spine IDs.
 - Keep the design actionable in the current codebase; implementation and review must not reconstruct the target structure from scattered notes.
 - Make the design-health decision with the principles' [Task Design Health Assessment](design-principles.md#task-design-health-assessment); carry `Refactor needed now` into the removal plan, file responsibilities, dependencies, and sequencing.
-- Work in the order of the principles' [Practical Application Guide](design-principles.md#practical-application-guide).
-- Decide each persisted-data transition with [Core Principle 5](design-principles.md#5-current-schema-runtime-and-proportionate-persisted-data-transitions).
+- Work in the order of the principles' [Practical Application Guide](design-principles.md#core-principles).
+- Decide each persisted-data transition with [Core Principle 4](design-principles.md#4-current-schema-runtime-and-proportionate-persisted-data-transitions).
 - Make removals, dependency rules, compatibility rejection, sequencing, risks, and persisted-data decisions explicit in the design spec.
 - Use short examples when a target shape would otherwise remain abstract or easy to misread.
 - Keep the design, investigation notes and supplements aligned with the approved requirements basis. Resolve conflicts using the main skill's recovery rules; obtain renewed approval (main skill, step 2) before changed intended behavior governs design.
