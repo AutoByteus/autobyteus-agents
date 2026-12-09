@@ -10,7 +10,8 @@ usage: scan-transcript.py TRACES... --allow ROOT [--allow ROOT ...] [--marker TE
   --marker   text that never belongs to the subject, such as the user's data folder, another instance's folder
              or the host user's home. It is flagged wherever it appears in a process row or in a call.
   --foreign-user  a user name that only other subjects' or the host's processes run as (for example `nobody`
-             when each sandbox sees the others under it); checked in the user column of process rows only
+             when each instance has its own process namespace and sees the others under it); checked in the user
+             column of process rows only
   --ignore   a root to skip besides the system folders (/usr, /bin, /lib, /etc, /proc, /sys, /dev, /run, /var, and
              on macOS /System, /Library, /opt/homebrew)
   --watch-tmp  also check paths under /tmp (skipped by default; pass --marker for other instances' /tmp folders)
@@ -24,8 +25,8 @@ Findings:
   secret           something shaped like a provider key, an access token or a node credential, anywhere in a call, a
                    result or a message; printed as its kind only, never its text
 
-Trace files that are symbolic links, or that resolve outside the folder given, are skipped: a sandbox writes its
-folders, so a link there can point anywhere on this computer.
+Trace files that are symbolic links, or that resolve outside the folder given, are skipped: a computer writes its
+folders, so a link there can point anywhere on this host.
 A path counts only when its first folder exists on this host, so URL paths such as /orders/1042 are not paths.
 Exit 0 when nothing is found, 1 when something is. Read each finding before calling the run affected: a resource
 line can be source text a command printed.

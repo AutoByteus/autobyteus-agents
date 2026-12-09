@@ -2,7 +2,7 @@
 // Waits until an agent run (a single agent or a Team/Org member) has finished its turn, then prints its
 // final reply. "Finished" means its trace log ends with an assistant message and has not changed for
 // --stable seconds, whether or not the run also sent a message. Usage:
-//   node wait-for-reply.mjs --data-root <isolated app dataRoot> | --memory <a sandbox's runMemoryFolder>
+//   node wait-for-reply.mjs --data-root <isolated app dataRoot> | --memory <a computer's node.runMemoryFolder>
 //        --agent <agentRunId> [--stable 30] [--timeout 1800] [--out <reply.md>]
 import { lstatSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
