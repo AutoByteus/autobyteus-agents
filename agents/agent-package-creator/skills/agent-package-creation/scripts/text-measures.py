@@ -10,7 +10,8 @@ usage: text-measures.py PATH... [--before YYYY-MM-DD] [--outputs GLOB] [--traces
   --traces DIR    AutoByteus run memory (the node's memory folder, or its agent_teams folder): for each
                   measured file name, how many runs' tool calls opened it
 
-Prints one line per file: KB, lines, words, jargon words per 100 words, old lines. Jargon is a fixed list of
+Prints one line per file: KB, lines, words, jargon words per 100 words, and counts of negations, hedges,
+invented rule names and "Mandatory" labels (each a lead to judge, not a verdict), plus old lines. Jargon is a fixed list of
 abstract words; compare a file with the package's own plain files, not with a fixed limit.
 """
 import argparse, glob, json, os, re, subprocess, sys, time, collections
@@ -18,6 +19,10 @@ import argparse, glob, json, os, re, subprocess, sys, time, collections
 JARGON = re.compile(r'\b(canonical|authoritative|authorit(?:y|ies)|material(?:ly)?|durable|applicable|explicit(?:ly)?|'
                     r'proportionate|proportional|posture|artifacts?|cumulative|truthful(?:ly)?|governing|substantive|'
                     r'actionable|holistic|comprehensive|leverage|robust|seamless(?:ly)?)\b', re.I)
+NEG = re.compile(r"\b(not|never|do not|don't|rather than|instead of)\b", re.I)
+HEDGE = re.compile(r'\b(as appropriate|where applicable|when applicable|when relevant|if relevant|as needed|materially|proportionate(?:ly)?|if useful|where useful|as necessary)\b', re.I)
+RULE = re.compile(r'`[^`]*\b(?:Rule|Gate|Guardrail|Check)`|\b[A-Z][\w-]*(?: [A-Z][\w-]*)+ (?:Rule|Gate|Guardrail)\b|\(mandatory\)')
+MAND = re.compile(r'\(Mandatory[^)]*\)')
 NA = re.compile(r'^\s*(?:[-*|`]\s*)*(?:n/?a|not applicable|none|no change|not needed|-+)\b', re.I)
 
 
@@ -68,7 +73,9 @@ def main():
     files = files_of(a.paths)
     for f in files:
         t = open(f, encoding='utf-8', errors='ignore').read(); words = len(re.findall(r'\w+', t))
-        line = f'{f}  {len(t.encode()) / 1024:.1f} KB  {t.count(chr(10))} lines  {words} words  jargon {100 * len(JARGON.findall(t)) / max(words, 1):.1f}/100w'
+        line = (f'{f}  {len(t.encode()) / 1024:.1f} KB  {t.count(chr(10))} lines  {words} words  '
+                f'jargon {100 * len(JARGON.findall(t)) / max(words, 1):.1f}/100w  negations {len(NEG.findall(t))}  '
+                f'hedges {len(HEDGE.findall(t))}  rule-names {len(RULE.findall(t))}  mandatory {len(MAND.findall(t))}')
         if a.before:
             o = old_lines(f, a.before)
             line += f'  lines older than {a.before}: {o}' if o is not None else '  (not in git)'

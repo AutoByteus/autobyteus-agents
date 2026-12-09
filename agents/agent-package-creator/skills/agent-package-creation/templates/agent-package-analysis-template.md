@@ -64,18 +64,23 @@ The levels of [principles §4](../references/package-design-principles.md#4-appl
 
 ### Text quality (mandatory)
 
-Every file of the affected package, measured against each of the [writing anti-patterns](../references/writing-anti-patterns.md) (`text-measures.py` gives the numbers). One row per place that fails. A criterion with no failure gets one row with the measurement that shows it is clean; a criterion without a measurement is not checked.
+Every file of the affected package, measured against every entry of the [writing anti-patterns](../references/writing-anti-patterns.md) (`text-measures.py` gives the numbers). One row per place that fails. An entry with no failure gets one row with the measurement that shows it is clean; an entry without a measurement is not checked.
 
-| Criterion | File and place | Text (short) | Why it fails | Evidence (measurement, citation count, `git blame`) | Fix |
+| Anti-pattern | File and place | Text (short) | Why it fails | Evidence (measurement, citation count, `git blame`) | Fix |
 | --- | --- | --- | --- | --- | --- |
 | 1. Narrated default behaviour | | | | | |
-| 2. Textbook content | | | | | |
-| 3. Repetition | | | | | |
-| 4. Jargon and noun chains | | | | | |
-| 5. Text about the file | | | | | |
-| 6. Template ceremony and over-structure | | | | | |
-| 7. Project specifics in a general package | | | | | |
-| 8. Unused text | | | | | |
+| 2. Circling instead of steps | | | | | |
+| 3. Defensive negation | | | | | |
+| 4. Hedges that hide the decision | | | | | |
+| 5. Jargon and noun chains | | | | | |
+| 6. Invented rule names | | | | | |
+| 7. Padded lists | | | | | |
+| 8. Repetition | | | | | |
+| 9. Text about the file | | | | | |
+| 10. Textbook content | | | | | |
+| 11. Template ceremony and "Mandatory" on everything | | | | | |
+| 12. Project specifics in a general package | | | | | |
+| 13. Unused text | | | | | |
 
 ## 4. Cause
 
