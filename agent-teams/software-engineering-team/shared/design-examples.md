@@ -1406,7 +1406,7 @@ Principles 10 and 11.
   ```
 
 - **The lesson:** none of the backward edges was a real need. Each came from a piece in the module that implemented or re-exported it instead of the module that owned it. Moving the piece removed the cycle; reversing edges or copying types would have hidden it.
-- **Notice it by:** a port imported from the module that implements it; a type imported from a module that does not declare it; two ports for one question; a cycle found by reading edges one at a time, round after round. Build the module graph once with the project's checker or a parser, and list the module pairs that already depend on each other.
+- **Notice it by:** a port imported from the module that implements it; a type imported from a module that does not declare it; two ports for one question; a cycle found one edge at a time, round after round, where building the module graph once would have shown it.
 
 ## How To Use These Examples
 

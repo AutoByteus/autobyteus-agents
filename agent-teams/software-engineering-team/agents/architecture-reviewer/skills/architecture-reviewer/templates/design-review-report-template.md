@@ -52,7 +52,7 @@ The sections below follow the steps of the design path in [design-principles.md]
 
 Then Material Premise Validation for a finding that rests on an assumed scenario, Unresolved Gaps, the Review Decision, Findings and the Review Scorecard.
 
-**Where the weight is.** The scorecard scores the architecture itself in six categories, and the bar is `9.5` in each: in all six, a real problem in the architecture is at least `Medium` and fails the review. Ownership (step 4, with the owner-to-file mapping of step 6) and dependencies (step 5) carry the most; spend most of the review there, with code evidence. Search the code for existing owners yourself and open the lines the design cites. Overlapping ownership becomes duplicate code once owners are mapped to files. Check dependencies in the order [Where The Weight Goes](../SKILL.md#where-the-weight-goes) gives.
+**Where the weight is.** Ownership (step 4, with the owner-to-file mapping of step 6) and dependencies (step 5) carry the most, as the skill's [Where The Weight Goes](../SKILL.md#where-the-weight-goes) says; check dependencies as its Review Sequence describes. The Review Scorecard below sets the bar.
 
 Apply the sections proportionately. If a whole section is genuinely inapplicable, write `N/A` with a short reason; do not invent a design concern to populate the template.
 
