@@ -7,6 +7,7 @@ This is the canonical shared design reference for the software engineering team.
 - [The Approach: Data And Spine First, Practices In Context](#the-approach-data-and-spine-first-practices-in-context)
 - [Project-Specific Design Principles](#project-specific-design-principles)
 - [Terminology](#terminology)
+- [Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows)
 - [Core Principles](#core-principles)
   - [Step 1: Understand The Behavior](#step-1-understand-the-behavior)
     - [1. Approved Behavior, Use Cases And Production Reality](#1-approved-behavior-use-cases-and-production-reality)
@@ -85,7 +86,8 @@ principles and respect the project's own as well.
 - `Module`: an optional intermediate grouping inside a subsystem when the codebase benefits from it. Do not use `module` as a synonym for one file or as the default ownership term.
 - `Folder` / `directory`: a physical grouping used to organize files and any optional module groupings.
 - `File`: one concrete source file and the primary unit where one concrete concern should land.
-- `Dependency`: one file importing another file or a package. The dependency graph is made of imports, and a parser finds every one exactly (Principle 11). A design pattern is not a dependency: it is several files, connected by ordinary imports, that together deliver one function, and what it does at runtime is a flow on a spine (Principle 5).
+- `Dependency`: one file importing another file or a package, type-only imports included. A design pattern is not a dependency; see [Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows).
+- `Design pattern`: a way of arranging several files, connected by ordinary imports, so that together they deliver one function, such as a state machine, an event loop, event-driven notification, a registry, a strategy or a plugin host.
 - `Contract`: the type files share in order to work together, such as an event and its payload, a message, a plugin interface or a table's schema. It has one owner that defines it, and the others import it (Principle 10).
 - `Hidden dependency`: a dependency an owner obtains itself, by a lookup or a connection after construction, instead of receiving it, so its constructor or call signature does not show it (Principle 13).
 - `Use case`: an actor or event, a trigger, and the outcome the user or calling system sees, with the error and refusal outcomes the requirements name. Each in-scope use case has a status: `New`, `Changed`, `Refactored`, `Removed` or `Passing through` (Principle 1).
@@ -95,6 +97,28 @@ principles and respect the project's own as well.
 - `Bounded local spine`: an internal flow inside one owner, such as an event loop, worker cycle, state machine, queue dispatcher, or callback dispatch path. It is attached to a parent owner and adds local detail; it does not replace the longer primary spine.
 - `Supported product scenario`: a task-relevant behavior initiated by a real actor, supported system or operational event, or governing contract, with a coherent goal or event, a supported entry surface, an expected outcome, and an evidence-backed path through the relevant lifecycle.
 - `Scenario validity`: whether a scenario represents a supported normal workflow or an explicitly supported edge workflow, rather than merely a mechanically possible sequence.
+
+## Dependencies, Design Patterns And Flows
+
+Three ideas are easy to mix up, by people and by language models alike. In this document each has one meaning, and "depends on" always means the first.
+
+| Idea | What It Is | Where The Design States It | How It Is Checked |
+| --- | --- | --- | --- |
+| Dependency | One file importing another file or a package, type-only imports included | The planned dependency graph (Principle 11) | A parser builds the real graph from the imports, exactly |
+| Design pattern | A way of arranging several files, each connected to the next by ordinary imports, so that together they deliver one function: a state machine, an event loop, event-driven notification (observer), a registry, a strategy, a plugin host | The owners and their files (Principles 6, 15), and the patterns in [Common Local Patterns](#common-local-patterns) | Through the spines and the owners, in design and code review |
+| Flow | What happens at runtime when the code runs: who calls whom, which event reaches which listener, which state follows which | The spines (Principle 5) | Each spine step is backed by code: a call, or a registration through a typed contract |
+
+A design pattern is made of dependencies; it is not one. Two examples at the level of files:
+
+- **Event-driven notification.** `user-service.ts` defines and exports the event type `UserDeactivated` and the method `onUserDeactivated(listener)`. `order-cleanup.ts` imports both and cancels the user's open orders when the event arrives. `composition-root.ts` imports both files and connects them at startup.
+  - Dependencies: `order-cleanup.ts -> user-service.ts`, `composition-root.ts -> user-service.ts`, `composition-root.ts -> order-cleanup.ts`.
+  - Flow: `UserService -> OrderCleanup`, a return/event spine at the sending node.
+  - Not a dependency: `user-service.ts -> order-cleanup.ts`. The user service sends the event without knowing who listens, and its own task does not need any listener to run.
+- **State machine.** `run-runtime.ts` owns a run's lifecycle and imports `run-state-machine.ts`, which imports the transition table in `run-transitions.ts`.
+  - Dependencies: `run-runtime.ts -> run-state-machine.ts -> run-transitions.ts`.
+  - Flow: `Receive Event -> Select Transition -> Apply -> Emit Next State`, a bounded local spine inside the run owner.
+
+The type the files of a pattern share, such as `UserDeactivated` above, is a contract with one owner (Principle 10). An everyday sentence such as "cleaning up orders depends on users being deactivated" describes a flow, not a dependency.
 
 ## Core Principles
 
@@ -231,7 +255,7 @@ For each use case, trace its current spines from the code, then design its targe
   - Bad: `Exposure Composer -> Browser Surface`
   - Common: CRUD/request `Frontend -> API -> Service -> Repository -> Database`; runtime/worker `API -> Run -> Runtime -> Worker/Event Loop`; bounded local loop/state `Queue/Event Source -> Loop/State Machine -> Handler/Transition -> Output/Next Event`.
   - Pairing: primary spine `Request Surface -> Session Owner -> Runtime -> Event Loop Owner`, with the bounded local spine inside `Event Loop Owner`: `Receive Event -> Normalize -> Select Handler -> Apply Transition -> Emit Next Event`.
-- **Design patterns build flows; they are not dependencies.** A pattern such as an observer, a state machine, a registry or a plugin host is several files, each connected to the next by ordinary imports, that together deliver one function. What the pattern does at runtime is a flow, drawn as a spine: an event's path from sender to listeners is a return/event spine at the sending node, and a state machine or event loop inside one owner is a bounded local spine. The sender does not depend on its listeners. Each listener, handler or plugin the code registers belongs on a spine.
+- **Design patterns build flows; they are not dependencies** ([Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows)). What a pattern does at runtime is a flow, drawn as a spine: an event's path from sender to listeners is a return/event spine at the sending node, and a state machine or event loop inside one owner is a bounded local spine. The sender does not depend on its listeners. Each listener, handler or plugin the code registers belongs on a spine.
 - **Signals:** a use case, side path or passing-through flow with no spine; the declared inventory is incomplete, or the main line, secondary lines, or bounded local spines are hard to draw (the design is probably fragmented); many peer coordinators with no obvious main line; important spines left implicit instead of named; the named spine stops at the local edited helper and hides the initiating surface, authoritative owner boundary, or downstream consequence; event loops or state machines materially affect the behavior but no bounded local spine is described; a governing owner written as "A + B"; a function passed to one mechanism so it can reach another collaborator (Principle 8).
 - **Check:** What are the primary, secondary, return/event, and bounded local spines for each use case? With several use cases or major business paths, does each have its own primary spine instead of one vague chain? Is each primary spine stretched to the real business path, authoritative owner, and downstream consequence? Which bounded local spines exist inside owned nodes, and where do they start and end? What are the main domain subject nodes on each spine? What are the return/event spines when the change is async or event-driven?
 
@@ -655,7 +679,7 @@ informs routing; the team's handoff rules choose the recipients.
 ## Common Local Patterns
 
 Use these only when they solve a local problem inside a clear owner or off-spine concern.
-These patterns are secondary to the primary execution/data-flow spine and ownership model.
+These patterns are secondary to the primary execution/data-flow spine and ownership model. Each is several files connected by ordinary imports, and what it does at runtime is a flow on a spine, not a dependency ([Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows)).
 Do not introduce a pattern if it obscures the spine, blurs ownership, or creates generic coordination blobs. For a repository or a manager, callers above the owning boundary still depend only on that boundary (Principle 6).
 
 ### State Machine
