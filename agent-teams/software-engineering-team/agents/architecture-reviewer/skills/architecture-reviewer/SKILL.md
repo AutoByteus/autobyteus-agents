@@ -64,6 +64,11 @@ Do not issue the structural verdict until the behavior basis is sufficiently est
 
 ## Review Rules
 
+- **Focus on ownership and dependencies.** Spend most of the review there, with code evidence, because a mistake there costs most to undo once code is built on it:
+  - each decision, fact, identity, timer and publication the use cases need has exactly one owner; an existing owner is reused where one exists (search the code yourself); and no rule is left for implementation to decide (Principles 10, 19);
+  - the planned dependency graph follows the spines and points along them, every edge is used by a spine step, and there is no cycle, no shared or core module depending on a feature, and no boundary bypass (Principles 6, 11, 13).
+
+  The other checks still run, proportionately.
 - Review the design independently against the canonical shared design guidance and the mandatory checklist in [templates/design-review-report-template.md](templates/design-review-report-template.md).
 - Use the template as the authoritative review shape; do not replace it with a smaller ad hoc checklist in the review artifact.
 - Apply the template proportionately. Mark a genuinely inapplicable section `N/A` with a short reason instead of inventing a concern merely to populate the report.

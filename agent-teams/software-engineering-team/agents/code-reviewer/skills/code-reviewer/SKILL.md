@@ -110,6 +110,14 @@ For API/E2E failure-origin review:
    state that already has one: Principle 10), interfaces and dependencies, then subsystem, file-responsibility,
    local source, test-readiness, legacy, and cleanup checks. Observations remain
    provisional until they pass the Candidate Finding And Mechanism Gate below.
+   Spend most of the structural review on ownership and dependencies, with
+   code evidence: a second owner the change adds (Principle 10), and the
+   change's real dependency graph against the design's planned one
+   (Principle 11): an edge the plan does not allow, a cycle, a shared or core
+   module importing a feature, a boundary bypass, a dependency not passed in
+   (Principle 13). Run the project's dependency or unused-code checker when it
+   has one and cite its output; otherwise trace the imports of the changed
+   files.
 6. Apply the Candidate Finding And Mechanism Gate to every observation that
    could become a finding, score rationale, classification, or required
    implementation/recovery mechanism. Validate the independent scenario or

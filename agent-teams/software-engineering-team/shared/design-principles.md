@@ -343,7 +343,13 @@ Derive each dependency from the spines and owners and decide its direction, incl
   - only the order of construction: connect one collaborator after construction, or give it a narrow interface (Principle 13). Neither is required, and a reviewer does not swap one for the other.
 
   A cycle in which each owner drives part of the other's sequence tangles ownership; that is the one to redesign. See Example 9 in the team's design examples.
-- **Check:** Which dependencies are allowed, and which shortcuts are forbidden? For each dependency that points back against the spine, what is the need behind it, and which answer above fits? Which dependency does no spine step use (a hidden edge), and which spine step's owner has no way to get what it needs (a missing edge)?
+- **Make the planned graph explicit.** The design lists each dependency between owners or modules that it adds or keeps in its area, with the spine step or off-spine concern that uses it, and the dependencies that are forbidden. That list is the planned graph the reviews check against, first in the design and then in the code.
+- **Check the real graph after implementation.** The planned graph is a model; the code's imports and calls are the real graph. Compare them for the changed area. An edge in the code that the plan does not allow is a finding. An allowed edge that no code uses is a mismatch to resolve: a step the code skipped, or a planned dependency to remove. Use the project's dependency or unused-code checker when it has one (for example dependency-cruiser, madge or knip for TypeScript, import-linter for Python, ArchUnit for Java); otherwise trace the imports of the changed files. The common dependency rules hold in the real graph:
+  - no cycle between modules, unless the design records why under the cases above;
+  - a shared, core or lower-level module does not import a feature or higher-level module that depends on it;
+  - no caller depends on both a boundary and one of its internals (Principle 6);
+  - each dependency is passed in, or meets Principle 13's conditions.
+- **Check:** Which dependencies are allowed, and which shortcuts are forbidden? For each dependency that points back against the spine, what is the need behind it, and which answer above fits? Which dependency does no spine step use (a hidden edge), and which spine step's owner has no way to get what it needs (a missing edge)? After implementation, does the code's real dependency graph match the planned one, with no cycle and no shared or core module importing a feature?
 
 #### 12. Interfaces Follow Ownership
 
@@ -452,7 +458,7 @@ Record the design spine first, with the change inventory for the whole area, the
 #### 19. Validate The Design Against Its Use Cases
 
 - A design is ready for review when its author has checked it, not when it is written. Before handoff, walk it:
-  - **every use case through its spines:** take each scenario the requirements name, error and refusal outcomes included, step by step through the target spines. Each step has an owner; each result or event has a return spine; each timer, loop or state machine has a bounded local spine; each spine reaches the outcome the user or calling system sees (Principle 5); each subject kind and entry form is traced (Principle 1); each `Passing through` use case still works;
+  - **every use case through its spines:** take each scenario the requirements name, error and refusal outcomes included, step by step through the target spines. Each step has an owner, and every rule or decision the step needs is decided by a named owner, none left for implementation to decide; each result or event has a return spine; each timer, loop or state machine has a bounded local spine; each spine reaches the outcome the user or calling system sees (Principle 5); each subject kind and entry form is traced (Principle 1); each `Passing through` use case still works;
   - **ownership:** the overlap check has settled (Principle 10);
   - **dependencies, derived from the spines:** each dependency is used by a spine step or by an off-spine concern's owner. One that no spine uses is a hidden edge; a spine step whose owner cannot get what it needs is a missing edge. Direction, back edges and cycles are judged by Principle 11, boundary bypass by Principle 6;
   - **the change inventory:** every file in the area appears with its change, every removal names its replacement, and the dead code is listed (Principles 16, 17, 18);
@@ -461,7 +467,7 @@ Record the design spine first, with the change inventory for the whole area, the
 - The reviewers repeat these walks against the code, independently of the design's own account: the design's verdicts are claims to check, not evidence (Principle 1). A reviewer is a second check, not the first one.
 - **Where it bends:** a narrow local fix walks its one use case and the passing-through flows it touches.
 - See Example 12 and Common Bad-Practice Patterns 1 and 10 in the team's design examples.
-- **Signals:** a design handed off with no use case walked; a scenario the requirements name that no spine carries; a dependency in the mapping that no spine uses; a removed file with no replacement; a verdict stated in the design but not visible in its mapping.
+- **Signals:** a design handed off with no use case walked; a rule the requirements need that no owner decides, left for implementation; a scenario the requirements name that no spine carries; a dependency in the mapping that no spine uses; a removed file with no replacement; a verdict stated in the design but not visible in its mapping.
 - **Check:** Was every use case, errors and refusals included, walked through the target spines, and what did the walks change? Does every dependency correspond to a spine step? Does the change inventory cover the whole area?
 
 ## Task Design Health Assessment

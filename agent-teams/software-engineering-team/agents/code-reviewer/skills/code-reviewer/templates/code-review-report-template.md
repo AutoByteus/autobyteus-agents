@@ -152,6 +152,7 @@ Required for implementation review only.
 Use the mandatory structural checks below on every implementation review. Do not replace them with a smaller ad hoc checklist.
 Treat the `Authoritative Boundary Rule` as one of the highest-signal structural checks in this section. Apply these checks only after establishing the behavior basis and Supported Product Scenario Gate above; use only promoted candidates in findings or score rationale.
 Work from macro structure toward detail: data-flow spine, ownership and boundaries, interfaces and dependencies, subsystem and file responsibilities, then local implementation and test readiness.
+**Focus:** the ownership checks (boundary preservation, existing capability reuse, a second owner) and the dependency graph check carry most of the weight. Do them first, with code evidence; each has its own scorecard category.
 Review test structure proportionately when test files are relevant. Do not apply implementation-source size thresholds to tests, and do not fail a coherent test suite merely because its files are large.
 Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design or the implementation handoff records a deviation from a principle, judge the reason: when it holds for this case, write `Pass — deviation recorded, reason holds` and where the reason is recorded. `Fail` needs a concrete problem the code causes, named in Evidence; a structure you would prefer is a suggestion, not a failure.
 
@@ -160,7 +161,7 @@ Judge each check by its purpose ([The Approach](../references/design-principles.
 | Task design health assessment is present, evidence-backed, and preserved by the implementation |  |  |  |
 | Implementation matches approved behavior-defining supplemental artifacts |  |  |  |
 | Data-flow spine inventory clarity and preservation under shared principles |  |  |  |
-| Ownership boundary preservation and clarity |  |  |  |
+| Ownership boundary preservation and clarity: each decision, fact, identity, timer and publication stays in the owner the design chose; the change adds no second owner for one that already has an owner (Core Principle 10) |  |  |  |
 | Off-spine concern clarity (off-spine concerns serve clear owners and stay off the main line) |  |  |  |
 | Existing capability/subsystem reuse check (no fresh helper where an existing subsystem should own it) |  |  |  |
 | Reusable owned structures check (repeated structures extracted into the right owned file instead of copied across files) |  |  |  |
@@ -168,7 +169,7 @@ Judge each check by its purpose ([The Approach](../references/design-principles.
 | Repeated coordination ownership check (shared policy has a clear owner instead of being repeated across callers) |  |  |  |
 | Empty indirection check (Core Principle 8): no pass-through-only boundary; no new interface, port, adapter or wrapper with one implementation that only forwards to an owner and solves no problem you can name. It fails even though it works |  |  |  |
 | Scope-appropriate separation of concerns and file responsibility clarity |  |  |  |
-| Ownership-driven dependency check (no forbidden shortcuts or unjustified cycles) |  |  |  |
+| Dependency graph check (Core Principle 11): the changed area's real imports match the design's planned graph (Dependency Rules); no edge the plan forbids, no cycle between modules the design does not justify, no shared or core module importing a feature; the project's dependency or unused-code checker run when it has one, with its output as evidence |  |  |  |
 | Visible dependencies check (Core Principle 13): each dependency the change adds is passed in, or reached through a lookup or an after-construction connection where nothing uses it before it is set, a missing one fails loudly, and no loop that tangles ownership hides behind it; no new `find…()?.… ?? fallback` lets a missing owner decide behavior; an older lookup the change only uses is a follow-up only when it causes one of those problems |  |  |  |
 | Authoritative Boundary Rule check (callers do not depend on both an outer owner and that owner's internal manager/repository/helper/lower-level concern) |  |  |  |
 | File placement check (file/folder path matches owning concern or explicitly justified shared boundary) |  |  |  |
@@ -272,20 +273,21 @@ The scorecard explains the current quality level; it does not override the revie
 Use the canonical priority order below. The order is the review reasoning order, not an equal-weight category list.
 
 - Overall score (`/10`):
-- Score calculation note: report the overall score on the `/10` scale for summary/trend visibility only. If an overall score is reported, a simple average across the ten categories below is acceptable, but the average is never the review decision rule.
+- Score calculation note: report the overall score on the `/10` scale for summary/trend visibility only. If an overall score is reported, a simple average across the eleven categories below is acceptable, but the average is never the review decision rule.
 
 | Priority | Category | Score (`1.0-10.0`) | Why This Score | What Is Weak / Holding It Down | What Should Improve |
 | --- | --- | --- | --- | --- | --- |
 | `1` | `Data-Flow Spine Inventory and Clarity` |  |  |  |  |
 | `2` | `Ownership Clarity and Boundary Encapsulation` |  |  |  |  |
-| `3` | `API / Interface / Query / Command Clarity` |  |  |  |  |
-| `4` | `Separation of Concerns and File Placement` |  |  |  |  |
-| `5` | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` |  |  |  |  |
-| `6` | `Naming Quality and Local Readability` |  |  |  |  |
-| `7` | `API/E2E Readiness` |  |  |  |  |
-| `8` | `Runtime Correctness And Behavioral Fidelity` |  |  |  |  |
-| `9` | `No Backward-Compatibility / No Legacy Retention` |  |  |  |  |
-| `10` | `Cleanup Completeness` |  |  |  |  |
+| `3` | `Dependency Graph And Direction` |  |  |  |  |
+| `4` | `API / Interface / Query / Command Clarity` |  |  |  |  |
+| `5` | `Separation of Concerns and File Placement` |  |  |  |  |
+| `6` | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` |  |  |  |  |
+| `7` | `Naming Quality and Local Readability` |  |  |  |  |
+| `8` | `API/E2E Readiness` |  |  |  |  |
+| `9` | `Runtime Correctness And Behavioral Fidelity` |  |  |  |  |
+| `10` | `No Backward-Compatibility / No Legacy Retention` |  |  |  |  |
+| `11` | `Cleanup Completeness` |  |  |  |  |
 
 Rules:
 - Do not record raw numbers without explanation.

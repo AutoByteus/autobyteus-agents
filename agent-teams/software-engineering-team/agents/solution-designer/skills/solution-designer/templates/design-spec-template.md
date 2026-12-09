@@ -284,7 +284,12 @@ Name which boundaries are authoritative public entrypoints versus internal owned
 
 ## Dependency Rules
 
-State who may depend on, call, or emit to whom, and name the shortcuts or cross-boundary dependencies that are forbidden.
+List the planned dependency graph of the area ([Principle 11](../references/design-principles.md#11-dependency-direction)): each dependency between owners or modules that the change adds or keeps, with the spine step or off-spine concern that uses it, and the forbidden shortcuts and cross-boundary dependencies. Code review compares the code's real imports with this list.
+
+| From (Owner / Module) | To | Used By (Spine Step Or Off-Spine Concern) | `Allowed` / `Forbidden` (Shortcut, Back Edge, Cycle, Boundary Bypass) |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
 Make boundary-bypass rules explicit when one public boundary is supposed to encapsulate a lower-level concern.
 State how each owner this change adds or touches receives its collaborators (constructor or call argument, from the composition root), and list each process-wide binding, registry, or singleton, and each collaborator connected after construction, that the design adds or uses to reach an owner, with why Principle 13's conditions hold (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership), or `None` (Principle 13).
 

@@ -61,6 +61,8 @@ After the initial review result, complete the applicable prior-finding resolutio
 
 Apply the remaining technical sections proportionately. If a whole section is genuinely inapplicable, write `N/A` with a short reason; do not invent a design concern to populate the template.
 
+**Focus:** the ownership verdicts (Boundary Encapsulation, Existing Capability Reuse, Ownership Overlap), Dependency Direction and the Design Walk carry most of the review's weight. Do them first, with code evidence, and each has its own scorecard category, so a `Medium` finding in any of them fails the review.
+
 Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design records a deviation from a principle, judge the reason: when it holds for this case, the check passes as `Pass — deviation recorded, reason holds`, with where the reason is recorded. Fail a check for a concrete problem the design causes, not for a structure you would prefer; a preference goes under Residual Risks as a suggestion.
 
 ## Supplemental Artifact Coherence Verdict
@@ -126,9 +128,9 @@ Check the design's overlap check against the code (Principle 10): for every new 
 
 ## Dependency Direction / Forbidden Shortcut Verdict
 
-| Owner / Boundary | Allowed Dependencies Are Clear? (`Pass`/`Fail`) | Forbidden Shortcuts Are Explicit? (`Pass`/`Fail`) | Direction Is Coherent With Ownership? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
+| Owner / Boundary | Allowed Dependencies Are Clear? (`Pass`/`Fail`) | Forbidden Shortcuts Are Explicit? (`Pass`/`Fail`) | Direction Is Coherent With Ownership? (`Pass`/`Fail`) | Each Edge Used By A Spine Step; No Cycle; No Shared Or Core Module Depending On A Feature? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
 
 Owners receive their collaborators from the composition root; a process-wide binding, registry, or singleton, or a collaborator connected after construction, that reaches an owner is absent or meets Principle 13's conditions (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership); no missing collaborator becomes a silent no-op or fallback (Principle 13): `Pass` / `Fail`
 
@@ -206,7 +208,7 @@ Do not classify a general version-agnostic reader as backward compatibility mere
 
 ## Design Walk Verdict
 
-The design records its walk (Principle 19). Repeat the walks yourself with the code: each use case, errors and refusals included, through the target spines; each dependency used by a spine step; the change inventory covering the area: `Pass` / `Fail`
+The design records its walk (Principle 19). Repeat the walks yourself with the code: each use case, errors and refusals included, through the target spines, with every rule it needs decided by a named owner and none left for implementation; each dependency used by a spine step; the change inventory covering the area: `Pass` / `Fail`
 
 ## Material Premise Validation (Only When Needed)
 
@@ -294,13 +296,14 @@ Severity:
 | 1 | `Behavior Basis And Product Reality` | Routing Classification, Behavior Basis, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 2) |  |  |
 | 2 | `Data Contract And Persisted-Data Transition` | Data Contract, Persisted-Data Transition (3, 4); `N/A` when no stored or exchanged shape changes |  |  |
 | 3 | `Data-Flow Spine Inventory and Clarity` | Spine Inventory (5, 7) |  |  |
-| 4 | `Ownership Clarity and Boundary Encapsulation` | Boundary Encapsulation, Ownership Overlap, Dependency Direction, Subsystem Allocation (6, 8, 10, 11, 13) |  |  |
-| 5 | `API / Interface / Query / Command Clarity` | Interface Boundary (8, 12) |  |  |
-| 6 | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` | Capability Reuse, Reusable Owned Structures, Shared Structure Tightness (7, 9, 14) |  |  |
-| 7 | `Separation of Concerns and File Placement` | File Responsibility, Placement (15) |  |  |
-| 8 | `No Backward-Compatibility / No Legacy Retention` | Legacy / Backward-Compatibility (16) |  |  |
-| 9 | `Cleanup Completeness` | Removal / Decommission, dead code included (16, 17) |  |  |
-| 10 | `Design Actionability` | Task Design Health, Change / Refactor Safety, Example Adequacy, Design Walk (18, 19) |  |  |
+| 4 | `Ownership Clarity and Boundary Encapsulation` | Boundary Encapsulation, Ownership Overlap, Subsystem Allocation (6, 8, 10) |  |  |
+| 5 | `Dependency Graph And Direction` | Dependency Direction, with the planned graph's edges, cycles and back edges (11, 13) |  |  |
+| 6 | `API / Interface / Query / Command Clarity` | Interface Boundary (8, 12) |  |  |
+| 7 | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` | Capability Reuse, Reusable Owned Structures, Shared Structure Tightness (7, 9, 14) |  |  |
+| 8 | `Separation of Concerns and File Placement` | File Responsibility, Placement (15) |  |  |
+| 9 | `No Backward-Compatibility / No Legacy Retention` | Legacy / Backward-Compatibility (16) |  |  |
+| 10 | `Cleanup Completeness` | Removal / Decommission, dead code included (16, 17) |  |  |
+| 11 | `Design Actionability` | Task Design Health, Change / Refactor Safety, Example Adequacy, Design Walk (18, 19) |  |  |
 
 - Overall (`/10`): the average of the applicable categories, one decimal, for the summary only.
 - The clean-pass bar is `9` in every applicable category: a `Pass` has no open `Medium` or `High` finding. A `Low` finding may pass; the handoff to implementation names it.
