@@ -150,7 +150,7 @@ Module graph of the current code: the tool or parser, the commit, the module pai
 The planned graph is explicit (`Pass`/`Fail`):
 - each dependency the change adds or keeps in the area is listed, each end named by its owner and its path or module, precisely enough that a dependency checker could enforce it after implementation;
 - each edge names the spine step or off-spine concern that uses it, and the forbidden shortcuts are listed;
-- each dependency is one static imports show, in its explicit form where one fits (an event through a typed subscription or typed event, injection through the constructor, a choice by name through a typed map, data through its owner; Principle 13); each one they still do not show (a plugin loaded at runtime, a call or event between processes, a framework callback) is declared with the typed contract both sides import, where it is declared and wired, and why no explicit form fits;
+- each flow through a design pattern (an event reaching its listeners, a plugin loaded from a manifest, a framework callback) is drawn on its spine, not listed as a dependency, and the contract its files share has one owner they import (Principles 5, 10);
 - each owner the change adds or touches receives its collaborators from the composition root, and each process-wide binding, registry, singleton, or after-construction connection that reaches an owner meets Principle 13's conditions (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership); no missing collaborator becomes a silent no-op or fallback.
 
 | Common Dependency Break (Principle 11) | The Change Adds Or Extends It? (`No`/`Yes`; only kept: follow-up ID) | Evidence (Edge, `path:line`) | Ownership Cause And The Move That Removes It | Verdict (`Pass`/`Pass — deviation recorded, reason holds`/`Fail`) |
@@ -159,7 +159,7 @@ The planned graph is explicit (`Pass`/`Fail`):
 | An edge pointing back against a spine whose need none of Principle 11's cases resolves |  |  |  |  |
 | A shared, core, or lower-level module depending on a feature or higher-level module |  |  |  |  |
 | A boundary bypass: a caller, another feature included, depending on a boundary and one of its internals, or a layer reaching past the boundary that owns a deeper one |  |  |  |  |
-| A hidden dependency: a lookup or after-construction connection that fails Principle 13's conditions; a dependency static imports do not show where an explicit form fits; or one declared without its typed contract or why no explicit form fits |  |  |  |  |
+| A hidden dependency: a lookup or after-construction connection that fails Principle 13's conditions |  |  |  |  |
 | A hidden edge no spine step or off-spine concern uses, or a missing edge where a spine step's owner has no way to get what it needs |  |  |  |  |
 
 Each claim in the design about imports ("imports only X", "a leaf module"), checked with the same tool or parser: `Pass` / `Fail` / `N/A`
@@ -315,10 +315,10 @@ Score after the findings, on every completed review round, including a `Fail`. T
 - `Medium`: any other real problem in the architecture. These are the criteria this review pushes hardest, so none of them is `Low`:
   - category 1: a use case in the area missing from the design, or one without its spines; a refactor the area needs that the health assessment leaves undecided;
   - category 2: a field without one meaning, a writer and a reader; a fact stored twice;
-  - category 3: a spine that skips an owner, has two owners at one step, or cannot be followed in call order;
+  - category 3: a spine that skips an owner, has two owners at one step, or cannot be followed in call order; a flow through a design pattern (an event, a plugin, a callback) that no spine shows;
   - category 4: a caller planned to depend on an owner and one of its internals (Authoritative Boundary Rule); a boundary that does not offer what its callers need, so they would bypass it;
-  - category 5: a decision, fact, identity, timer, or publication with two owners; a new owner where an existing one should be reused; an overlap verdict that does not hold against the code; a coordination policy split across callers; a word with two meanings; a resource that grows with no owner;
-  - category 6: any of the common dependency breaks the change adds or extends; a planned graph too vague to check, or missing when the change adds dependencies; a dependency static imports do not show where an explicit form fits, or one the design does not declare with its typed contract and why no explicit form fits;
+  - category 5: a decision, fact, identity, timer, or publication with two owners; a new owner where an existing one should be reused; an overlap verdict that does not hold against the code; a coordination policy split across callers; a word with two meanings; a resource that grows with no owner; a contract (an event, message or plugin interface) with no one owner its files import;
+  - category 6: any of the common dependency breaks the change adds or extends; a planned graph too vague to check, or missing when the change adds dependencies;
   - category 7: an interface, API, query, or command with more than one subject or an implicit identity shape; an empty indirection (Principle 8);
   - category 8: a shared structure with redundant fields or two overlapping representations of one subject; a structure copied across files instead of kept in one owned file;
   - category 9: a file mapped to two owners; an owner placed in a subsystem or folder that does not own its kind of work;
