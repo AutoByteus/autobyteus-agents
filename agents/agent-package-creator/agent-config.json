@@ -7,13 +7,13 @@
     "search_memory",
     "get_handoff_rules",
     "send_message_to",
-    "create_sandbox",
-    "run_in_sandbox",
-    "destroy_sandbox"
+    "create_computer",
+    "run_in_computer",
+    "destroy_computer"
   ],
   "skillNames": [
     "agent-package-creation",
     "agent-package-evaluation",
-    "autobyteus-sandboxes"
+    "autobyteus-computers"
   ]
 }
