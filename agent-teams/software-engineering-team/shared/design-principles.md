@@ -43,7 +43,7 @@ This is the canonical shared design reference for the software engineering team.
 
 ## The Approach: Data And Spine First, Practices In Context
 
-A design follows a path, and the Core Principles are written in its order: understand the behavior as use cases, design the data, draw the spines, settle ownership, derive dependencies and interfaces, map owners to files, remove what the target replaces, then write the design down and validate it. Each step works from what the steps before it settled. When a change stores data or passes it across a boundary, the method starts with the data: design the data contract and prove that it serves every supported flow before any other design decision (Principle 3). The layers above are shaped by the data, so a contract left to fall out of the code bends the logic built on it. Then the method is spine first: each use case has its end-to-end data-flow spine, with its secondary, return/event and bounded local spines (Principle 5). The spines locate ownership: each node on them owns something concrete (Principle 6), and the concerns around them attach to an owner (Principle 7). Most dependencies follow from this: each owner depends on the next owner on its spine and on the concerns it uses (Principle 11). A dependency the spine does not show, above all one that points back against it, is the one to look at closely. Owners group into subsystems and modules, and those map to files (Principles 14, 15). Two checks run across the whole design before it is handed on: each decision, fact, identity, timer and publication has one owner (Principle 10), and every use case, its errors and refusals included, has been walked through the target spines (Principle 19).
+A design follows a path, and the Core Principles are written in its order: understand the behavior as use cases, design the data, draw the spines, settle ownership, derive dependencies and interfaces, map owners to files, remove what the target replaces, then write the design down and validate it. Each step works from what the steps before it settled. When a change stores data or passes it across a boundary, the method starts with the data: design the data contract and prove that it serves every supported flow before any other design decision (Principle 3). The layers above are shaped by the data, so a contract left to fall out of the code bends the logic built on it. Then the method is spine first: each use case has its end-to-end data-flow spine, with the secondary spines attached to it: return/event and bounded local (Principle 5). The spines locate ownership: each node on them owns something concrete (Principle 6), and the concerns around them attach to an owner (Principle 7). Most dependencies follow from this: each owner depends on the next owner on its spine and on the concerns it uses (Principle 11). A dependency the spine does not show, above all one that points back against it, is the one to look at closely. Owners group into subsystems and modules, and those map to files (Principles 14, 15). Two checks run across the whole design before it is handed on: each decision, fact, identity, timer and publication has one owner (Principle 10), and every use case, its errors and refusals included, has been walked through the target spines (Principle 19).
 
 The other principles are practices that support this method. Each exists to keep ownership, ordering and behavior clear and correct, and each fits some contexts and not others. Practices can pull against each other: extract a shared structure or keep two apart (14), split a file or keep the codebase's layout (15), add a port or give consumers the owner (8), pass a collaborator in or connect it after construction (13). The context decides which one applies. This holds for every role that uses these principles: designing, reviewing a design, implementing, and reviewing code. Examples 9 and 11 in the team's design examples show practices chosen by context.
 
@@ -93,8 +93,9 @@ principles and respect the project's own as well.
 - `Use case`: an actor or event, a trigger, and the outcome the user or calling system sees, with the error and refusal outcomes the requirements name. Each in-scope use case has a status: `New`, `Changed`, `Refactored`, `Removed` or `Passing through` (Principle 1).
 - `Area`: the owners and files on all spines of all in-scope use cases, existing and planned.
 - `Primary spine`: the main top-level business-relevant spine for one in-scope use case. There can be multiple primary spines in one design when multiple use cases or major business paths are in scope.
+- `Secondary spine`: a return/event or bounded local spine. It carries out part of a step on another spine and is attached at that step's node (Principle 5).
 - `Return/Event spine`: a meaningful return path, callback path, or event-propagation path that matters to the behavior. It may move outward, upward, or back across boundaries; direction is not the deciding factor, business relevance is. It is attached at the node that returns the result or publishes the event (Principle 5).
-- `Bounded local spine`: an internal flow inside one owner, such as an event loop, worker cycle, state machine, queue dispatcher, or callback dispatch path. It is attached at the node or nodes whose owner runs it, and that owner is its parent owner. It adds local detail; it does not replace the longer primary spine.
+- `Bounded local spine`: an internal flow inside one owner, such as an event loop, worker cycle, state machine, queue dispatcher, or callback dispatch path. It is attached at the node or nodes whose owner runs it; that owner is its parent owner and its governing owner. It adds local detail; it does not replace the longer primary spine.
 - `Supported product scenario`: a task-relevant behavior initiated by a real actor, supported system or operational event, or governing contract, with a coherent goal or event, a supported entry surface, an expected outcome, and an evidence-backed path through the relevant lifecycle.
 - `Scenario validity`: whether a scenario represents a supported normal workflow or an explicitly supported edge workflow, rather than merely a mechanically possible sequence.
 
@@ -223,12 +224,13 @@ For each use case, trace its current spines from the code, then design its targe
 
 #### 5. Data-Flow Spines For Each Use Case
 
-- **Spines per use case.** Each use case on the list (Principle 1) gets its own spines: its primary spine and the secondary, return/event and bounded local spines it needs to reach its outcome. For existing behavior, trace the current spines from the code before designing the target ones.
+- **Spines per use case.** Each use case on the list (Principle 1) gets its own spines: its primary spine and the secondary spines it needs to reach its outcome, return/event and bounded local. For existing behavior, trace the current spines from the code before designing the target ones.
 - **The area** is the union of the owners and files on all spines of all use cases, existing and planned. The ownership descriptions (Principle 6), the overlap check (Principle 10) and the change inventory (Principle 18) cover the whole area.
 - Build the spine inventory early and use it to decide ownership and decomposition.
 - A practical spine inventory row should usually capture:
   - `spine_id`
   - scope
+  - use case(s)
   - attached at (a secondary spine: the spine ID and node or nodes)
   - start
   - end
@@ -236,14 +238,11 @@ For each use case, trace its current spines from the code, then design its targe
   - why it matters
 - Enumerate all relevant spines explicitly, not only the biggest one:
   - primary spines,
-  - secondary spines,
-  - return/event spines,
-  - bounded local spines inside one owner when a loop, worker cycle, state machine, or dispatcher materially affects the design.
+  - their secondary spines:
+    - return/event spines,
+    - bounded local spines inside one owner when a loop, worker cycle, state machine, or dispatcher materially affects the design.
 - `Primary` is per use case/path, not globally singular. If two important use cases each have a top-level business path, both can have their own primary spine.
 - For each spine, state its start, end, owner, and why it exists. Write each primary spine as a short arrow chain in the actual call order, callbacks and hooks included, with one governing owner per node, and name its main-line nodes in natural domain language.
-- **Each secondary spine is attached.** Every spine other than a primary one, return/event and bounded local spines included, carries out part of a step on another spine, so it names where it is attached: the spine ID and the node, for example `DS-002 at OrderService.cancelOpenOrders`. A return/event spine is attached at the node that returns the result or publishes the event; a bounded local spine at the node whose owner runs it, and that owner is its parent owner. One secondary spine may be attached at several nodes, when one local flow such as a state machine serves several steps or use cases, and it may be attached to another secondary spine; following the attach points always ends at a primary spine, and so at a use case.
-  - Why: the primary spine stays short, and each attached spine shows how its step is carried out, so the use case reads complete. The attach points show where the code must call the local flow or publish the event, and which use cases a change to that flow affects. A spine attached at several nodes shows one decision serving them all.
-  - A secondary spine attached nowhere has no reason in the design, like an edge no spine uses (Principle 11).
 - Keep only true main-line nodes on each spine.
 - `Spine Span Sufficiency Rule` (mandatory): a primary spine must be stretched far enough to expose the real business path, not only the local edited segment.
 - The primary spine should usually show:
@@ -254,14 +253,17 @@ For each use case, trace its current spines from the code, then design its targe
   - the meaningful downstream effect, returned result, or emitted consequence.
 - Practical default: use at least `4-5` meaningful nodes on the primary spine unless the full real path is genuinely smaller.
 - A bounded local/internal spine is additive detail. It does not replace the longer primary spine when the longer spine is needed to judge ownership, API shape, or business meaning correctly.
+- **Each secondary spine is attached.** A secondary spine carries out part of a step on another spine, so it names where it is attached: the spine ID and the node, for example `DS-002 at OrderService.cancelOpenOrders`. A return/event spine is attached at the node that returns the result or publishes the event; a bounded local spine at the node whose owner runs it, and that owner is its parent owner and governing owner. One secondary spine may be attached at several nodes, when one local flow such as a state machine serves several steps or use cases, and it may be attached to another secondary spine; following the attach points always ends at a primary spine, and so at a use case.
+  - Why: the primary spine stays short, and each attached spine shows how its step is carried out, so the use case reads complete. The attach points show where the code must call the local flow or publish the event, and which use cases a change to that flow affects. A spine attached at several nodes shows one decision serving them all.
+  - A secondary spine attached nowhere has no reason in the design, like an edge no spine uses (Principle 11).
 - Shapes:
   - Good: `Browser UI -> Session Bootstrap -> Runtime Invocation -> Exposure Composer -> Browser Surface`
   - Bad: `Exposure Composer -> Browser Surface`
   - Common: CRUD/request `Frontend -> API -> Service -> Repository -> Database`; runtime/worker `API -> Run -> Runtime -> Worker/Event Loop`; bounded local loop/state `Queue/Event Source -> Loop/State Machine -> Handler/Transition -> Output/Next Event`.
-  - Pairing: primary spine `Request Surface -> Session Owner -> Runtime -> Event Loop Owner`, with the bounded local spine inside `Event Loop Owner`: `Receive Event -> Normalize -> Select Handler -> Apply Transition -> Emit Next Event`.
+  - Pairing: primary spine `Request Surface -> Session Owner -> Runtime -> Event Loop Owner`, with the bounded local spine attached at `Event Loop Owner`: `Receive Event -> Normalize -> Select Handler -> Apply Transition -> Emit Next Event`.
 - **Design patterns build flows; they are not dependencies** ([Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows)). What a pattern does at runtime is a flow, drawn as a spine: an event's path from sender to listeners is a return/event spine at the sending node, and a state machine or event loop inside one owner is a bounded local spine. The sender does not depend on its listeners. Each listener, handler or plugin the code registers belongs on a spine.
-- **Signals:** a use case, side path or passing-through flow with no spine; the declared inventory is incomplete, or the main line, secondary lines, or bounded local spines are hard to draw (the design is probably fragmented); many peer coordinators with no obvious main line; important spines left implicit instead of named; the named spine stops at the local edited helper and hides the initiating surface, authoritative owner boundary, or downstream consequence; event loops or state machines materially affect the behavior but no bounded local spine is described; a secondary spine attached nowhere, or a bounded local spine whose parent owner does not own the node it is attached at; a governing owner written as "A + B"; a function passed to one mechanism so it can reach another collaborator (Principle 8).
-- **Check:** What are the primary, secondary, return/event, and bounded local spines for each use case? With several use cases or major business paths, does each have its own primary spine instead of one vague chain? Is each primary spine stretched to the real business path, authoritative owner, and downstream consequence? Which bounded local spines exist inside owned nodes, and where do they start and end? Where is each secondary spine attached, and does every chain of attach points end at a primary spine? What are the main domain subject nodes on each spine? What are the return/event spines when the change is async or event-driven?
+- **Signals:** a use case, side path or passing-through flow with no spine; the declared inventory is incomplete, or the main line or its secondary spines are hard to draw (the design is probably fragmented); many peer coordinators with no obvious main line; important spines left implicit instead of named; the named spine stops at the local edited helper and hides the initiating surface, authoritative owner boundary, or downstream consequence; event loops or state machines materially affect the behavior but no bounded local spine is described; a secondary spine attached nowhere, or a bounded local spine attached at a node its governing owner does not own; a governing owner written as "A + B"; a function passed to one mechanism so it can reach another collaborator (Principle 8).
+- **Check:** What are the primary spine and the secondary spines (return/event, bounded local) for each use case? With several use cases or major business paths, does each have its own primary spine instead of one vague chain? Is each primary spine stretched to the real business path, authoritative owner, and downstream consequence? Which bounded local spines exist inside owned nodes, and where do they start and end? Where is each secondary spine attached, and does every chain of attach points end at a primary spine? What are the main domain subject nodes on each spine? What are the return/event spines when the change is async or event-driven?
 
 ### Step 4: Settle Ownership
 
@@ -683,7 +685,7 @@ informs routing; the team's handoff rules choose the recipients.
 ## Common Local Patterns
 
 Use these only when they solve a local problem inside a clear owner or off-spine concern.
-These patterns are secondary to the primary execution/data-flow spine and ownership model. Each is several files connected by ordinary imports, and what it does at runtime is a flow on a spine, not a dependency ([Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows)).
+These patterns serve the primary execution/data-flow spine and the ownership model; they do not replace them. Each is several files connected by ordinary imports, and what it does at runtime is a flow on a spine, not a dependency ([Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows)).
 Do not introduce a pattern if it obscures the spine, blurs ownership, or creates generic coordination blobs. For a repository or a manager, callers above the owning boundary still depend only on that boundary (Principle 6).
 
 ### State Machine
@@ -702,7 +704,7 @@ Do not introduce a pattern if it obscures the spine, blurs ownership, or creates
 ### Observer / Event Notification
 
 - Solves: an owner announces a change without knowing who reacts.
-- Best fit: the owner of the fact defines the event type and the listeners import it (Principle 10); the composition root or an event manager connects them; the path from sender to listeners is a return/event spine at the sending node (Principle 5).
+- Best fit: the owner of the fact defines the event type and the listeners import it (Principle 10); the composition root or an event manager connects them; the path from sender to listeners is a return/event spine attached at the sending node (Principle 5).
 - Avoid: an event name written as a bare string in several files; two modules publishing the same event; events that hide a sequence one owner should drive (Principle 8).
 - It is a pattern, not a dependency: its files depend on each other by imports (sender to event manager, manager to its registry, listener to manager and event type), and the sender does not depend on its listeners.
 

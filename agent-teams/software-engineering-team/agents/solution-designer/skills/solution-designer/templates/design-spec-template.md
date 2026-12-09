@@ -178,7 +178,7 @@ When migration is required, complete or gate it before affected current runtime 
 
 ## Data-Flow Spine Inventory
 
-List every relevant spine that matters to understanding the design, per use case: each use case's primary spine and the secondary, return/event and bounded local spines it needs. For existing behavior, trace the current spine from the code first. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1). Each return/event or bounded local spine names where it is attached: the spine ID and the node or nodes whose step it carries out (Principle 5).
+List every relevant spine that matters to understanding the design, per use case: each use case's primary spine and the secondary spines it needs, return/event and bounded local. For existing behavior, trace the current spine from the code first. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1). Each secondary spine names where it is attached: the spine ID and the node or nodes whose step it carries out (Principle 5).
 
 | Spine ID | Scope (`Primary End-to-End`/`Return-Event`/`Bounded Local`) | Use Case(s) | Attached At (`Return-Event`/`Bounded Local`: Spine ID At Node(s); `Primary End-to-End`: `-`) | Start | End | Governing Owner | Why It Matters |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -199,7 +199,7 @@ Write the return or event flow on the same principle as the execution spine. Nam
 
 Use this section when an event loop, worker loop, state machine, dispatch cycle, or callback flow materially shapes one owner's behavior.
 For each one, name:
-- attached at: the spine ID and the node or nodes whose owner runs it (`DS-001 at <node>`); that owner is its parent owner
+- attached at: the spine ID and the node or nodes whose owner runs it (`DS-001 at <node>`); that owner is its parent owner and its governing owner in the inventory
 - short arrow chain
 - why this bounded local spine matters
 

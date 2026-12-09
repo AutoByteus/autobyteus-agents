@@ -727,7 +727,7 @@ The overall business flow is still end to end, but one owner uses a state machin
 | Spine ID | Scope | Attached At | Start | End | Governing Owner | Why It Matters |
 | --- | --- | --- | --- | --- | --- | --- |
 | DS-301 | `Primary End-to-End` | - | `API Request` | `Persistence + Notification Trigger` | `WorkflowInstanceService` | top-level business flow |
-| DS-302 | `Bounded Local` | `DS-301 at WorkflowInstance` | `Current Workflow State` | `Next Workflow State` | `WorkflowStateMachine` | lifecycle transition logic |
+| DS-302 | `Bounded Local` | `DS-301 at WorkflowInstance` | `Current Workflow State` | `Next Workflow State` | `WorkflowInstance` | lifecycle transition logic |
 
 ### Primary Execution Spine
 
@@ -735,7 +735,7 @@ The overall business flow is still end to end, but one owner uses a state machin
 
 ### Bounded Local Spine
 
-Attached at `DS-301 at WorkflowInstance`, where the instance hands its current state and an event to the machine. Parent owner: `WorkflowInstance`, which owns `WorkflowStateMachine`.
+Attached at `DS-301 at WorkflowInstance`, where the instance hands its current state and an event to the machine. Parent and governing owner: `WorkflowInstance`, which owns `WorkflowStateMachine`.
 
 `Current State -> Transition Rule -> Next State -> Side-Effect Command`
 
@@ -746,7 +746,7 @@ Attached at `DS-301 at WorkflowInstance`, where the instance hands its current s
 | `WorkflowController` | request boundary | request parsing |
 | `WorkflowInstanceService` | use-case owner | workflow orchestration |
 | `WorkflowInstance` | domain owner | workflow data and invariants |
-| `WorkflowStateMachine` | bounded local owner, inside `WorkflowInstance` | transition policy |
+| `WorkflowStateMachine` | the state machine of `WorkflowInstance` (DS-302) | transition policy, for `WorkflowInstance` |
 | `WorkflowRepository` | persistence boundary | state persistence |
 
 ### Off-Spine Concerns Around The Spine
@@ -979,12 +979,12 @@ A library system lends books. Members borrow at the desk; `LoanPolicy` computes 
 
 ### Spines
 
-| Spine | Kind | UC | Start | End | Governing owner |
-| --- | --- | --- | --- | --- | --- |
-| DS-1 | Primary | UC-1 | Renew button | Result shown | `LoanService` |
-| DS-2 | Return | UC-1 | `LoanService` result | Renew button | `LoanService` |
-| DS-3 | Bounded local | UC-2 | Nightly timer | Reminder sent | `OverdueScheduler` |
-| DS-4 | Primary | UC-3 | Desk checkout | Loan saved | `LoanService` |
+| Spine | Kind | UC | Attached at | Start | End | Governing owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| DS-1 | Primary | UC-1 | - | Renew button | Result shown | `LoanService` |
+| DS-2 | Return/event | UC-1 | `DS-1 at LoanService` | `LoanService` result | Renew button | `LoanService` |
+| DS-3 | Primary | UC-2 | - | Nightly timer | Reminder sent | `OverdueScheduler` |
+| DS-4 | Primary | UC-3 | - | Desk checkout | Loan saved | `LoanService` |
 
 `DS-1`: Member asks to renew (RenewButton, `app/RenewButton.tsx`, planned) → Renewal requested (LoanApi, `api/loan-api.ts:40`) → Renewal decided (LoanService, `loans/loan-service.ts:15`) → Hold checked (HoldQueue, `holds/hold-queue.ts:40`) → Due date computed (LoanPolicy, `loans/loan-policy.ts:12`) → Loan saved (LoanRepository, `loans/loan-repository.ts:22`).
 
