@@ -1,4 +1,4 @@
-# Text Quality Criteria
+# Writing Anti-Patterns
 
 Each line of a package must change what an agent does. Every `analyze` and `update` measures each file of the affected package against these criteria, and writes the analysis's **Text quality** table: one row per place that fails, and for a criterion with no failure, one row with the measurement that shows it is clean. A criterion without a measurement is not checked.
 

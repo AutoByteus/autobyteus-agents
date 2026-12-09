@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure a package's text for the text-quality criteria.
+"""Measure a package's text for the writing anti-patterns.
 
 usage: text-measures.py PATH... [--before YYYY-MM-DD] [--outputs GLOB] [--traces DIR]
 

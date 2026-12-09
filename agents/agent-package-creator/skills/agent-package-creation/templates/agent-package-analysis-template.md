@@ -64,7 +64,7 @@ The levels of [principles §4](../references/package-design-principles.md#4-appl
 
 ### Text quality (mandatory)
 
-Every file of the affected package, measured against each of the [text-quality criteria](../references/text-quality-criteria.md) (`text-measures.py` gives the numbers). One row per place that fails. A criterion with no failure gets one row with the measurement that shows it is clean; a criterion without a measurement is not checked.
+Every file of the affected package, measured against each of the [writing anti-patterns](../references/writing-anti-patterns.md) (`text-measures.py` gives the numbers). One row per place that fails. A criterion with no failure gets one row with the measurement that shows it is clean; a criterion without a measurement is not checked.
 
 | Criterion | File and place | Text (short) | Why it fails | Evidence (measurement, citation count, `git blame`) | Fix |
 | --- | --- | --- | --- | --- | --- |
