@@ -37,7 +37,28 @@ Round rules:
 - Keep the current structural verdicts complete. Revalidate affected and previously failing checks, and preserve still-valid evidence for unaffected checks instead of repeating the review solely to rewrite unchanged content.
 - Set `Current Review Round` to `1` when no prior canonical result exists. If a prior report exists without a revision record, record that result as an unrecorded baseline and create `ARCH-REV-001`; never infer a prior `Pass` from missing history.
 
-## Upstream Behavior And Production-Path Basis Confirmation
+## Review Order And Weight
+
+The sections below follow the steps of the design path in [design-principles.md](../references/design-principles.md#core-principles), the order the design spec was written in:
+
+1. Understand the behavior: Use Cases And Behavior Basis, Supplemental Artifact Coherence, Task Design Health Assessment.
+2. Design the data: Data Contract, Persisted-Data Transition.
+3. Draw the spines: Spine Inventory.
+4. Settle ownership: Boundary Encapsulation, Existing Capability / Subsystem Reuse, Ownership Overlap.
+5. Derive dependencies and interfaces: Dependency Graph, Interface Boundary.
+6. Map owners to files: Subsystem Allocation, Reusable Owned Structures, Shared Structure Tightness, File Responsibility, Placement.
+7. Remove what the target replaces: Removal / Decommission, Legacy.
+8. Write the design down and validate it: Change / Refactor Safety, Example Adequacy, Design Walk.
+
+Then Material Premise Validation for a finding that rests on an assumed scenario, Unresolved Gaps, the Review Decision, Findings and the Review Scorecard.
+
+**Where the weight is.** The scorecard scores the architecture itself in six categories, and the bar is `9.5` in each: in all six, a real problem in the architecture is at least `Medium` and fails the review. Ownership (step 4, with the owner-to-file mapping of step 6) and dependencies (step 5) carry the most; spend most of the review there, with code evidence. Search the code for existing owners yourself and open the lines the design cites. Overlapping ownership becomes duplicate code once owners are mapped to files. Dependencies are where an architecture commonly breaks, and the planned graph is the part of the design a static check can verify after implementation, so it must be explicit and free of the common breaks.
+
+Apply the sections proportionately. If a whole section is genuinely inapplicable, write `N/A` with a short reason; do not invent a design concern to populate the template.
+
+Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design records a deviation from a principle, judge the reason: when it holds for this case, the check passes as `Pass — deviation recorded, reason holds`, with where the reason is recorded. Fail a check for a concrete problem the design causes, not for a structure you would prefer; a preference goes under Residual Risks as a suggestion.
+
+## Use Cases And Behavior Basis
 
 Complete this understanding and alignment gate before applying the structural checks below. Understand the approved business intent and relevant existing behavior, then confirm the design spec's use cases and production paths against the approved requirements, investigation evidence, and real current code. This is technical validation of the architecture basis, not a review or reapproval of the business decision and not an invitation to reconstruct behavior from isolated code.
 
@@ -51,19 +72,13 @@ Complete this understanding and alignment gate before applying the structural ch
 - Use cases missing from the design, judged against the requirements, not the design's own account: side paths, refusals and passing-through flows in the area included (Principles 1, 5); each is a row below:
 - Statements about existing code the design relies on, opened at their cited lines (an unsourced or false one is a finding; Principle 1):
 
-| UC ID | Status | Design Alignment With Approved Intent (`Pass`/`Fail`) | Approved Trigger / Contract And Current-State Evidence (`Pass`/`Fail`/`Unclear`) | Has Its Spines; Target Outcome / Path / Spine Coherence (`Pass`/`Fail`/`Unclear`) | Status (`Confirmed`/`Needs Correction`/`Unclear`) | Required Action |
+| UC ID | UC Status | Design Alignment With Approved Intent (`Pass`/`Fail`) | Approved Trigger / Contract And Current-State Evidence (`Pass`/`Fail`/`Unclear`) | Has Its Spines; Target Outcome / Path / Spine Coherence (`Pass`/`Fail`/`Unclear`) | Review Status (`Confirmed`/`Needs Correction`/`Unclear`) | Required Action |
 | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |
 
 Reuse the requirements' `UC-*` IDs. Assign a provisional ID only when concrete evidence reveals a supported use case missing upstream. A missing passing-through use case in the design's area is a `Design Impact`; a missing use case with intended behavior of its own is a `Requirement Gap` for the Solution Designer, not authoritative until the requirements basis receives any required user approval. Do not create a use case from technical possibility alone. An overall `Confirmed` status requires every relevant row to be `Confirmed` and every prospective `Design Impact` blocker to pass scope traceability.
 
 After the initial review result, complete the applicable prior-finding resolution table in `architecture-review-revision-record.md` after confirming this behavior basis and before finalizing prospective new findings.
-
-Apply the remaining technical sections proportionately. If a whole section is genuinely inapplicable, write `N/A` with a short reason; do not invent a design concern to populate the template.
-
-**Focus:** the ownership verdicts (Boundary Encapsulation, Existing Capability Reuse, Ownership Overlap), Dependency Direction and the Design Walk carry most of the review's weight. Do them first, with code evidence, and each has its own scorecard category, so a `Medium` finding in any of them fails the review.
-
-Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design records a deviation from a principle, judge the reason: when it holds for this case, the check passes as `Pass — deviation recorded, reason holds`, with where the reason is recorded. Fail a check for a concrete problem the design causes, not for a structure you would prefer; a preference goes under Residual Risks as a suggestion.
 
 ## Supplemental Artifact Coherence Verdict
 
@@ -126,13 +141,24 @@ Check the design's overlap check against the code (Principle 10): for every new 
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
-## Dependency Direction / Forbidden Shortcut Verdict
+## Dependency Graph Verdict
 
-| Owner / Boundary | Allowed Dependencies Are Clear? (`Pass`/`Fail`) | Forbidden Shortcuts Are Explicit? (`Pass`/`Fail`) | Direction Is Coherent With Ownership? (`Pass`/`Fail`) | Each Edge Used By A Spine Step; No Cycle; No Shared Or Core Module Depending On A Feature? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |
+The design's Dependency Rules are its planned dependency graph ([Principle 11](../references/design-principles.md#11-dependency-direction)). Check that the graph is explicit, then check it, and the current code whose edges it keeps, for the common dependency breaks. Read the current imports of the area yourself, or run the project's dependency checker on the current code, so the edges the design keeps are the real ones.
 
-Owners receive their collaborators from the composition root; a process-wide binding, registry, or singleton, or a collaborator connected after construction, that reaches an owner is absent or meets Principle 13's conditions (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership); no missing collaborator becomes a silent no-op or fallback (Principle 13): `Pass` / `Fail`
+The planned graph is explicit (`Pass`/`Fail`):
+- each dependency the change adds or keeps in the area is listed, each end named by its owner and its path or module, precisely enough that a dependency checker could enforce it after implementation;
+- each edge names the spine step or off-spine concern that uses it, and the forbidden shortcuts are listed;
+- each dependency static imports do not show (an event subscription, a registration or injection by name, a route or plugin registration, reflection) is declared with where it is wired;
+- each owner the change adds or touches receives its collaborators from the composition root, and each process-wide binding, registry, singleton, or after-construction connection that reaches an owner meets Principle 13's conditions (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership); no missing collaborator becomes a silent no-op or fallback.
+
+| Common Dependency Break (Principle 11) | Found In The Planned Graph Or The Kept Code? (`No`/`Yes`) | Evidence (Edge, `path:line`) | Verdict (`Pass`/`Pass — deviation recorded, reason holds`/`Fail`) |
+| --- | --- | --- | --- |
+| A cycle between modules, directly or through a third |  |  |  |
+| An edge pointing back against a spine whose need none of Principle 11's cases resolves |  |  |  |
+| A shared, core, or lower-level module depending on a feature or higher-level module |  |  |  |
+| A boundary bypass: a caller, another feature included, depending on a boundary and one of its internals, or a layer reaching past the boundary that owns a deeper one |  |  |  |
+| A hidden dependency: a lookup or after-construction connection that fails Principle 13's conditions, or an undeclared dependency static imports do not show |  |  |  |
+| A hidden edge no spine step or off-spine concern uses, or a missing edge where a spine step's owner has no way to get what it needs |  |  |  |
 
 ## Interface Boundary Verdict
 
@@ -242,7 +268,7 @@ Record only concrete gaps discovered while validating the approved behavior basi
 
 ## Review Decision
 
-- `Pass`: the upstream behavior basis is confirmed, the design is ready for implementation, and no in-scope machinery or finding depends on an unsupported material premise.
+- `Pass`: the behavior basis is confirmed, every applicable scorecard category is at least `9.5`, the design is ready for implementation, and no in-scope machinery or finding depends on an unsupported material premise.
 - `Fail`: the design needs upstream rework before implementation should proceed.
 - `Blocked`: the review cannot finish because required input, evidence, or clarification is missing.
 
@@ -275,39 +301,44 @@ Rules:
 
 ## Review Scorecard
 
-Score after the findings, on every completed review round, including a `Fail`. Each finding lowers one category: the one whose verdict above it fails. A category's score is fixed by its worst open finding, so anyone can recompute it from the findings above; write no score that a finding does not explain.
+Score after the findings, on every completed review round, including a `Fail`. This scorecard is the architecture review's own: it scores the architecture in six categories. The code review scores code with different categories and its own bar.
 
-Severity:
-- `High`: the design breaks approved or preserved behavior on a supported path (a bug or behavior risk), leaves out a decision implementation cannot make safely (a required data contract, persisted-data decision, removal or transition), or rests in-scope machinery on an unsupported premise. An open `Requirement Gap` is `High` in category 1.
-- `Medium`: a concrete problem the design causes that does not break behavior now but will cost later: one fact or decision with two owners, a coordination policy split across callers, a boundary bypass, an empty indirection (Principle 8), a hidden dependency that fails Principle 13's conditions, a resource that grows with no owner, a word with two meanings.
-- `Low`: a gap that changes neither what is built nor how it behaves: a missing example, an inconsistent name or statement in the design, a stale reference.
-- Not a finding, so it cannot lower a score: a structure you would prefer, a recorded deviation whose reason holds, a premise that is `Not Reachable` or unsupported, a follow-up outside this ticket.
+**The score comes from the findings.** Each finding has a severity and lowers one category: the one whose verdicts above found it. A category's score follows from its open findings by the score table, so anyone can recompute it, and a score below `10` always names something to fix. Write no score that a finding does not explain.
 
-| Score | Worst open finding in the category |
+**Severity.** Choose it by the problem the design causes, not by the effort of the fix. When a finding sits between two severities, choose the higher.
+
+- `High`: the design breaks approved or preserved behavior on a supported path, leaves out a decision implementation cannot make safely (a required data contract, a persisted-data decision, a removal or transition), or rests in-scope machinery on an unsupported premise. An open `Requirement Gap` is `High` in category 1.
+- `Medium`: any other real problem in the architecture. These are the criteria this review pushes hardest, so none of them is `Low`:
+  - a use case in the area missing from the design, or one without its spines;
+  - a field without one meaning, a writer and a reader; a fact stored twice;
+  - a spine that skips an owner, has two owners at one step, or cannot be followed in call order;
+  - a decision, fact, identity, timer, or publication with two owners; a new owner where an existing one should be reused; an overlap verdict that does not hold against the code; a file mapped to two owners; a coordination policy split across callers; a word with two meanings; a resource that grows with no owner;
+  - any of the common dependency breaks; a planned graph too vague to check, or missing when the change adds dependencies; an empty indirection (Principle 8);
+  - a rule a use case needs that is left for implementation to decide; dead code in the touched files missing from the removal plan; a compatibility path the user did not approve.
+- `Low`: only a problem in how the design is written that changes neither what is built nor how it behaves: an unclear sentence, a stale reference, a name used inconsistently in the document, a missing example where the design is otherwise unambiguous.
+- Not a finding, so it cannot lower a score: a structure you would prefer where the design works and causes no problem; a recorded deviation whose reason holds; a premise that is `Not Reachable` or unsupported; a follow-up outside this ticket.
+
+| Score | Open findings in the category |
 | --- | --- |
 | `10` | none |
-| `9` | `Low` only |
-| `8` | a `Medium` |
+| `9.5` | one `Low` |
+| `9` | two or more `Low` |
+| `8` | a `Medium`, and no `High` |
 | `7` | a `High` |
 | `6` or lower | the category's basis is missing or contradicted (a spine that cannot be drawn, a required data contract absent, a `Contradicted` behavior basis); say which |
 
 | # | Category | From the verdicts above (Principles) | Score | Open finding IDs |
 | --- | --- | --- | --- | --- |
-| 1 | `Behavior Basis And Product Reality` | Routing Classification, Behavior Basis, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 2) |  |  |
-| 2 | `Data Contract And Persisted-Data Transition` | Data Contract, Persisted-Data Transition (3, 4); `N/A` when no stored or exchanged shape changes |  |  |
-| 3 | `Data-Flow Spine Inventory and Clarity` | Spine Inventory (5, 7) |  |  |
-| 4 | `Ownership Clarity and Boundary Encapsulation` | Boundary Encapsulation, Ownership Overlap, Subsystem Allocation (6, 8, 10) |  |  |
-| 5 | `Dependency Graph And Direction` | Dependency Direction, with the planned graph's edges, cycles and back edges (11, 13) |  |  |
-| 6 | `API / Interface / Query / Command Clarity` | Interface Boundary (8, 12) |  |  |
-| 7 | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` | Capability Reuse, Reusable Owned Structures, Shared Structure Tightness (7, 9, 14) |  |  |
-| 8 | `Separation of Concerns and File Placement` | File Responsibility, Placement (15) |  |  |
-| 9 | `No Backward-Compatibility / No Legacy Retention` | Legacy / Backward-Compatibility (16) |  |  |
-| 10 | `Cleanup Completeness` | Removal / Decommission, dead code included (16, 17) |  |  |
-| 11 | `Design Actionability` | Task Design Health, Change / Refactor Safety, Example Adequacy, Design Walk (18, 19) |  |  |
+| 1 | `Use Cases And Behavior Basis` | Routing Classification, Use Cases And Behavior Basis, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 2) |  |  |
+| 2 | `Data Contract And Persisted Data` | Data Contract, Persisted-Data Transition (3, 4); `N/A` when no stored or exchanged shape changes |  |  |
+| 3 | `Data-Flow Spines` | Spine Inventory (5, 7) |  |  |
+| 4 | `Ownership` | Boundary Encapsulation, Existing Capability Reuse, Ownership Overlap, Subsystem Allocation, Reusable Owned Structures, Shared Structure Tightness, File Responsibility, Placement (6–10, 14, 15) |  |  |
+| 5 | `Dependencies And Interfaces` | Dependency Graph, Interface Boundary (8, 11–13) |  |  |
+| 6 | `Decisions Complete` | Task Design Health, Removal / Decommission, Legacy, Change / Refactor Safety, Example Adequacy, Design Walk (16–19) |  |  |
 
+- **Pass bar: `9.5` in every applicable category.** A `Pass` has no open `Medium` or `High` finding, and at most one `Low` per category. The handoff to implementation names each `Low` it passes with.
 - Overall (`/10`): the average of the applicable categories, one decimal, for the summary only.
-- The clean-pass bar is `9` in every applicable category: a `Pass` has no open `Medium` or `High` finding. A `Low` finding may pass; the handoff to implementation names it.
-- On a later round, re-score the categories whose findings or design sections changed, and mark the others `carried from ARCH-REV-*` when that round recorded a scorecard.
+- Raise a score only when a cited finding is resolved, verified in the current artifacts. On a later round, re-score the categories whose findings or design sections changed, and mark the others `carried from ARCH-REV-*` when that round recorded a scorecard.
 
 ## Classification
 
@@ -323,5 +354,5 @@ Severity:
 
 - Review Decision:
 - Material-Premise Gate (`Pass`/`Fail`/`Blocked`):
-- Score: overall `/10`; categories below `9` with their finding IDs:
+- Score: overall `/10`; each category below `10`, with its finding IDs:
 - Notes:
