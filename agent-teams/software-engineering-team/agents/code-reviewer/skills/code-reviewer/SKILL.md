@@ -165,12 +165,16 @@ Scorecard). Categories 1 to 3 carry the review:
   publication, and no logic that duplicates an owner's logic (Principle 10).
   Ownership overlap the design missed shows up here as duplicate code.
 - **Real dependencies.** The change's real dependency graph matches the
-  design's planned one (Principle 11), and none of the common dependency
-  breaks appears: an edge the plan does not allow, a cycle, an edge pointing
-  back against a spine, a shared or core module importing a feature, a
-  boundary bypass, a dependency not passed in that fails Principle 13's
-  conditions. Run the project's dependency or unused-code checker when it has
-  one and cite its output; otherwise trace the imports of the changed files.
+  design's planned one (Principle 11), and the change adds or extends none of
+  the common dependency breaks: an edge the plan does not allow, a cycle, an
+  edge pointing back against a spine, a shared or core module importing a
+  feature, a boundary bypass, a dependency not passed in that fails Principle
+  13's conditions. Build the module graph of the base and of the branch with
+  the project's dependency checker, or an import parser where it has none (not
+  a search by line), and compare them: each new module pair and each cycle the
+  change creates or grows is a candidate. Cite the output. A break the change
+  only keeps is a follow-up. A dependency finding names its ownership cause:
+  the piece in the wrong module and its owner.
 
 Spend most of the structural review on the second and third, with code
 evidence. The other checks still run, proportionately.

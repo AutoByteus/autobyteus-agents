@@ -90,7 +90,22 @@ in. The report's Review Order maps each step to its sections.
    transition when the change stores or exchanges data; the spines of each use
    case; ownership, with the overlap check repeated against the code
    (Principle 10); dependencies and interfaces; owners mapped to files; and
-   removal.
+   removal. Check the dependencies this way:
+   - In the first round, build the module graph of the current code once, with
+     the project's dependency checker or an import parser, not a search by
+     line, and list the module pairs that already import each other. Later
+     rounds reuse it while the base is unchanged.
+   - Check each edge the design adds against that graph and the spines: an
+     edge from A to B closes a cycle when B already reaches A, directly or
+     through a third module. The breaks the change adds or extends are
+     findings; record the ones it only keeps in one follow-up, with the list of
+     pairs (Principle 11).
+   - For each break, name its ownership cause before the required update: the
+     piece in the wrong module and its owner, or the real need and the answer
+     Principle 11 gives for it. An update that only reverses an edge, copies a
+     type, or adds a port, with no cause named, is not finished.
+   - Check each claim in the design about imports ("imports only X", "a leaf
+     module") with the same checker or parser.
 4. **Walk the design yourself (step 8).** Repeat the design's walk of each use
    case, errors and refusals included (Principle 19). The design's own walk is
    the first check; yours is the second.
@@ -142,10 +157,9 @@ evidence, because a mistake there costs most to undo once code is built on it:
   and the planned graph is the part of the design a static check can verify
   after implementation. So it must be explicit: each edge named by owner and
   path, used by a spine step, and each dependency static imports do not show
-  declared. Check it, and the current code whose edges it keeps, for the
-  common dependency breaks: a cycle, an edge pointing back against a spine, a
-  shared or core module depending on a feature, a boundary bypass, a hidden
-  dependency, a hidden or missing edge (Principles 11, 13).
+  declared. Check it against the module graph of the current code for the
+  common dependency breaks, and trace each break to its ownership cause, as
+  step 3 of the Review Sequence describes (Principles 11, 13).
 - **Completeness.** No use case in the area is missing from the design, and no
   rule a use case needs is left for implementation to decide (Principles 1,
   19). Earlier reviews let both through.
