@@ -493,10 +493,10 @@ The system validates the request, applies domain rules, persists the order, and 
 
 ### Spine Inventory
 
-| Spine ID | Scope | Start | End | Governing Owner | Why It Matters |
-| --- | --- | --- | --- | --- | --- |
-| DS-001 | `Primary End-to-End` | `Frontend` | `Database` | `OrderApplicationService` | Main request path for order creation |
-| DS-002 | `Return-Event` | `OrderRepository` | `Frontend` | `OrderApplicationService` | Main return path for response shaping |
+| Spine ID | Scope | Attached At | Start | End | Governing Owner | Why It Matters |
+| --- | --- | --- | --- | --- | --- | --- |
+| DS-001 | `Primary End-to-End` | - | `Frontend` | `Database` | `OrderApplicationService` | Main request path for order creation |
+| DS-002 | `Return-Event` | `DS-001 at OrderRepository` | `OrderRepository` | `Frontend` | `OrderApplicationService` | Main return path for response shaping |
 
 ### Primary Execution Spine
 
@@ -622,17 +622,17 @@ A client submits a job. The public `JobClient` surface stays thin. `JobRuntime` 
 
 ### Spine Inventory
 
-| Spine ID | Scope | Start | End | Governing Owner | Why It Matters |
-| --- | --- | --- | --- | --- | --- |
-| DS-101 | `Primary End-to-End` | `API / Queue Input` | `Provider` | `JobRuntime` | main path from submission into runtime processing |
-| DS-102 | `Return-Event` | `Provider Events` | `Stream / Callback Consumer` | `JobRuntime` | outward event and status visibility |
-| DS-103 | `Bounded Local` | `Input Event Queue` | `Handled Event Or Follow-Up Event` | `JobWorker` | serialized worker loop that materially shapes runtime behavior |
+| Spine ID | Scope | Attached At | Start | End | Governing Owner | Why It Matters |
+| --- | --- | --- | --- | --- | --- | --- |
+| DS-101 | `Primary End-to-End` | - | `API / Queue Input` | `Provider` | `JobRuntime` | main path from submission into runtime processing |
+| DS-102 | `Return-Event` | `DS-101 at Provider` | `Provider Events` | `Stream / Callback Consumer` | `JobRuntime` | outward event and status visibility |
+| DS-103 | `Bounded Local` | `DS-101 at JobWorker` | `Input Event Queue` | `Handled Event Or Follow-Up Event` | `JobWorker` | serialized worker loop that materially shapes runtime behavior |
 
 ### Spines
 
 - Primary: `API -> JobClient -> JobRuntime -> JobInputQueue -> JobWorker -> WorkerEventDispatcher -> Event Handler -> Provider`
-- Return/event: `Provider Events -> Event Handler / Status Projection -> JobEventNotifier -> Stream / Callback -> Client`
-- Bounded local, parent owner `JobWorker`: `Input Event Queue -> JobWorker.run() -> WorkerEventDispatcher -> Event Handler -> Derived Event / Next Queue Item`
+- Return/event, attached at `DS-101 at Provider`: `Provider Events -> Event Handler / Status Projection -> JobEventNotifier -> Stream / Callback -> Client`
+- Bounded local, attached at `DS-101 at JobWorker`, parent owner `JobWorker`: `Input Event Queue -> JobWorker.run() -> WorkerEventDispatcher -> Event Handler -> Derived Event / Next Queue Item`
 
 The bounded local spine is not a second architecture; it is the internal control flow of one owned node.
 
@@ -724,10 +724,10 @@ The overall business flow is still end to end, but one owner uses a state machin
 
 ### Spine Inventory
 
-| Spine ID | Scope | Start | End | Governing Owner | Why It Matters |
-| --- | --- | --- | --- | --- | --- |
-| DS-301 | `Primary End-to-End` | `API Request` | `Persistence + Notification Trigger` | `WorkflowInstanceService` | top-level business flow |
-| DS-302 | `Bounded Local` | `Current Workflow State` | `Next Workflow State` | `WorkflowStateMachine` | lifecycle transition logic |
+| Spine ID | Scope | Attached At | Start | End | Governing Owner | Why It Matters |
+| --- | --- | --- | --- | --- | --- | --- |
+| DS-301 | `Primary End-to-End` | - | `API Request` | `Persistence + Notification Trigger` | `WorkflowInstanceService` | top-level business flow |
+| DS-302 | `Bounded Local` | `DS-301 at WorkflowInstance` | `Current Workflow State` | `Next Workflow State` | `WorkflowStateMachine` | lifecycle transition logic |
 
 ### Primary Execution Spine
 
@@ -735,7 +735,7 @@ The overall business flow is still end to end, but one owner uses a state machin
 
 ### Bounded Local Spine
 
-Parent owner: `WorkflowStateMachine`
+Attached at `DS-301 at WorkflowInstance`, where the instance hands its current state and an event to the machine. Parent owner: `WorkflowInstance`, which owns `WorkflowStateMachine`.
 
 `Current State -> Transition Rule -> Next State -> Side-Effect Command`
 
@@ -746,7 +746,7 @@ Parent owner: `WorkflowStateMachine`
 | `WorkflowController` | request boundary | request parsing |
 | `WorkflowInstanceService` | use-case owner | workflow orchestration |
 | `WorkflowInstance` | domain owner | workflow data and invariants |
-| `WorkflowStateMachine` | bounded local owner | transition policy |
+| `WorkflowStateMachine` | bounded local owner, inside `WorkflowInstance` | transition policy |
 | `WorkflowRepository` | persistence boundary | state persistence |
 
 ### Off-Spine Concerns Around The Spine
@@ -783,7 +783,7 @@ A system runs standalone jobs and pipelines. A pipeline coordinates several step
 ### Spines
 
 - Primary: `API -> PipelineManager -> Pipeline -> step Jobs -> JobRuntime -> Provider`
-- Return/event: `step job events -> Pipeline multiplexes them into PipelineEvent -> Stream -> Client`
+- Return/event, attached at the primary spine's `step Jobs`: `step job events -> Pipeline multiplexes them into PipelineEvent -> Stream -> Client`
 
 ### Main Domain Subject Nodes
 
@@ -1111,7 +1111,7 @@ Why it hurts:
 Better direction:
 
 - name it as a bounded local spine
-- state its parent owner
+- state where it is attached and its parent owner
 - explain why it matters
 
 ### 4. Overloaded Main-Line Node
