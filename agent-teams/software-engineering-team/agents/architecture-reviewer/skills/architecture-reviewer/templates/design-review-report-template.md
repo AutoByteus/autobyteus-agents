@@ -117,9 +117,9 @@ For `Migration Required`, verify isolated ownership, ordering, validation, compl
 
 ## Spine Inventory Verdict
 
-| Spine ID | Scope | Spine Is Readable? (`Pass`/`Fail`) | Narrative Is Clear? (`Pass`/`Fail`) | Facade Vs Governing Owner Is Clear? (`Pass`/`Fail`/`N/A`) | Main Domain Subject Naming Is Clear? (`Pass`/`Fail`) | One Owner Per Node, In Call Order? (`Pass`/`Fail`) | Off-Spine Concerns Stay Off Main Line? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |
+| Spine ID | Scope | Spine Is Readable? (`Pass`/`Fail`) | Narrative Is Clear? (`Pass`/`Fail`) | Facade Vs Governing Owner Is Clear? (`Pass`/`Fail`/`N/A`) | Main Domain Subject Naming Is Clear? (`Pass`/`Fail`) | One Owner Per Node, In Call Order? (`Pass`/`Fail`) | Off-Spine Concerns Stay Off Main Line? (`Pass`/`Fail`) | Secondary Spine Attached At A Named Node? (`Pass`/`Fail`/`N/A`) | Verdict (`Pass`/`Fail`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |  |  |
 
 ## Boundary Encapsulation Verdict
 
@@ -315,7 +315,7 @@ Score after the findings, on every completed review round, including a `Fail`. T
 - `Medium`: any other real problem in the architecture. These are the criteria this review pushes hardest, so none of them is `Low`:
   - category 1: a use case in the area missing from the design, or one without its spines; a refactor the area needs that the health assessment leaves undecided;
   - category 2: a field without one meaning, a writer and a reader; a fact stored twice;
-  - category 3: a spine that skips an owner, has two owners at one step, or cannot be followed in call order; a flow through a design pattern (an event, a plugin, a callback) that no spine shows;
+  - category 3: a spine that skips an owner, has two owners at one step, or cannot be followed in call order; a flow through a design pattern (an event, a plugin, a callback) that no spine shows; a return/event or bounded local spine attached nowhere, or a bounded local spine whose parent owner does not own the node it is attached at;
   - category 4: a caller planned to depend on an owner and one of its internals (Authoritative Boundary Rule); a boundary that does not offer what its callers need, so they would bypass it;
   - category 5: a decision, fact, identity, timer, or publication with two owners; a new owner where an existing one should be reused; an overlap verdict that does not hold against the code; a coordination policy split across callers; a word with two meanings; a resource that grows with no owner; a contract (an event, message or plugin interface) with no one owner its files import;
   - category 6: any of the common dependency breaks the change adds or extends; a planned graph too vague to check, or missing when the change adds dependencies;

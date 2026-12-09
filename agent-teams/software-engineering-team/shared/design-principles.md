@@ -93,8 +93,8 @@ principles and respect the project's own as well.
 - `Use case`: an actor or event, a trigger, and the outcome the user or calling system sees, with the error and refusal outcomes the requirements name. Each in-scope use case has a status: `New`, `Changed`, `Refactored`, `Removed` or `Passing through` (Principle 1).
 - `Area`: the owners and files on all spines of all in-scope use cases, existing and planned.
 - `Primary spine`: the main top-level business-relevant spine for one in-scope use case. There can be multiple primary spines in one design when multiple use cases or major business paths are in scope.
-- `Return/Event spine`: a meaningful return path, callback path, or event-propagation path that matters to the behavior. It may move outward, upward, or back across boundaries; direction is not the deciding factor, business relevance is.
-- `Bounded local spine`: an internal flow inside one owner, such as an event loop, worker cycle, state machine, queue dispatcher, or callback dispatch path. It is attached to a parent owner and adds local detail; it does not replace the longer primary spine.
+- `Return/Event spine`: a meaningful return path, callback path, or event-propagation path that matters to the behavior. It may move outward, upward, or back across boundaries; direction is not the deciding factor, business relevance is. It is attached at the node that returns the result or publishes the event (Principle 5).
+- `Bounded local spine`: an internal flow inside one owner, such as an event loop, worker cycle, state machine, queue dispatcher, or callback dispatch path. It is attached at the node or nodes whose owner runs it, and that owner is its parent owner. It adds local detail; it does not replace the longer primary spine.
 - `Supported product scenario`: a task-relevant behavior initiated by a real actor, supported system or operational event, or governing contract, with a coherent goal or event, a supported entry surface, an expected outcome, and an evidence-backed path through the relevant lifecycle.
 - `Scenario validity`: whether a scenario represents a supported normal workflow or an explicitly supported edge workflow, rather than merely a mechanically possible sequence.
 
@@ -112,11 +112,11 @@ A design pattern is made of dependencies; it is not one. Two examples at the lev
 
 - **Event-driven notification.** `user-service.ts` defines and exports the event type `UserDeactivated` and the method `onUserDeactivated(listener)`. `order-cleanup.ts` imports both and cancels the user's open orders when the event arrives. `composition-root.ts` imports both files and connects them at startup.
   - Dependencies: `order-cleanup.ts -> user-service.ts`, `composition-root.ts -> user-service.ts`, `composition-root.ts -> order-cleanup.ts`.
-  - Flow: `UserService -> OrderCleanup`, a return/event spine at the sending node.
+  - Flow: `UserService -> OrderCleanup`, a return/event spine attached at the sending node, where `UserService` publishes the event.
   - Not a dependency: `user-service.ts -> order-cleanup.ts`. The user service sends the event without knowing who listens, and its own task does not need any listener to run.
 - **State machine.** `run-runtime.ts` owns a run's lifecycle and imports `run-state-machine.ts`, which imports the transition table in `run-transitions.ts`.
   - Dependencies: `run-runtime.ts -> run-state-machine.ts -> run-transitions.ts`.
-  - Flow: `Receive Event -> Select Transition -> Apply -> Emit Next State`, a bounded local spine inside the run owner.
+  - Flow: `Receive Event -> Select Transition -> Apply -> Emit Next State`, a bounded local spine inside the run owner, attached at each node where `RunRuntime` hands the machine an event.
 
 The type the files of a pattern share, such as `UserDeactivated` above, is a contract with one owner (Principle 10). An everyday sentence such as "cleaning up orders depends on users being deactivated" describes a flow, not a dependency.
 
@@ -229,6 +229,7 @@ For each use case, trace its current spines from the code, then design its targe
 - A practical spine inventory row should usually capture:
   - `spine_id`
   - scope
+  - attached at (a secondary spine: the spine ID and node or nodes)
   - start
   - end
   - governing owner
@@ -240,6 +241,9 @@ For each use case, trace its current spines from the code, then design its targe
   - bounded local spines inside one owner when a loop, worker cycle, state machine, or dispatcher materially affects the design.
 - `Primary` is per use case/path, not globally singular. If two important use cases each have a top-level business path, both can have their own primary spine.
 - For each spine, state its start, end, owner, and why it exists. Write each primary spine as a short arrow chain in the actual call order, callbacks and hooks included, with one governing owner per node, and name its main-line nodes in natural domain language.
+- **Each secondary spine is attached.** Every spine other than a primary one, return/event and bounded local spines included, carries out part of a step on another spine, so it names where it is attached: the spine ID and the node, for example `DS-002 at OrderService.cancelOpenOrders`. A return/event spine is attached at the node that returns the result or publishes the event; a bounded local spine at the node whose owner runs it, and that owner is its parent owner. One secondary spine may be attached at several nodes, when one local flow such as a state machine serves several steps or use cases, and it may be attached to another secondary spine; following the attach points always ends at a primary spine, and so at a use case.
+  - Why: the primary spine stays short, and each attached spine shows how its step is carried out, so the use case reads complete. The attach points show where the code must call the local flow or publish the event, and which use cases a change to that flow affects. A spine attached at several nodes shows one decision serving them all.
+  - A secondary spine attached nowhere has no reason in the design, like an edge no spine uses (Principle 11).
 - Keep only true main-line nodes on each spine.
 - `Spine Span Sufficiency Rule` (mandatory): a primary spine must be stretched far enough to expose the real business path, not only the local edited segment.
 - The primary spine should usually show:
@@ -256,8 +260,8 @@ For each use case, trace its current spines from the code, then design its targe
   - Common: CRUD/request `Frontend -> API -> Service -> Repository -> Database`; runtime/worker `API -> Run -> Runtime -> Worker/Event Loop`; bounded local loop/state `Queue/Event Source -> Loop/State Machine -> Handler/Transition -> Output/Next Event`.
   - Pairing: primary spine `Request Surface -> Session Owner -> Runtime -> Event Loop Owner`, with the bounded local spine inside `Event Loop Owner`: `Receive Event -> Normalize -> Select Handler -> Apply Transition -> Emit Next Event`.
 - **Design patterns build flows; they are not dependencies** ([Dependencies, Design Patterns And Flows](#dependencies-design-patterns-and-flows)). What a pattern does at runtime is a flow, drawn as a spine: an event's path from sender to listeners is a return/event spine at the sending node, and a state machine or event loop inside one owner is a bounded local spine. The sender does not depend on its listeners. Each listener, handler or plugin the code registers belongs on a spine.
-- **Signals:** a use case, side path or passing-through flow with no spine; the declared inventory is incomplete, or the main line, secondary lines, or bounded local spines are hard to draw (the design is probably fragmented); many peer coordinators with no obvious main line; important spines left implicit instead of named; the named spine stops at the local edited helper and hides the initiating surface, authoritative owner boundary, or downstream consequence; event loops or state machines materially affect the behavior but no bounded local spine is described; a governing owner written as "A + B"; a function passed to one mechanism so it can reach another collaborator (Principle 8).
-- **Check:** What are the primary, secondary, return/event, and bounded local spines for each use case? With several use cases or major business paths, does each have its own primary spine instead of one vague chain? Is each primary spine stretched to the real business path, authoritative owner, and downstream consequence? Which bounded local spines exist inside owned nodes, and where do they start and end? What are the main domain subject nodes on each spine? What are the return/event spines when the change is async or event-driven?
+- **Signals:** a use case, side path or passing-through flow with no spine; the declared inventory is incomplete, or the main line, secondary lines, or bounded local spines are hard to draw (the design is probably fragmented); many peer coordinators with no obvious main line; important spines left implicit instead of named; the named spine stops at the local edited helper and hides the initiating surface, authoritative owner boundary, or downstream consequence; event loops or state machines materially affect the behavior but no bounded local spine is described; a secondary spine attached nowhere, or a bounded local spine whose parent owner does not own the node it is attached at; a governing owner written as "A + B"; a function passed to one mechanism so it can reach another collaborator (Principle 8).
+- **Check:** What are the primary, secondary, return/event, and bounded local spines for each use case? With several use cases or major business paths, does each have its own primary spine instead of one vague chain? Is each primary spine stretched to the real business path, authoritative owner, and downstream consequence? Which bounded local spines exist inside owned nodes, and where do they start and end? Where is each secondary spine attached, and does every chain of attach points end at a primary spine? What are the main domain subject nodes on each spine? What are the return/event spines when the change is async or event-driven?
 
 ### Step 4: Settle Ownership
 
@@ -499,7 +503,7 @@ Record the design spine first, with the change inventory for the whole area, the
 #### 19. Validate The Design Against Its Use Cases
 
 - A design is ready for review when its author has checked it, not when it is written. Before handoff, walk it:
-  - **every use case through its spines:** take each scenario the requirements name, error and refusal outcomes included, step by step through the target spines. Each step has an owner, and every rule or decision the step needs is decided by a named owner, none left for implementation to decide; each result or event has a return spine; each timer, loop or state machine has a bounded local spine; each spine reaches the outcome the user or calling system sees (Principle 5); each subject kind and entry form is traced (Principle 1); each `Passing through` use case still works;
+  - **every use case through its spines:** take each scenario the requirements name, error and refusal outcomes included, step by step through the target spines. Each step has an owner, and every rule or decision the step needs is decided by a named owner, none left for implementation to decide; each result or event has a return spine, attached at the node that returns or publishes it; each timer, loop or state machine has a bounded local spine, attached at the node whose owner runs it; each spine reaches the outcome the user or calling system sees (Principle 5); each subject kind and entry form is traced (Principle 1); each `Passing through` use case still works;
   - **ownership:** the overlap check has settled (Principle 10);
   - **dependencies, derived from the spines:** each dependency is used by a spine step or by an off-spine concern's owner. One that no spine uses has no reason in the design; a spine step whose owner cannot get what it needs is a missing edge. Direction, back edges and cycles are judged by Principle 11, boundary bypass by Principle 6;
   - **the change inventory:** every file in the area appears with its change, every removal names its replacement, and the dead code is listed (Principles 16, 17, 18);

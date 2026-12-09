@@ -178,11 +178,11 @@ When migration is required, complete or gate it before affected current runtime 
 
 ## Data-Flow Spine Inventory
 
-List every relevant spine that matters to understanding the design, per use case: each use case's primary spine and the secondary, return/event and bounded local spines it needs. For existing behavior, trace the current spine from the code first. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1).
+List every relevant spine that matters to understanding the design, per use case: each use case's primary spine and the secondary, return/event and bounded local spines it needs. For existing behavior, trace the current spine from the code first. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1). Each return/event or bounded local spine names where it is attached: the spine ID and the node or nodes whose step it carries out (Principle 5).
 
-| Spine ID | Scope (`Primary End-to-End`/`Return-Event`/`Bounded Local`) | Use Case(s) | Start | End | Governing Owner | Why It Matters |
-| --- | --- | --- | --- | --- | --- | --- |
-| DS-001 |  |  |  |  |  |  |
+| Spine ID | Scope (`Primary End-to-End`/`Return-Event`/`Bounded Local`) | Use Case(s) | Attached At (`Return-Event`/`Bounded Local`: Spine ID At Node(s); `Primary End-to-End`: `-`) | Start | End | Governing Owner | Why It Matters |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| DS-001 |  |  |  |  |  |  |  |
 
 **Area:** list the owners and files on all spines of all use cases, existing and planned. The ownership descriptions, the overlap check and the change inventory cover the whole area.
 
@@ -193,13 +193,13 @@ Write each primary execution spine as a short arrow chain in the actual call ord
 
 ## Return Or Event Spine(s) (If Applicable)
 
-Write the return or event flow on the same principle as the execution spine.
+Write the return or event flow on the same principle as the execution spine. Name the node it is attached at: the node that returns the result or publishes the event (`DS-001 at <node>`).
 
 ## Bounded Local / Internal Spines (If Applicable)
 
 Use this section when an event loop, worker loop, state machine, dispatch cycle, or callback flow materially shapes one owner's behavior.
 For each one, name:
-- parent owner
+- attached at: the spine ID and the node or nodes whose owner runs it (`DS-001 at <node>`); that owner is its parent owner
 - short arrow chain
 - why this bounded local spine matters
 
