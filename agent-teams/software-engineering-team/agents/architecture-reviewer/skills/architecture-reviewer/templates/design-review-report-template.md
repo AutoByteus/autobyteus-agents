@@ -305,7 +305,7 @@ Rules:
 
 ## Review Scorecard
 
-Score after the findings, on every completed review round, including a `Fail`. This scorecard is the architecture review's own: it scores the architecture in six categories. The code review scores code with different categories and its own bar.
+Score after the findings, on every completed review round, including a `Fail`. This scorecard is the architecture review's own: it scores the architecture in eleven categories, one for each concrete criterion, in the order of the verdicts above. The code review scores code with different categories and its own bar.
 
 **The score comes from the findings.** Each finding has a severity and lowers one category: the one whose verdicts above found it. A category's score follows from its open findings by the score table, so anyone can recompute it, and a score below `10` always names something to fix. Write no score that a finding does not explain.
 
@@ -313,12 +313,17 @@ Score after the findings, on every completed review round, including a `Fail`. T
 
 - `High`: the design breaks approved or preserved behavior on a supported path, leaves out a decision implementation cannot make safely (a required data contract, a persisted-data decision, a removal or transition), or rests in-scope machinery on an unsupported premise. An open `Requirement Gap` is `High` in category 1.
 - `Medium`: any other real problem in the architecture. These are the criteria this review pushes hardest, so none of them is `Low`:
-  - a use case in the area missing from the design, or one without its spines;
-  - a field without one meaning, a writer and a reader; a fact stored twice;
-  - a spine that skips an owner, has two owners at one step, or cannot be followed in call order;
-  - a decision, fact, identity, timer, or publication with two owners; a new owner where an existing one should be reused; an overlap verdict that does not hold against the code; a file mapped to two owners; a coordination policy split across callers; a word with two meanings; a resource that grows with no owner;
-  - any of the common dependency breaks the change adds or extends; a planned graph too vague to check, or missing when the change adds dependencies; an empty indirection (Principle 8);
-  - a rule a use case needs that is left for implementation to decide; dead code in the touched files missing from the removal plan; a compatibility path the user did not approve.
+  - category 1: a use case in the area missing from the design, or one without its spines; a refactor the area needs that the health assessment leaves undecided;
+  - category 2: a field without one meaning, a writer and a reader; a fact stored twice;
+  - category 3: a spine that skips an owner, has two owners at one step, or cannot be followed in call order;
+  - category 4: a caller planned to depend on an owner and one of its internals (Authoritative Boundary Rule); a boundary that does not offer what its callers need, so they would bypass it;
+  - category 5: a decision, fact, identity, timer, or publication with two owners; a new owner where an existing one should be reused; an overlap verdict that does not hold against the code; a coordination policy split across callers; a word with two meanings; a resource that grows with no owner;
+  - category 6: any of the common dependency breaks the change adds or extends; a planned graph too vague to check, or missing when the change adds dependencies; a dependency static imports do not show that the design does not declare;
+  - category 7: an interface, API, query, or command with more than one subject or an implicit identity shape; an empty indirection (Principle 8);
+  - category 8: a shared structure with redundant fields or two overlapping representations of one subject; a structure copied across files instead of kept in one owned file;
+  - category 9: a file mapped to two owners; an owner placed in a subsystem or folder that does not own its kind of work;
+  - category 10: dead code in the touched files missing from the removal plan; a removal without its replacement; a compatibility path the user did not approve;
+  - category 11: a rule a use case needs that is left for implementation to decide; a use case the design walk cannot carry through the target spines; a change sequence that leaves a use case broken between its steps.
 - `Low`: only a problem in how the design is written that changes neither what is built nor how it behaves: an unclear sentence, a stale reference, a name used inconsistently in the document, a missing example where the design is otherwise unambiguous.
 - Not a finding, so it cannot lower a score: a structure you would prefer where the design works and causes no problem; a recorded deviation whose reason holds; a premise that is `Not Reachable` or unsupported; a follow-up outside this ticket.
 
@@ -333,12 +338,17 @@ Score after the findings, on every completed review round, including a `Fail`. T
 
 | # | Category | From the verdicts above (Principles) | Score | Open finding IDs |
 | --- | --- | --- | --- | --- |
-| 1 | `Use Cases And Behavior Basis` | Routing Classification, Use Cases And Behavior Basis, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 2) |  |  |
+| 1 | `Use Cases And Behavior Basis` | Routing Classification, Use Cases And Behavior Basis, Supplemental Artifacts, Task Design Health, Material Premise, Unresolved Gaps (1, 2) |  |  |
 | 2 | `Data Contract And Persisted Data` | Data Contract, Persisted-Data Transition (3, 4); `N/A` when no stored or exchanged shape changes |  |  |
 | 3 | `Data-Flow Spines` | Spine Inventory (5, 7) |  |  |
-| 4 | `Ownership` | Boundary Encapsulation, Existing Capability Reuse, Ownership Overlap, Subsystem Allocation, Reusable Owned Structures, Shared Structure Tightness, File Responsibility, Placement (6–10, 14, 15) |  |  |
-| 5 | `Dependencies And Interfaces` | Dependency Graph, Interface Boundary (8, 11–13) |  |  |
-| 6 | `Decisions Complete` | Task Design Health, Removal / Decommission, Legacy, Change / Refactor Safety, Example Adequacy, Design Walk (16–19) |  |  |
+| 4 | `Boundary Encapsulation` | Boundary Encapsulation (6) |  |  |
+| 5 | `Ownership Overlap And Reuse` | Existing Capability Reuse, Ownership Overlap (6–10) |  |  |
+| 6 | `Dependency Graph` | Dependency Graph (11, 13) |  |  |
+| 7 | `Interface Boundaries` | Interface Boundary (8, 12) |  |  |
+| 8 | `Shared Structures` | Reusable Owned Structures, Shared Structure Tightness (14) |  |  |
+| 9 | `Owner-To-File Mapping` | Subsystem Allocation, File Responsibility, Placement (15) |  |  |
+| 10 | `Removal And Legacy` | Removal / Decommission, Legacy (16, 17) |  |  |
+| 11 | `Design Walk` | Change / Refactor Safety, Example Adequacy, Design Walk (18, 19) |  |  |
 
 - **Pass bar: `9.5` in every applicable category.** A `Pass` has no open `Medium` or `High` finding, and at most one `Low` per category. The handoff to implementation names each `Low` it passes with.
 - Overall (`/10`): the average of the applicable categories, one decimal, for the summary only.
