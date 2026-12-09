@@ -153,7 +153,7 @@ Use the mandatory structural checks below on every implementation review. Do not
 Apply these checks only after establishing the behavior basis and Supported Product Scenario Gate above; use only promoted candidates in findings or score rationale.
 The rows follow the design path, from behavior through structure to detail and tests. The `Category` column names the scorecard category whose score a failing row's finding lowers.
 
-**Where the weight is.** Categories 1 to 3 carry the review, as the skill's [Where The Weight Goes](../SKILL.md#where-the-weight-goes) says. Treat the `Authoritative Boundary Rule` as one of the highest-signal checks.
+**Where the weight is.** Categories 1 to 5 carry the review, as the skill's [Where The Weight Goes](../SKILL.md#where-the-weight-goes) says. Treat the `Authoritative Boundary Rule` as one of the highest-signal checks.
 
 Review test structure proportionately when test files are relevant. Do not apply implementation-source size thresholds to tests, and do not fail a coherent test suite merely because its files are large.
 Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design or the implementation handoff records a deviation from a principle, judge the reason: when it holds for this case, write `Pass — deviation recorded, reason holds` and where the reason is recorded. `Fail` needs a concrete problem the code causes, named in Evidence; a structure you would prefer is a suggestion, not a failure.
@@ -162,33 +162,33 @@ Judge each check by its purpose ([The Approach](../references/design-principles.
 | --- | --- | --- | --- | --- |
 | Runtime correctness: each confirmed use case's changed path, traced in the code, produces the approved outcome, its errors and refusals included; a passing test confirms the trace but does not replace it | 1 |  |  |  |
 | Implementation matches approved behavior-defining supplemental artifacts | 1 |  |  |  |
-| Task design health assessment is present, evidence-backed, and preserved by the implementation | 2 |  |  |  |
 | Data contract followed (Core Principle 3): each field is written and read as the design's contract says, with no mapping layer, recomputed fact, or second copy; `N/A` when no stored or exchanged shape changes | 2 |  |  |  |
 | Approved persisted-data transition decision followed (Core Principle 4): no unnecessary migration work; no version-specific dual reads/writes or request-time old-shape fallback; migration mechanics match the reviewed design, checked only when the decision is `Migration Required` | 2 |  |  |  |
-| Data-flow spine preserved: each use case's spine runs through the owners the design chose, in its order | 2 |  |  |  |
-| Off-spine concern clarity (off-spine concerns serve clear owners and stay off the main line) | 2 |  |  |  |
-| Ownership boundary preservation and clarity: each decision, fact, identity, timer and publication stays in the owner the design chose; the change adds no second owner for one that already has an owner (Core Principle 10) | 2 |  |  |  |
-| Existing capability/subsystem reuse check (no fresh helper where an existing subsystem should own it) | 2 |  |  |  |
-| Repeated coordination ownership check (shared policy has a clear owner instead of being repeated across callers) | 2 |  |  |  |
-| No unjustified duplication of code or repeated structures in changed scope; logic that repeats an owner's logic is a second owner | 2 |  |  |  |
 | Reusable owned structures check (repeated structures extracted into the right owned file instead of copied across files) | 2 |  |  |  |
 | Shared-structure/data-model tightness check (no kitchen-sink base, no overlapping parallel shapes, specialization/composition used meaningfully) | 2 |  |  |  |
-| Empty indirection check (Core Principle 8): no pass-through-only boundary; no new interface, port, adapter or wrapper with one implementation that only forwards to an owner and solves no problem you can name. It fails even though it works | 2 |  |  |  |
-| Dependency graph check (Core Principle 11): the changed area's real imports match the design's planned graph (Dependency Rules), and each dependency the design declares outside static imports is wired where it says; the change adds or extends none of the common dependency breaks (a cycle, an edge pointing back against a spine, a shared or core module importing a feature, a hidden or missing edge), found by comparing the module graphs of the base and the branch, built with the project's checker or an import parser, with its output as evidence; a break the change only keeps is a follow-up | 3 |  |  |  |
-| Authoritative Boundary Rule check (callers do not depend on both an outer owner and that owner's internal manager/repository/helper/lower-level concern) | 3 |  |  |  |
-| Visible dependencies check (Core Principle 13): each dependency the change adds is passed in, or reached through a lookup or an after-construction connection where nothing uses it before it is set, a missing one fails loudly, and no loop that tangles ownership hides behind it; no new `find…()?.… ?? fallback` lets a missing owner decide behavior; an older lookup the change only uses is a follow-up only when it causes one of those problems | 3 |  |  |  |
-| Interface/API/query/command/service-method boundary clarity (one subject, one responsibility, explicit identity shape) | 4 |  |  |  |
-| Scope-appropriate separation of concerns and file responsibility clarity (each file belongs to one owner) | 4 |  |  |  |
-| File placement check (file/folder path matches owning concern or explicitly justified shared boundary) | 4 |  |  |  |
-| Flat-vs-over-split layout judgment (layout is readable for the scope and not artificially fragmented) | 4 |  |  |  |
-| Naming quality and naming-to-responsibility alignment check (files, folders, APIs, types, functions, parameters, variables); each domain word keeps one meaning and each concept one name across the system (Core Principle 9) | 4 |  |  |  |
-| Patch-on-patch complexity control | 4 |  |  |  |
-| Relevant test scenarios and assertions are clear and requirement-aligned | 6 |  |  |  |
-| Test fixtures/helpers are reasonably reusable and test structure remains coherent | 6 |  |  |  |
-| No stale, duplicated, or compatibility-only tests are retained in changed scope | 6 |  |  |  |
-| API/E2E readiness for the next workflow stage | 6 |  |  |  |
+| Data-flow spine preserved: each use case's spine runs through the owners the design chose, in its order | 3 |  |  |  |
+| Off-spine concern clarity (off-spine concerns serve clear owners and stay off the main line) | 3 |  |  |  |
+| Task design health assessment is present, evidence-backed, and preserved by the implementation | 4 |  |  |  |
+| Ownership boundary preservation and clarity: each decision, fact, identity, timer and publication stays in the owner the design chose; the change adds no second owner for one that already has an owner (Core Principle 10) | 4 |  |  |  |
+| Existing capability/subsystem reuse check (no fresh helper where an existing subsystem should own it) | 4 |  |  |  |
+| Repeated coordination ownership check (shared policy has a clear owner instead of being repeated across callers) | 4 |  |  |  |
+| No unjustified duplication of code or repeated structures in changed scope; logic that repeats an owner's logic is a second owner | 4 |  |  |  |
+| Empty indirection check (Core Principle 8): no pass-through-only boundary; no new interface, port, adapter or wrapper with one implementation that only forwards to an owner and solves no problem you can name. It fails even though it works | 4 |  |  |  |
+| Authoritative Boundary Rule check (callers do not depend on both an outer owner and that owner's internal manager/repository/helper/lower-level concern) | 4 |  |  |  |
+| Dependency graph check (Core Principle 11): the changed area's real imports match the design's planned graph (Dependency Rules), and each dependency the design declares outside static imports is wired where it says; the change adds or extends none of the common dependency breaks (a cycle, an edge pointing back against a spine, a shared or core module importing a feature, a hidden or missing edge), found by comparing the module graphs of the base and the branch, built with the project's checker or an import parser, with its output as evidence; a break the change only keeps is a follow-up | 5 |  |  |  |
+| Visible dependencies check (Core Principle 13): each dependency the change adds is passed in, or reached through a lookup or an after-construction connection where nothing uses it before it is set, a missing one fails loudly, and no loop that tangles ownership hides behind it; no new `find…()?.… ?? fallback` lets a missing owner decide behavior; an older lookup the change only uses is a follow-up only when it causes one of those problems | 5 |  |  |  |
+| Interface/API/query/command/service-method boundary clarity (one subject, one responsibility, explicit identity shape) | 6 |  |  |  |
+| Scope-appropriate separation of concerns and file responsibility clarity (each file belongs to one owner) | 7 |  |  |  |
+| File placement check (file/folder path matches owning concern or explicitly justified shared boundary) | 7 |  |  |  |
+| Flat-vs-over-split layout judgment (layout is readable for the scope and not artificially fragmented) | 7 |  |  |  |
+| Naming quality and naming-to-responsibility alignment check (files, folders, APIs, types, functions, parameters, variables); each domain word keeps one meaning and each concept one name across the system (Core Principle 9) | 8 |  |  |  |
+| Patch-on-patch complexity control | 9 |  |  |  |
+| Relevant test scenarios and assertions are clear and requirement-aligned | 11 |  |  |  |
+| Test fixtures/helpers are reasonably reusable and test structure remains coherent | 11 |  |  |  |
+| No stale, duplicated, or compatibility-only tests are retained in changed scope | 11 |  |  |  |
+| API/E2E readiness for the next workflow stage | 11 |  |  |  |
 
-The source-file audit below belongs to category 4; the legacy and dead-code sections to category 5.
+The source-file audit below belongs to category 7. In the legacy section, the compatibility and old-behavior rows belong to category 9; its dead-code row and the dead-items table belong to category 10.
 
 ## Source File Size And Structure Audit (If Applicable)
 
@@ -269,7 +269,7 @@ materially `Unclear` evidence requires investigation or routing.
 
 Complete this after the structural, local-source, legacy, cleanup, Supported Product Scenario Gate, and additional material-premise checks above, and after the findings. It is mandatory for implementation-review rounds; do not repeat it for a failure-origin-only round. Record the scorecard even when the review fails.
 
-This scorecard is the code review's own: it scores the code in six categories. The architecture review scores the design with different categories and its own bar.
+This scorecard is the code review's own: it scores the code in eleven categories, one for each concrete criterion, in the order of the checks above. The architecture review scores the design with different categories and its own bar.
 
 **The score comes from the findings.** Each finding has a severity and lowers one category: the one named in the `Category` column of the check that found it. A category's score follows from its open findings by the score table, so anyone can recompute it, and a score below `10` always names something to fix. Write no score that a finding does not explain.
 
@@ -277,12 +277,17 @@ This scorecard is the code review's own: it scores the code in six categories. T
 
 - `High`: the code breaks approved or preserved behavior on a supported path (a bug), loses or corrupts data, opens a security problem in scope, does not follow the approved persisted-data decision, or adds in-scope machinery on an unsupported premise. A `Contradicted`, `Unclear`, or `Newly Discovered` behavior basis, or an open `Requirement Gap`, is `High` in category 1.
 - `Medium`: a concrete problem that does not break behavior now but will cost later, because more code will be built on it:
-  - category 2: a second owner for a decision, fact, identity, timer, or publication, or logic that duplicates an owner's logic; a spine step placed with a different owner than the design chose; a fresh helper where an existing capability owns the work; a coordination policy split across callers; a field written or read outside the data contract; an empty indirection;
-  - category 3: a real edge the planned graph does not allow, or any of the common dependency breaks the change adds or extends in the real graph; a hidden dependency that fails Principle 13's conditions; a dependency outside static imports that the design does not declare;
-  - category 4: a changed source file that this change takes over the `>500` line limit, or grows when it was already over it; a generic interface that guesses its subject; a file that mixes two owners;
-  - category 5: dead code left in the touched files; a compatibility path or dual read/write the user did not approve;
-  - category 6: a test that does not prove the criterion it claims, or enters through a setup real use does not produce; a stale or compatibility-only test kept.
-- `Low`: a problem that changes neither behavior nor structure: an unclear name, local readability, a misplaced file that mixes no owners, a small repetition in tests, a stale comment.
+  - category 2: a field written or read outside the data contract; a shared structure the change adds or extends with redundant fields or a second, overlapping representation of one subject; a structure copied across files instead of kept in one owned file;
+  - category 3: a spine step placed with a different owner than the design chose, or run in a different order; an off-spine concern placed on the main line;
+  - category 4: a second owner for a decision, fact, identity, timer, or publication, or logic that duplicates an owner's logic; a fresh helper where an existing capability owns the work; a coordination policy split across callers; an empty indirection; a caller that depends on an owner and one of its internals (Authoritative Boundary Rule). A boundary bypass is scored here, whichever check finds it;
+  - category 5: a real edge the planned graph does not allow, or a cycle, back edge or shared-to-feature edge the change adds or extends in the real graph; a hidden dependency that fails Principle 13's conditions; a dependency outside static imports that the design does not declare;
+  - category 6: an interface, API, query, or command with more than one subject, or one that guesses its subject from a generic input;
+  - category 7: a changed source file that this change takes over the `>500` line limit, or grows when it was already over it; a file that mixes two owners;
+  - category 8: a domain word given a second meaning, or a concept given a second name, in code, stored, wire, or UI names (Principle 9);
+  - category 9: a compatibility path, dual read/write, or old behavior kept that the user did not approve; a fix wrapped around an earlier fix instead of reshaping the code;
+  - category 10: dead code left in the touched files or modules;
+  - category 11: a test that does not prove the criterion it claims, or enters through a setup real use does not produce; a stale or compatibility-only test kept.
+- `Low`: a problem that changes neither behavior nor structure: an unclear name, local readability, or an unclear comment (category 8); a misplaced file that mixes no owners, or an over-split layout (category 7); a comment or doc that still describes code the change removed or replaced (category 10); a small repetition in tests (category 11).
 - Not a finding, so it cannot lower a score: a structure you would prefer where the code works and causes no problem; a recorded deviation whose reason holds; a candidate that is rejected, held for evidence, or `Not Reachable`; a follow-up outside this ticket.
 
 | Score | Open findings in the category |
@@ -295,19 +300,24 @@ This scorecard is the code review's own: it scores the code in six categories. T
 | `7` | a `High` |
 | `6` or lower | the category's basis is missing or contradicted (a `Contradicted` behavior basis, no design to compare the structure with); say which |
 
-| # | Category | From (Principles) | Score | Open finding IDs |
+| # | Category | From (Checks And Principles) | Score | Open finding IDs |
 | --- | --- | --- | --- | --- |
-| 1 | `Runtime Correctness` | Use Cases And Behavior Basis, Supported Product Scenario Gate, Additional Material Premise, checks marked 1 (1, 2) |  |  |
-| 2 | `Follows The Design` | checks marked 2: spines, data, ownership, duplication (3–8, 10, 14) |  |  |
-| 3 | `Real Dependencies` | checks marked 3, with the checker's output (6, 11, 13) |  |  |
-| 4 | `Code Quality` | checks marked 4, Source File Size And Structure Audit (9, 12, 15) |  |  |
-| 5 | `Cleanup` | Legacy / Backward-Compatibility, Dead / Obsolete / Legacy Items (16, 17) |  |  |
-| 6 | `Tests And API/E2E Readiness` | checks marked 6 |  |  |
+| 1 | `Runtime Correctness And Behavioral Fidelity` | Use Cases And Behavior Basis, Supported Product Scenario Gate, Additional Material Premise, checks marked 1 (1, 2) |  |  |
+| 2 | `Data Contract And Data-Model Tightness` | checks marked 2: data contract, persisted data, shared and reusable structures (3, 4, 14) |  |  |
+| 3 | `Data-Flow Spine Clarity And Preservation` | checks marked 3: spines, off-spine concerns (5, 7) |  |  |
+| 4 | `Ownership Clarity And Boundary Encapsulation` | checks marked 4: design health, owners, reuse, coordination, duplication, empty indirection, Authoritative Boundary Rule (6–8, 10) |  |  |
+| 5 | `Dependency Graph And Direction` | checks marked 5, with the checker's output (11, 13) |  |  |
+| 6 | `API / Interface / Query / Command Clarity` | check marked 6 (12) |  |  |
+| 7 | `Separation Of Concerns And File Placement` | checks marked 7, Source File Size And Structure Audit (15) |  |  |
+| 8 | `Naming Quality And Local Readability` | check marked 8 (9) |  |  |
+| 9 | `No Backward-Compatibility / No Legacy Retention` | check marked 9, Legacy / Backward-Compatibility (16) |  |  |
+| 10 | `Cleanup Completeness` | dead-code row, Dead / Obsolete / Legacy Items (17) |  |  |
+| 11 | `Tests And API/E2E Readiness` | checks marked 11 |  |  |
 
 - **Pass bar: `9.2` in every category.** A `Pass` has no open `Medium` or `High` finding, and at most two `Low` per category. The handoff names each `Low` it passes with.
 - Overall (`/10`): the average of the categories, one decimal, for the summary only.
 - Raise a score only when a cited finding is resolved, verified in the current code; never because of the round count or a request to pass. On a later round, re-score the categories whose findings or code changed, within the `Review Scope` recorded above, and mark the others `carried from CRR-*`.
-- If the `Authoritative Boundary Rule` is broken, call it out explicitly in findings and in category 3 instead of hiding it under vague dependency wording.
+- If the `Authoritative Boundary Rule` is broken, call it out explicitly in findings and in category 4 instead of hiding it under vague dependency wording.
 
 ## Findings
 
