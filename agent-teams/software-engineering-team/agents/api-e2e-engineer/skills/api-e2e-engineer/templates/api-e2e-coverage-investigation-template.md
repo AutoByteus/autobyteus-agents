@@ -38,14 +38,15 @@ Summarize the current behavior that must be proven from the approved requirement
 ## Supported Scenarios And Real Usage
 
 - Designer use cases covered (`UC-*`):
-- Real-use scenarios added from investigating the implemented behavior, each with its real trigger:
+- Real-use scenarios added from investigating the implemented behavior, each with its real trigger and the `UC-*` it belongs to:
+- Scenarios that fit no listed use case (recorded under Ambiguities Or Reroute Triggers): `None` / list
 - Scenarios the designer rejected as `Technically Possible but Unsupported/Contrived` (not tested):
 
 ## Changed Behavior Summary
 
-Identify behavior added, changed, removed, or intentionally preserved.
+One row per in-scope use case, with its status from the requirements doc, and a row for a changed boundary no use case covers. Coverage follows the status: `New` and `Changed` need proof of the new behavior; `Refactored` and `Passing through` need proof the behavior is unchanged; `Removed` needs proof it is gone and its tests removed or rewritten.
 
-| UC ID / Boundary | Change Type (`Added`/`Changed`/`Removed`/`Preserved`/`Unclear`) | Upstream Evidence | Coverage Consequence |
+| UC ID / Boundary | Status (`New`/`Changed`/`Refactored`/`Removed`/`Passing through`/`Unclear`) | Upstream Evidence | Coverage Consequence |
 | --- | --- | --- | --- |
 |  |  |  |  |
 
@@ -115,7 +116,7 @@ Decision rules:
 
 Every case you plan to run, repository checks and broader journeys alike, narrowest first. The execution report's Cases table records each one under the same ID.
 
-| Case ID | Criteria (AC / Requirement IDs) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
+| Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |
 
