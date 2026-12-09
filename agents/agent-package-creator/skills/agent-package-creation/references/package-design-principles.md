@@ -93,7 +93,9 @@ Independent review occurs only when requested (the `analyze` operation) or requi
 
 ## 5. Attach skills deliberately
 
-Bundle a skill when one Agent owns its procedure. Use a standalone skill source when the skill has an independent consumer or several Agents genuinely share the same behavior. An Agent with no skill-defined work need not have a skill. [Skill authoring principles](skill-authoring-principles.md) own placement, naming, and attachment mechanics.
+Bundle a skill when one Agent owns its procedure: place it at `<agent-root>/skills/<skill-name>/SKILL.md` and attach `<skill-name>` in that Agent's `agent-config.json` `skillNames`; Team-local and org-local Agents follow the same rule beneath their own roots. Use a standalone skill when the skill has an independent consumer or several Agents genuinely share the same behavior: a folder containing `SKILL.md` at a confirmed skill-source root, such as `<skill-source-root>/<skill-name>/` or `<skill-source-root>/skills/<skill-name>/` when that repository uses a `skills/` grouping. Do not assume the current repository's `.codex/skills/` symlinks are the writable source of an unrelated project. An Agent with no skill-defined work need not have a skill.
+
+Choose a lowercase hyphenated name that describes the work. Keep the folder, `SKILL.md` frontmatter `name`, and configured skill name aligned. If the target runtime requires additional metadata, use that runtime's observed format; do not invent a metadata file merely for completeness.
 
 Give each Agent only the tools its work or handoff uses.
 

@@ -1,14 +1,5 @@
 # Skill Authoring Principles
 
-## Choose ownership and location
-
-A Skill defines repeatable **how-to work**: its trigger, inputs, decisions, actions, outputs, checks, recovery, and stopping point. It has no role identity, tool grants, member roster, or recipient matrix. Those belong to its owning Agent or containing Team/Org configuration.
-
-- **Standalone skill:** The Skill is independently requested or intentionally shared. Place a folder containing `SKILL.md` at a confirmed skill-source root, such as `<skill-source-root>/<skill-name>/` or `<skill-source-root>/skills/<skill-name>/` when that repository uses a `skills/` grouping. Do not assume the current repository's `.codex/skills/` symlinks are the writable source of an unrelated project.
-- **Agent-bundled skill:** One Agent owns it. Place it at `<agent-root>/skills/<skill-name>/SKILL.md` and attach `<skill-name>` explicitly through `agent-config.json` `skillNames`. Team-local and org-local Agents follow the same rule beneath their own roots.
-
-Choose a lowercase hyphenated name that describes the work. Keep the folder, `SKILL.md` frontmatter `name`, and configured skill name aligned. If the target runtime requires additional metadata, use that runtime's observed format; do not invent a metadata file merely for completeness.
-
 ## Write the operating contract
 
 For a new skill, establish the intended trigger, users, behavior, outputs, constraints, and stopping point from the request and confirmed repository conventions. For an update, read the existing skill and linked resources first; distinguish the requested change from its accepted trigger, outputs, approvals, recovery, and stopping condition. Preserve those commitments unless the user approves a change or evidence reveals a contradiction.
