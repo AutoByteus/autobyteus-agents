@@ -145,7 +145,7 @@ Check the design's overlap check against the code (Principle 10): for every new 
 
 The design's Dependency Rules are its planned dependency graph ([Principle 11](../references/design-principles.md#11-dependency-direction)). Check that the graph is explicit, then check it against the module graph of the current code for the common dependency breaks.
 
-Module graph of the current code: the tool or parser, the commit, the module pairs that import each other, and each edge the design adds that closes or extends a cycle (carried from `ARCH-REV-*` when an earlier round built it and the base did not change):
+Module graph of the current code, type-only imports included: the tool or parser, the commit, the module pairs that import each other, and each edge the design adds that closes or extends a cycle (carried from `ARCH-REV-*` when an earlier round built it and the base did not change):
 
 The planned graph is explicit (`Pass`/`Fail`):
 - each dependency the change adds or keeps in the area is listed, each end named by its owner and its path or module, precisely enough that a dependency checker could enforce it after implementation;
