@@ -117,7 +117,7 @@ For API/E2E failure-origin review:
 5. Collect technical observations and apply the report's structural checks in
    the order of the design path: runtime correctness of each use case's
    changed path, then whether the code follows the design's data, spines and
-   ownership, its real dependency graph, interfaces and files, local source,
+   ownership, its real dependency graph, interfaces, files and naming,
    legacy and cleanup, and test readiness. Weight them as Where The Weight Goes
    says. Observations remain provisional until they pass the Candidate Finding
    And Mechanism Gate below.
@@ -152,31 +152,32 @@ requirements or architecture basis is corrected by its owner.
 
 ## Where The Weight Goes
 
-The implementation review scores the code in six categories, with its own
-scorecard and a pass bar of `9.2` in every category: no open `Medium` or
-`High` finding, and at most two `Low` per category (the report's Review
-Scorecard). Categories 1 to 3 carry the review:
+The implementation review scores the code in eleven categories, one for each
+concrete criterion, with its own scorecard and a pass bar of `9.2` in every
+category: no open `Medium` or `High` finding, and at most two `Low` per
+category (the report's Review Scorecard). Categories 1 to 5 carry the review:
 
-- **Runtime correctness.** Each use case's changed path, traced in the code,
-  produces the approved outcome, its errors and refusals included. A passing
-  test confirms the trace; it does not replace it.
-- **Follows the design.** The code keeps the design's data contract, spines
-  and owners: no second owner for a decision, fact, identity, timer or
-  publication, and no logic that duplicates an owner's logic (Principle 10).
-  Ownership overlap the design missed shows up here as duplicate code.
-- **Real dependencies.** The change's real dependency graph matches the
+- **Runtime correctness (category 1).** Each use case's changed path, traced
+  in the code, produces the approved outcome, its errors and refusals
+  included. A passing test confirms the trace; it does not replace it.
+- **Data, spines and ownership (categories 2 to 4).** The code keeps the
+  design's data contract, spines and owners: no second owner for a decision,
+  fact, identity, timer or publication, and no logic that duplicates an
+  owner's logic (Principle 10). Ownership overlap the design missed shows up
+  here as duplicate code.
+- **Dependencies (category 5).** The change's real dependency graph matches the
   design's planned one (Principle 11), and the change adds or extends none of
   the common dependency breaks: an edge the plan does not allow, a cycle, an
   edge pointing back against a spine, a shared or core module importing a
-  feature, a boundary bypass, a dependency not passed in that fails Principle
-  13's conditions. Build the module graph of the base and of the branch with
+  feature, a boundary bypass (scored under ownership, category 4), a
+  dependency not passed in that fails Principle 13's conditions. Build the module graph of the base and of the branch with
   the project's dependency checker, or an import parser where it has none (not
   a search by line), and compare them: each new module pair and each cycle the
   change creates or grows is a candidate. Cite the output. A break the change
   only keeps is a follow-up. A dependency finding names its ownership cause:
   the piece in the wrong module and its owner.
 
-Spend most of the structural review on the second and third, with code
+Spend most of the structural review on categories 2 to 5, with code
 evidence. The other checks still run, proportionately.
 
 ## Supported Product Scenario And Reachability Gate
