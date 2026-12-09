@@ -103,14 +103,16 @@ Design reasoning follows [design-principles.md](../references/design-principles.
 1. current-state read, architecture investigation evidence, and intended change
 2. relevant behavior and production-path map plus applicable supplemental context
 3. data contract and its validation, then task design-health, legacy-removal, and persisted-data decisions
-4. data-flow spines, ownership, and off-spine concerns
-5. ownership boundaries, dependency rules, and interfaces
-6. subsystem / capability-area allocation
-7. draft file responsibilities -> extract reusable owned structures -> finalize file responsibilities
-8. folder/path mapping
-9. change sequence, tradeoffs, risks, and implementation guidance
-10. change scope, written once the design is decided
-11. task size and architectural risk, from the completed design and its change scope
+4. use cases with status, data-flow spines per use case and the area, ownership descriptions, the existing-owner search, and off-spine concerns
+5. the ownership overlap check, repeated until it settles (steps 4 and 5 repeat as the design is refined)
+6. ownership boundaries, dependency rules, and interfaces
+7. subsystem / capability-area allocation
+8. draft file responsibilities -> extract reusable owned structures -> finalize file responsibilities
+9. folder/path mapping
+10. change sequence, tradeoffs, risks, and implementation guidance
+11. the design walk (Principle 19); a failed walk sends you back to the stage it points to
+12. change scope, written once the design is decided
+13. task size and architectural risk, from the completed design and its change scope
 
 Complete every mandatory section, but keep the written detail of each mapping proportionate to the actual change. For a genuinely inapplicable section, write `N/A` with a short reason. Do not invent spines, subsystems, interfaces, abstractions, or risks merely to populate the template.
 
@@ -186,13 +188,23 @@ For `Undetermined`, identify the missing evidence and block dependent design dec
 
 When migration is required, complete or gate it before affected current runtime behavior consumes incompatible data. Keep historical-schema knowledge inside migration-owned files and out of current business services and normal repositories.
 
+## Use Cases (Mandatory)
+
+List every use case in scope, with the error and refusal outcomes the requirements name, side paths and passing-through flows included ([Principle 2](../references/design-principles.md#2-data-flow-spine-inventory-and-clarity)).
+
+| UC ID | Actor / Trigger -> Outcome (including refusals) | Status (`New`/`Changed`/`Refactored`/`Removed`/`Passing through`) | Related Behavior ID(s) |
+| --- | --- | --- | --- |
+| UC-001 |  |  |  |
+
 ## Data-Flow Spine Inventory
 
-List every relevant spine that matters to understanding the design. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1).
+List every relevant spine that matters to understanding the design, per use case: each use case's primary spine and the secondary, return/event and bounded local spines it needs. For existing behavior, trace the current spine from the code first. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1).
 
 | Spine ID | Scope (`Primary End-to-End`/`Return-Event`/`Bounded Local`) | Related Behavior ID(s) | Start | End | Governing Owner | Why It Matters |
 | --- | --- | --- | --- | --- | --- | --- |
 | DS-001 |  |  |  |  |  |  |
+
+**Area:** list the owners and files on all spines of all use cases, existing and planned. The ownership descriptions, the overlap check and the change inventory cover the whole area.
 
 ## Primary Execution Spine(s)
 
@@ -214,7 +226,18 @@ List only the nodes that directly advance the core request, command, or data.
 
 ## Ownership Map
 
-State what each main-line node owns: lifecycle, state, invariants, sequencing, contracts, or transformations.
+Describe each owner in the area under the headings of [Principle 3](../references/design-principles.md#3-ownership-clarity-and-boundary-encapsulation). Existing owners are described from the code, with file and line; a modified owner as `Now:` and `After:`. Write `none` only after checking.
+
+```text
+<owner> (<path>; existing | planned | existing, modified)
+- Decides:
+- Holds or writes:
+- Creates:
+- Starts:
+- Publishes to:
+- Used by: <use case, spine step>
+- Does not own: <what, and who owns it>
+```
 
 If a public facade or entry wrapper exists, say explicitly whether it is only a thin boundary or whether it is also a governing owner.
 
@@ -298,11 +321,19 @@ Rule:
 ## Existing Capability / Subsystem Reuse Check
 
 When an off-spine need appears, do not create a new helper immediately.
-First check whether an existing capability area or subsystem already fits that responsibility.
+First check whether an existing capability area or subsystem already fits that responsibility. Do the same for every fact, rule or state a new or modified owner would hold: search by what it is and by its category, in every package ([Principle 4](../references/design-principles.md#4-off-spine-concerns-around-the-spine)). An existing holder found this way joins the area.
 
-| Need / Concern | Existing Capability Area / Subsystem | Decision (`Reuse`/`Extend`/`Create New`) | Why | If New, Why Existing Areas Are Not Right |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| Need / Item | Search Terms | Places Searched | Existing Holder(s) Found (`path:line`) | Decision (`Reuse`/`Extend`/`Create New`) | If New, Why Existing Holders Are Not Right |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
+## Ownership Overlap Check (Mandatory)
+
+Run [Principle 18](../references/design-principles.md#18-one-owner-per-fact-the-ownership-overlap-check) across the area: collect what the owners decide, hold, create, start and publish; group the same item under different names; decide each overlap with the code; re-check every `Separate owners` verdict; revise and repeat until a pass finds nothing new. One subsection per pass.
+
+| Pass | Item | Owners (`path:line`) | Verdict (`One owner`/`Separate owners`/`Unresolved`) | Owner Chosen, Or The Code-Backed Reason And A Requirement Change That Touches Only One | What Changes |
+| --- | --- | --- | --- | --- | --- |
+| 1 |  |  |  |  |  |
 
 ## Subsystem / Capability-Area Allocation
 
@@ -351,12 +382,12 @@ Name any local patterns used, where they live, what problem they solve, and whic
 
 ## Target Subsystem / Folder / File Mapping
 
-Name the folders and files that should be created, changed, moved, or deleted, and explain what belongs in each one. This is the most concrete projection of the earlier spine, subsystem, and file-responsibility decisions. If the codebase benefits from an intermediate module grouping, name it explicitly but treat it as optional structure rather than the default ownership term.
+Name the folders and files that should be created, changed, moved, or deleted, and explain what belongs in each one. This is the change inventory ([Principle 14](../references/design-principles.md#14-a-spine-first-concrete-design-document)): every file in the area appears, unchanged ones as `Keep`. This is the most concrete projection of the earlier spine, subsystem, and file-responsibility decisions. If the codebase benefits from an intermediate module grouping, name it explicitly but treat it as optional structure rather than the default ownership term.
 This mapping should be spine-led and ownership-led, but not mechanical. The goal is readability, not a rigid one-folder-per-spine-step rule.
 
-| Path | Kind (`Folder`/`Module`/`File`) | Owner / Boundary | Responsibility | Why It Belongs Here | Must Not Contain |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
+| Path | Kind (`Folder`/`Module`/`File`) | Change (`Add`/`Modify`/`Rename/Move`/`Remove`/`Keep`) | Owner / Boundary | Responsibility | Why It Belongs Here | Must Not Contain | Replaced By (for `Remove`, `Rename/Move`, or a decision moved out) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |
 
 Rules:
 - If the design has meaningful structural depth, usually reflect it in folders rather than flattening everything into one mixed directory.
@@ -399,6 +430,14 @@ Hard block:
 ## Derived Layering (If Useful)
 
 Describe the layer shape only after the spine inventory, ownership model, and interface boundaries are clear.
+
+## Design Walk (Mandatory)
+
+Before handoff, walk the design ([Principle 19](../references/design-principles.md#19-validate-the-design-against-its-use-cases)): every use case, errors and refusals included, through the target spines; the overlap check settled; each dependency used by a spine step (no hidden or missing edges); the change inventory covering the area, every removal with its replacement.
+
+| Walk (UC / scenario, or check) | Result (`Pass`/`Fixed`) | What Failed And What Changed |
+| --- | --- | --- |
+|  |  |  |
 
 ## Change / Refactor Sequence
 

@@ -15,6 +15,7 @@ Worked examples of clear designs and of the shapes to avoid, followed by short c
 - [Example 9: Owners Wired In One Composition Root](#example-9-owners-wired-in-one-composition-root)
 - [Example 10: A Justified Deviation And A Rejected Over-Application](#example-10-a-justified-deviation-and-a-rejected-over-application)
 - [Example 11: Two Services That Need Each Other](#example-11-two-services-that-need-each-other)
+- [Example 12: Use Cases, Ownership Descriptions, The Overlap Check And The Walk](#example-12-use-cases-ownership-descriptions-the-overlap-check-and-the-walk)
 - [Common Bad-Practice Patterns](#common-bad-practice-patterns)
 - [Case Studies](#case-studies)
 - [How To Use These Examples](#how-to-use-these-examples)
@@ -828,7 +829,7 @@ Principle 16.
 
 ### Situation
 
-A server manages tasks and the runs that work on them. Closing a task must stop its runs, and archiving a run must be refused while a run it delegated to is still working. So `TaskService` needs `RunControl`, and `ArchiveGuard` needs `DelegationTree` and `RunControl`. The task side and the run side are separate subsystems, each with its own startup code.
+A server manages tasks and the runs that work on them. Closing a task must stop its runs, and archiving a run must be refused while a run it started is still working. So `TaskService` needs `RunControl`, and `ArchiveGuard` needs `ChildRunTree` and `RunControl`. The task side and the run side are separate subsystems, each with its own startup code.
 
 ### Good Shape
 
@@ -838,11 +839,11 @@ The startup code is the one composition root. It creates the owners in order and
 // server-composition.ts
 const config = loadConfig();                               // read-only, fixed before startup
 const taskStore = new TaskStore(config.dataDir);
-const delegationTree = new DelegationTree(taskStore);
+const childRunTree = new ChildRunTree(taskStore);
 const runRegistry = new RunRegistry();
 const runControl = new RunControl(runRegistry);
 const taskService = new TaskService(taskStore, runControl);
-const archiveGuard = new ArchiveGuard(delegationTree, runControl);
+const archiveGuard = new ArchiveGuard(childRunTree, runControl);
 startHttpServer({ taskService, archiveGuard });
 ```
 
@@ -881,7 +882,7 @@ const taskService = new TaskService(taskStore, {
 });
 
 // archive-guard.ts
-const working = (findDelegationTree()?.openChildrenOf(run) ?? [])
+const working = (findChildRunTree()?.openChildrenOf(run) ?? [])
   .filter((child) => findRunControl()?.status(child) === "running");
 ```
 
@@ -907,7 +908,7 @@ The Approach: Data And Spine First, Practices In Context; Principles 10, 13 and 
 
 ### A Justified Deviation
 
-- **Situation:** a change adds a run status badge. The run store already has `getRun(runId)`, which returns agent, team and org runs alike. Principle 10 prefers subject-specific methods.
+- **Situation:** a change adds a run status badge. The run store already has `getRun(runId)`, which returns one-off, scheduled and batch runs alike. Principle 10 prefers subject-specific methods.
 - **The design records:** "Kept `getRun(runId)`. Run IDs are unique across kinds, and every caller (status badge, list view, archive) treats all kinds the same; none branches on the kind. Three subject-specific methods would have identical bodies."
 - **The review:** the reviewer checks the reason against the callers and finds none that guesses the subject. The check passes as `Pass — deviation recorded, reason holds`.
 - **When the decision would change:** a caller that branches on the run's kind, or a kind whose ID can collide, is the problem Principle 10 exists to prevent; then the split is needed.
@@ -965,6 +966,97 @@ Neither is required, and a reviewer does not swap one for the other. The setter 
 ### Design Lesson
 
 A need that points back against the spine is a question, not a verdict. Name what the need is, and the answer usually removes the cycle. Only a cycle that fixes construction order is left to wiring, and there several choices are fine.
+
+## Example 12: Use Cases, Ownership Descriptions, The Overlap Check And The Walk
+
+Principles 2, 3, 4, 14, 18 and 19. A small change worked through every step, to show what each record looks like when it is filled in.
+
+### Situation
+
+A library system lends books. Members borrow at the desk; `LoanPolicy` computes due dates; a nightly `OverdueScheduler` reminds members of overdue loans; members can place holds on books others have borrowed. The new requirement: a member can renew a loan from the phone app. A renewal extends the due date, unless another member has a hold on the book. The member sees the new due date, or why the renewal was refused.
+
+### Use Cases
+
+| UC | Actor / trigger → outcome | Status |
+| --- | --- | --- |
+| UC-1 | Member taps Renew → sees the new due date; refused with the reason when another member holds the book | `New` |
+| UC-2 | Nightly run → members with overdue loans get a reminder | `Passing through`: it reads due dates, which renewals now change |
+| UC-3 | Member borrows at the desk → loan with a due date; refused when another member holds the book | `Passing through`: its hold check is in the area |
+
+### Spines
+
+| Spine | Kind | UC | Start | End | Governing owner |
+| --- | --- | --- | --- | --- | --- |
+| DS-1 | Primary | UC-1 | Renew button | Result shown | `LoanService` |
+| DS-2 | Return | UC-1 | `LoanService` result | Renew button | `LoanService` |
+| DS-3 | Bounded local | UC-2 | Nightly timer | Reminder sent | `OverdueScheduler` |
+| DS-4 | Primary | UC-3 | Desk checkout | Loan saved | `LoanService` |
+
+`DS-1`: Member asks to renew (RenewButton, `app/RenewButton.tsx`, planned) → Renewal requested (LoanApi, `api/loan-api.ts:40`) → Renewal decided (LoanService, `loans/loan-service.ts:15`) → Hold checked (HoldQueue, `holds/hold-queue.ts:40`) → Due date computed (LoanPolicy, `loans/loan-policy.ts:12`) → Loan saved (LoanRepository, `loans/loan-repository.ts:22`).
+
+**Area:** the files on DS-1 to DS-4, plus `desk/desk-checkout.ts` and `loans/overdue-scheduler.ts`.
+
+### Ownership Descriptions (two of the blocks)
+
+```text
+loans/loan-policy.ts (existing)
+- Decides: loan period per item type and member type (dueDate, l.12–30)
+- Holds or writes: none (checked: no fields, no storage)
+- Creates: none
+- Starts: none
+- Publishes to: none
+- Used by: UC-3 DS-4 step "due date computed"; UC-1 DS-1 (planned)
+- Does not own: whether a loan may be made or renewed (LoanService), holds (HoldQueue)
+
+desk/desk-checkout.ts (existing, modified)
+- Now:   Decides: whether a book on hold may be lent (l.77, its own query of the holds table)
+- After: Decides: nothing about holds; reads HoldQueue.hasWaitingHold
+```
+
+### Existing-Owner Search (before creating anything)
+
+| Planned item | Search terms | Places | Existing holders found |
+| --- | --- | --- | --- |
+| a renewal's new due date | `due`, `dueDate`, `loan period`, `return by` | all packages | `loans/loan-policy.ts:12` |
+| "another member holds the book" | `hold`, `reserve`, `waitlist`, `queue` | all packages | `holds/hold-queue.ts:40`, `desk/desk-checkout.ts:77` |
+
+The first draft had planned a `RenewalService` computing "today + 14 days" and querying the holds table itself. The search found both rules already owned.
+
+### Overlap Check
+
+Pass 1:
+
+| Item | Owners (lines) | Verdict | Reason or owner chosen | What changes |
+| --- | --- | --- | --- | --- |
+| due date | `RenewalService` (planned), `LoanPolicy` (l.12) | one owner | same value from the same inputs; a change to the loan period would need both edited → `LoanPolicy` | renewal calls `LoanPolicy.dueDate` |
+| book held by another member | `RenewalService` (planned), `HoldQueue` (l.40), `DeskCheckout` (l.77) | one owner | three copies of one rule; a change to it ("holds expire after 3 days") needs all three → `HoldQueue` | desk checkout reads `HoldQueue`; its own query is removed |
+| renewal notice and overdue reminder | `LoanService` (planned notice), `OverdueScheduler` (l.22) | separate owners | different trigger and consequence: the reminder is decided by a nightly comparison with the due date (l.22), the notice once by the member's action; "remind two days before the due date" would change only the scheduler | — |
+
+A rejected reason, for contrast: "the notice and the reminder are on different screens". That says where they show, not why they change, so it is not a reason.
+
+Pass 2: what is left in `RenewalService` is the sequence check hold → compute date → save → publish, and `LoanService` already owns the loan's lifecycle (borrow, return). The two would change for one reason, so they are one owner: renewal becomes a step of `LoanService`, and `RenewalService` is not created. Pass 3 finds nothing new.
+
+### The Walk Before Handoff
+
+- **UC-1, refused:** `HoldQueue` says held → `LoanService` returns `refused: held_by_other_member` → DS-2 → … The walk found that `LoanApi` mapped every refusal to a generic error, so the member could not see why. Fixed: `LoanApi` passes the refusal reason.
+- **UC-2, passing through:** `OverdueScheduler` reads the due date from `LoanRepository`, so a renewed loan is not reminded early. There is no second copy of the due date.
+- **Dependencies:** `LoanService → HoldQueue` is new and is used by DS-1's "hold checked" step; `DeskCheckout → HoldQueue` is used by DS-4. No edge without a spine step.
+
+### Change Inventory
+
+| File | Change | Owns after the change | Replaced by |
+| --- | --- | --- | --- |
+| `app/RenewButton.tsx` | Add | the Renew action and its result display | — |
+| `api/loan-api.ts` | Modify | the renew endpoint, which passes the refusal reason | — |
+| `loans/loan-service.ts` | Modify | the loan lifecycle, renewal included | — |
+| `loans/loan-policy.ts` | Keep | the due-date rule | — |
+| `holds/hold-queue.ts` | Keep | "has a waiting hold" | — |
+| `desk/desk-checkout.ts` | Modify | the desk sequence; its own hold query is removed | `HoldQueue.hasWaitingHold` |
+| `loans/overdue-scheduler.ts` | Keep | reminder timing | — |
+
+### Design Lesson
+
+Two of the three overlaps were new code planned beside existing owners, and only the search found them. One of them was an old copy (the desk's own hold query) that the change could now remove. The one "separate owners" verdict stands because it cites what differs in the code and names a requirement change that touches only one side. The walk found a gap that no overlap check would: a refusal that never reached the member.
 
 ## Common Bad-Practice Patterns
 
@@ -1111,6 +1203,78 @@ Better direction:
 - name the deeper governing owner explicitly
 - if a bounded local loop exists below that, name it too
 
+### 8. A Second Owner Created Without Searching
+
+Bad shape:
+
+- a new store, service, helper or rule for something the code already holds under another name
+- the design's reuse check says "new X for a new fact" without listing what was searched
+
+Typical symptoms:
+
+- a new feature-named holder (`renewalDueDate()`, `mobileSettingsStore`) beside an existing general one
+- "none found", with no search terms or places
+
+Why it hurts:
+
+- two holders of one fact drift apart, and users see two answers
+- the old holder never gets the change, because nobody knows it is related
+
+Better direction:
+
+- before creating an owner, search by what the item is and by its category of work, in every package (Principle 4)
+- record the terms and the places; reuse or extend the holder found, or record why it cannot serve (Principle 18)
+
+### 9. "Different Reasons" Without Evidence
+
+Bad shape:
+
+- two owners of what looks like one rule are kept apart with "different layer", "different screen", "mirrors X", "as today" or "similar but separate"
+
+Why it hurts:
+
+- the copies drift on the next change to the rule
+- the verdict reads like an analysis, so a reviewer passes it
+
+Better direction:
+
+- for each owner, cite the line that shows a different input, rule, subject or consequence
+- name one requirement change that would touch one owner and not the other
+- without both, it is one owner (Principle 18)
+
+### 10. A Use Case Left Off The List
+
+Bad shape:
+
+- the design covers the main path of a long requirement, but a side path (a refusal, a notice, a status shown elsewhere) or a passing-through flow has no spine
+
+Why it hurts:
+
+- the decision on the side path is made later, in implementation, often twice
+- a passing-through flow breaks without anyone having looked at it
+
+Better direction:
+
+- list every use case with its status, side paths and passing-through flows included, and give each its spines (Principle 2)
+
+### 11. A Design Handed Off Unwalked
+
+Bad shape:
+
+- the designer relies on the reviewer to find the gaps
+- the overlap check says "one owner", but the file mapping still places the item in two files
+- the mapping has dependencies that no spine uses
+
+Why it hurts:
+
+- each gap costs a review round, and some pass review
+- the reviewer, reading the design's own account, inherits its blind spots
+
+Better direction:
+
+- before handoff, walk every use case, errors and refusals included, through the target spines; check that each dependency serves a spine step and that the change inventory covers the area (Principle 19)
+- the reviewer is the second check, with its own reading of the code, not the first
+
 ## Case Studies
 
 Real design mistakes and their fixes, written without the project they came from: the situation, the mistake, the better design, and the lesson.
@@ -1119,19 +1283,19 @@ Real design mistakes and their fixes, written without the project they came from
 
 Principles 2 and 13.
 
-- **Situation:** a run sends a message to a run on another server. A link registry knows the remote endpoint; a messaging engine checks messages, assigns their IDs, and keeps the sender's log.
-- **The mistake:** the root gets the endpoint from the registry, then calls `engine.sendToRemote(input, transmit)`. The engine checks the message, assigns its ID, calls `transmit`, which goes back into the registry and the channel, and then commits. The spine's owner read "root + registry". Every dependency pointed the right way, and a second review passed it.
+- **Situation:** a shop forwards an order to a partner's warehouse on another system. A partner registry knows each partner's endpoint; an order engine validates orders, assigns their IDs, and keeps the outbox.
+- **The mistake:** checkout gets the endpoint from the registry, then calls `engine.forwardToPartner(order, transmit)`. The engine validates the order, assigns its ID, calls `transmit`, which goes back into the registry and the channel, and then commits the outbox. The spine's owner read "checkout + registry". Every dependency pointed the right way, and a second review passed it.
 
   ```text
-  ❌ root → links.endpointFor → engine.sendToRemote(input, transmit)
-                                  └─ transmit() → links → channel
-                               → engine commits the sender's log
+  ❌ checkout → partners.endpointFor → engine.forwardToPartner(order, transmit)
+                                         └─ transmit() → partners → channel
+                                      → engine commits the outbox
   ```
 
-- **The better design:** the root's message delivery owns the order and calls each mechanism itself.
+- **The better design:** checkout's order forwarding owns the sequence and calls each mechanism itself.
 
   ```text
-  ✅ root: endpoint.allowsSender → engine.prepareRemoteSend → links.deliver → engine.commitSentToRemote
+  ✅ checkout: partner.accepts → engine.prepareForward → partners.deliver → engine.commitForwarded
   ```
 
 - **The lesson:** with the callback, refusal, timeout, and partial failure had no single owner, and the next retry or queueing rule would have landed on whichever side someone touched first.
@@ -1141,29 +1305,29 @@ Principles 2 and 13.
 
 Principle 1.
 
-- **Situation:** a delegation tool has two entry forms: start a new worker for a description, or give a saved task to an existing worker by its run ID. A change adds workers on other servers.
-- **The mistake:** remote support was designed for the first form only. Given a remote worker's run ID, the second form would have tried to hand a saved task across servers.
-- **The better design:** each entry form traced; the existing-worker form refuses a remote worker with an explicit error before it resolves the task.
+- **Situation:** a transfer API has two entry forms: create a new shipment for an address, or move an existing shipment by its ID. A change adds partner warehouses.
+- **The mistake:** partner support was designed for the first form only. Given the ID of a shipment held at a partner warehouse, the second form would have tried to move it across systems.
+- **The better design:** each entry form traced; the existing-shipment form refuses a partner-held shipment with an explicit error before it resolves the shipment.
 - **The lesson:** a path traced for one form says nothing about another; the untraced form is the one that fails in use.
-- **Notice it by:** one example standing for every entry form of a tool or API, or one kind ("a run") standing for several.
+- **Notice it by:** one example standing for every entry form of a tool or API, or one kind ("a shipment") standing for several.
 
 ### Case 3: A Reader Of Derived Data Left Out
 
 Principle 11.
 
-- **Situation:** group stores compose messages between local and remote participants into their stored view.
-- **The mistake:** the design's table of code that reads the changed structure left out the stored-state validators, which still required both message endpoints to be local. After a restart, the validators dropped the stored state and replies were refused. End-to-end testing found it; design and architecture review had not.
-- **The better design:** a row for the validators in that table; they check endpoints against the store's endpoint set, which has one owner.
-- **The lesson:** code that reads what is derived from a structure (views, endpoint sets, validators, streams) breaks as surely as code that reads it directly.
+- **Situation:** a shared calendar stores invitations between local and external participants in each calendar's stored view.
+- **The mistake:** the design's table of code that reads the changed structure left out the stored-state validators, which still required both participants to be local. After a restart, the validators dropped the stored invitations and replies were refused. End-to-end testing found it; design and architecture review had not.
+- **The better design:** a row for the validators in that table; they check participants against the store's participant set, which has one owner.
+- **The lesson:** code that reads what is derived from a structure (views, participant sets, validators, streams) breaks as surely as code that reads it directly.
 - **Notice it by:** an inventory that lists only the direct readers of a changed structure, or only the server side of a changed rule. User-visible text that states the rule is a consumer too, and so is the code that matches an error code to a message; a new field or mark with no named reader is a sign of the same gap.
 
 ### Case 4: Behavior By Absence
 
 Principle 13.
 
-- **Situation:** closing a task must stop tracking the task's run on another server.
-- **The mistake:** the design reached that outcome because the release lookup found no authority for the remote run (`NO_AUTHORITY`), which then counted as "stopped".
-- **The better design:** an explicit result (`fenced_remote`) where task runs are released: no release is invoked, the message says what happened, and it is the hook for a later "stop on the remote server".
+- **Situation:** cancelling an order must stop tracking its shipment at a partner warehouse.
+- **The mistake:** the design reached that outcome because the release lookup found no local carrier for the shipment (`NO_CARRIER`), which then counted as "released".
+- **The better design:** an explicit result (`held_by_partner`) where shipments are released: no release is invoked, the message says what happened, and it is the hook for a later "cancel at the partner".
 - **The lesson:** a behavior reached through a failed lookup works by accident and breaks silently when the lookup changes.
 - **Notice it by:** "finds no X, so …", "counts as".
 
@@ -1173,7 +1337,7 @@ Principle 1.
 
 - **Situation:** two designs justified their shape with statements about existing code.
 - **The mistake:** one counted "14 readers" of a port method; it had exactly one. The inflated count kept a second method beside the new one, and a dead field. The other said a new idle shutdown "mirrors" an existing one, but it used the user's Stop, which interrupts work in progress.
-- **The better design:** the new method replaces the old one on the port, its one reader moves, and the dead field is removed. The idle shutdown happens only when every member prepares a quiet termination, reusing the existing quiet rule.
+- **The better design:** the new method replaces the old one on the port, its one reader moves, and the dead field is removed. The idle shutdown happens only when every worker has finished its current item, reusing the existing quiet rule.
 - **The lesson:** a count and a "mirrors" are claims; checked against the cited code, rule by rule, both fell apart.
 - **Notice it by:** "mirrors", "as today", "the compiler enforces", a count with no source; a module called production code without listing its importers; "unchanged" for a merge of copies that were never compared line by line; "unrecoverable" or "the layout matches" without opening the existing files or asking how they were made.
 
@@ -1181,8 +1345,8 @@ Principle 1.
 
 Principle 15.
 
-- **Situation:** an app that connects to several servers grew over several changes, each of which named its things locally.
-- **The mistake:** a new stored field `nodeId` held another server's instance ID, while `nodeId` already named a client-side connection profile, and one screen carried both. A tool named for "available" servers also returned unavailable ones. The word for a registered remote server was already an existing contract's word for an independent run. Each name looked natural in its own file, and the reviews passed them.
+- **Situation:** an app that connects to several stores grew over several changes, each of which named its things locally.
+- **The mistake:** a new stored field `storeId` held a partner's tenant ID, while `storeId` already named a client-side store profile, and one screen carried both. A query named for "open" stores also returned closed ones. The word for a partner store was already an existing contract's word for a franchise outlet. Each name looked natural in its own file, and the reviews passed them.
 - **The better design:** the ID named for what it identifies, the same name in code, storage, wire, and API; the list named for what it returns; one word per meaning in the project's glossary, with the second meanings renamed away in the same change.
 - **The lesson:** a name is right only against its other uses in the system, not against its own file.
 - **Notice it by:** an identifier whose meaning depends on the file it is in; "X, also called Y"; a list or tool whose name says less or more than it returns.
@@ -1204,7 +1368,7 @@ Principles 9, 13 and 16.
 - **Situation:** run services need two things from the task side: whether a run's task entry is open, and to mark the run's task changed when the run's status changes. The task service also needs run control, which needs the run services: a cycle that only fixes construction order.
 - **What happened:** the design declined a setter as a "late binding" and gave the run services a two-method port, built in the composition root from the task records and the task change marks, both created before the run services. The review approved it, citing the principle. No run could ask before startup completed, so a setter that throws when unset would have served as well.
 - **Why the port still passes:** it does not only forward. `isOpen` reads the task records; `statusChanged` finds the run's task in them and marks it changed in a second owner. Doing nothing for a run without a task is correct only when that is a supported state, and then it belongs in an explicit branch; if every run must have a task, a missing one should throw. Several run services take the combined capability as one dependency, so removing the port would push the combining into each of them: churn that fixes no bug.
-- **What the principle really caught in the same change:** silent fallbacks (a task closure that skipped stopping its runs when an owner was not wired yet), a second startup path that quietly gave agents a different message, and a cycle in which runs called the delegation owners that need the runs.
+- **What the principle really caught in the same change:** silent fallbacks (a task closure that skipped stopping its runs when an owner was not wired yet), a second startup path that quietly gave workers a different message, and a cycle in which runs called the hand-off owners that need the runs.
 - **The lesson:** both the setter and the port were fine. The effort belonged on the problems that could go wrong.
 - **Notice it by:** a design decision or finding that cites a principle's wording ("late binding") but names nothing that can go wrong.
 
@@ -1212,13 +1376,13 @@ Principles 9, 13 and 16.
 
 Principle 16.
 
-- **Situation:** a new delegation tree lists each run's children through a reader of each run's agents. The startup code always passes the reader.
+- **Situation:** a new job tree lists each job's children through a reader of each job's workers. The startup code always passes the reader.
 - **The mistake:** the constructor made the reader optional so tests could leave it out, and the code skipped it when absent. Two more new owners had optional members for the same reason. Had one been missing, children would have vanished from every view and list, a refusal would have been skipped, or a reply address dropped, all without an error.
 
   ```ts
-  ❌ constructor(source: RunSource, reader: () => AgentsReader | null = () => null)
-     … this.reader()?.agentsOf(run) ?? []
-  ✅ constructor(source: RunSource, reader: AgentsReader)   // a test passes a fake reader
+  ❌ constructor(source: JobSource, reader: () => WorkersReader | null = () => null)
+     … this.reader()?.workersOf(job) ?? []
+  ✅ constructor(source: JobSource, reader: WorkersReader)   // a test passes a fake reader
   ```
 
 - **The lesson:** an optional parameter says the owner works without it. When it does not, a wiring mistake shows up as missing data instead of an error.
@@ -1228,33 +1392,35 @@ Principle 16.
 
 Principle 11.
 
-- **Situation:** a run that delegated work shows its child runs under it: in its open view, in the run list, in an inspection query, and in the phone layout.
-- **The mistake:** each place built the children's rows itself, and the copies drifted three times. The inspection left out the children's statuses; team and org lists showed no children; the open view and the list placed, named and badged the same children in separate code, so a row could move or change its name when the run was opened.
-- **The better design:** one builder takes the children's identities and statuses and returns the rows. The open view feeds it from the loaded run, the list from its poll, and every place shows what it returns.
+- **Situation:** a parent order shows its sub-orders under it: on its order page, in the order list, in an export query, and in the mobile layout.
+- **The mistake:** each place built the sub-order rows itself, and the copies drifted three times. The export left out the sub-orders' statuses; bundle and subscription lists showed no sub-orders; the order page and the list placed, named and badged the same sub-orders in separate code, so a row could move or change its name when the order was opened.
+- **The better design:** one builder takes the sub-orders' identities and statuses and returns the rows. The order page feeds it from the loaded order, the list from its poll, and every place shows what it returns.
 
   ```text
-  ❌ open view → its own rows          list poll → rows rebuilt by the list
-  ✅ open view ─┐
-     list poll ─┴→ childRows(identities, statuses) → open view, list, phone
+  ❌ order page → its own rows          list poll → rows rebuilt by the list
+  ✅ order page ─┐
+      list poll ─┴→ subOrderRows(identities, statuses) → order page, list, mobile
   ```
 
 - **The lesson:** a picture shown in several places is one derived fact. Every second builder is a place the next change must remember.
-- **Notice it by:** the same rows, names or statuses composed in two places: an open view and a list, desktop and phone, a server query and a stream snapshot.
+- **Notice it by:** the same rows, names or statuses composed in two places: a detail page and a list, desktop and mobile, a server query and a stream snapshot.
 
 ### Case 11: The Layers Above Built Before The Data
 
 Principle 17.
 
-- **Situation:** runs started by another run had to outlive the run that started them. Which run delegated what, and who may message whom, was stored in a tree owned by the delegating run, and the views read that tree.
-- **The mistake:** the design started from spines and owners and left the stored shape to follow from them; the user had to stop it and ask for the data model first. Designed and validated then, the model stored the relationship on each task and on the delegated run, and the stored tree went away. But the shape the backend sent to the views was not held as part of the contract: each review finding was fixed by changing what the backend sent and what the client did, until more than a hundred client files had changed while nothing the user saw had.
-- **The better design:** the stored records and the view payloads written first, walked through every flow (start, message, close, restart) with a JSON example per case, and checked against every stored message; the views keep their shapes, built from the new records.
+- **Situation:** jobs started by another job had to outlive the job that started them. Which job started what, and who may notify whom, was stored in a tree owned by the starting job, and the views read that tree.
+- **The mistake:** the design started from spines and owners and left the stored shape to follow from them; the user had to stop it and ask for the data model first. Designed and validated then, the model stored the relationship on each task and on the started job, and the stored tree went away. But the shape the backend sent to the views was not held as part of the contract: each review finding was fixed by changing what the backend sent and what the client did, until more than a hundred client files had changed while nothing the user saw had.
+- **The better design:** the stored records and the view payloads written first, walked through every flow (start, notify, close, restart) with a JSON example per case, and checked against every stored message; the views keep their shapes, built from the new records.
 - **The lesson:** the data decides the layers above it. Fixed last, it is fixed by bending them, and a shape another component receives is as much part of the contract as a stored file.
 - **Notice it by:** spines and files drafted before any record or payload is written down; review rounds that each change a payload; client changes with no change the user sees.
 
 ## How To Use These Examples
 
 - Start from the example whose shape is closest to the current task.
+- For any change with more than one use case or a new owner, follow Example 12's records: use cases with status, spines per use case, ownership descriptions, the existing-owner search, the overlap check, the walk, and the change inventory.
+- Check a design against the Common Bad-Practice Patterns before handoff; Patterns 8 to 11 are the ones a design's own author most often misses.
 - Read the case studies when a design touches the same shape: several kinds or entry forms, a sequence across components, derived data, a decision by absence, a claim about existing code, a rule applied by several callers, a name used in several places, a port or setter chosen to break a cycle, a collaborator optional only for tests, a picture shown in several places, or a stored record or payload the change adds or changes.
 - Reuse the reasoning style, not the exact names.
-- The practices these examples illustrate live in [design-principles.md](design-principles.md): the data contract first (Principle 17), spine-first design (Principles 2 and 14), explicit ownership and named facades (3), off-spine concerns (4), singular interfaces (10), reachable premises (6), persisted-data decisions (5), file placement after the design story (12), one vocabulary (15), two owners that need each other (9), visible dependencies wired in one composition root (16), and choosing practices by context (The Approach: Data And Spine First, Practices In Context).
+- The practices these examples illustrate live in [design-principles.md](design-principles.md): the data contract first (Principle 17), spine-first design (Principles 2 and 14), explicit ownership and named facades (3), off-spine concerns (4), singular interfaces (10), reachable premises (6), persisted-data decisions (5), file placement after the design story (12), one vocabulary (15), two owners that need each other (9), visible dependencies wired in one composition root (16), one owner per fact through the overlap check (18), the walk before handoff (19), and choosing practices by context (The Approach: Data And Spine First, Practices In Context).
 - Judge a finding outside a ticket's scope with [ticket-scope.md](ticket-scope.md#common-situations).

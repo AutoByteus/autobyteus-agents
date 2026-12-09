@@ -93,6 +93,14 @@ Judge the design spec's Data Contract with [Principle 17](../references/design-p
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |
 
+## Use Case Coverage Verdict
+
+Every use case in scope is listed with its status, side paths, refusals and passing-through flows included, and each has its own spines (Principle 2). Judge the list against the requirements, not against the design's own account: `Pass` / `Fail`
+
+| Requirement Scenario | Listed As (UC ID / missing) | Has Its Spines? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
 ## Boundary Encapsulation Verdict
 
 | Boundary / Owner | Authoritative Public Entry Point Is Clear? (`Pass`/`Fail`) | Internal Owned Mechanisms Stay Internal? (`Pass`/`Fail`) | Caller Bypass Risk Is Controlled? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
@@ -120,6 +128,18 @@ Each interface, port, adapter or wrapper the design adds passes Principle 13's e
 | Need / Concern | Existing Capability Area Was Checked? (`Pass`/`Fail`) | Reuse / Extension Decision Is Sound? (`Pass`/`Fail`) | New Support Piece Is Justified? (`Pass`/`Fail`/`N/A`) | Verdict (`Pass`/`Fail`) | Notes |
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |
+
+## Ownership Overlap Verdict
+
+Check the design's overlap check against the code (Principle 18): for every new owner, search the code yourself for an existing holder; open the lines cited for every `Separate owners` verdict and name the requirement change that would touch only one owner; check that the file mapping follows each `One owner` verdict.
+
+| Item | Owners (`path:line`) | Design's Verdict | Holds Against The Code? (`Pass`/`Fail`) | Problem It Causes, If Any |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
+## Design Walk Verdict
+
+The design records its walk (Principle 19). Repeat the walks yourself with the code: each use case, errors and refusals included, through the target spines; each dependency used by a spine step; the change inventory covering the area: `Pass` / `Fail`
 
 ## Subsystem / Capability-Area Allocation Verdict
 

@@ -245,9 +245,12 @@ as well as how to design.
    Recovery.
 4. Make the remaining design decisions from the contract by applying the
    design principles: map behavior IDs to target production paths and
-   lifecycle boundaries, then decide spines, owners, off-spine concerns,
-   subsystems, interfaces, reusable structures, file responsibilities and
-   folder placement. Assess design health, root cause and refactor need
+   lifecycle boundaries; list the use cases with their status and decide each
+   one's spines; describe the owners in the area under Principle 3's headings,
+   searching for an existing holder before creating one; run the ownership
+   overlap check (Principle 18) until it settles; then decide off-spine
+   concerns, subsystems, interfaces, reusable structures, file
+   responsibilities and folder placement. Assess design health, root cause and refactor need
    against the principles' Task Design Health Assessment and Structural
    Triggers. Decide clean-cut removal, dependency rules and change sequencing.
    Use [design-examples.md](references/design-examples.md) when concrete shape
@@ -258,6 +261,9 @@ as well as how to design.
    written design concise: explain the existing owner/path, intended delta,
    affected files, evidence and design-health decision. Use reasoned `N/A` for
    genuinely inapplicable details rather than inventing architecture.
+   Before handing the design on, walk it against its use cases
+   (Principle 19) and fix what the walk finds; the reviewer repeats the walk,
+   it does not replace yours.
    Once the design is decided, write its Change Scope: the areas and files this
    change modifies, what nearby it deliberately leaves alone, and the IDs of the
    follow-ups found during design.

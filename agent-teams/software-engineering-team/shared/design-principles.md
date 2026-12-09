@@ -25,6 +25,8 @@ This is the canonical shared design reference for the software engineering team.
   - [15. One Vocabulary: One Word, One Meaning; One Meaning, One Word](#15-one-vocabulary-one-word-one-meaning-one-meaning-one-word)
   - [16. Visible Dependencies, One Composition Root](#16-visible-dependencies-one-composition-root)
   - [17. Data Contract First](#17-data-contract-first)
+  - [18. One Owner Per Fact: The Ownership Overlap Check](#18-one-owner-per-fact-the-ownership-overlap-check)
+  - [19. Validate The Design Against Its Use Cases](#19-validate-the-design-against-its-use-cases)
 - [Practical Application Guide](#practical-application-guide)
 - [Structural Triggers](#structural-triggers)
 - [Task Design Health Assessment](#task-design-health-assessment)
@@ -33,14 +35,14 @@ This is the canonical shared design reference for the software engineering team.
 
 ## The Approach: Data And Spine First, Practices In Context
 
-When a change stores data or passes it across a boundary, the method starts with the data: design the data contract and prove that it serves every supported flow before any other design decision (Principle 17). The layers above are shaped by the data, so a contract left to fall out of the code bends the logic built on it. Then the method is spine first. Start from the end-to-end data-flow spine of each use case, with its secondary, return/event and bounded local spines (Principle 2). The spines locate ownership: each node on them owns something concrete (Principle 3), and the concerns around them attach to an owner (Principle 4). Owners group into subsystems and modules, and those map to files (Principles 11, 12). Most dependencies follow from this: each owner depends on the next owner on its spine and on the concerns it uses (Principle 9). A dependency the spine does not show, above all one that points back against it, is the one to look at closely.
+When a change stores data or passes it across a boundary, the method starts with the data: design the data contract and prove that it serves every supported flow before any other design decision (Principle 17). The layers above are shaped by the data, so a contract left to fall out of the code bends the logic built on it. Then the method is spine first. List the use cases in scope, each with its status, and start from the end-to-end data-flow spine of each one, with its secondary, return/event and bounded local spines (Principle 2). The spines locate ownership: each node on them owns something concrete (Principle 3), and the concerns around them attach to an owner (Principle 4). Owners group into subsystems and modules, and those map to files (Principles 11, 12). Most dependencies follow from this: each owner depends on the next owner on its spine and on the concerns it uses (Principle 9). A dependency the spine does not show, above all one that points back against it, is the one to look at closely. Two checks run across the whole design before it is handed on: each decision, fact, identity, timer and publication has one owner (Principle 18), and every use case, its errors and refusals included, has been walked through the target spines (Principle 19).
 
 The other principles are practices that support this method. Each exists to keep ownership, ordering and behavior clear and correct, and each fits some contexts and not others. Practices can pull against each other: extract a shared structure or keep two apart (11), split a file or keep the codebase's layout (12), add a port or give consumers the owner (13), pass a collaborator in or connect it after construction (16). The context decides which one applies. This holds for every role that uses these principles: designing, reviewing a design, implementing, and reviewing code. Examples 10 and 11 in the team's design examples show practices chosen by context.
 
 - **Purpose first.** Before applying a practice, name the problem it solves here: a bug, a behavior risk, a hidden dependency that matters, a cycle that tangles ownership, a policy that will drift between copies, dead code in touched files. When there is none, the practice calls for no new structure. Applying it where it only adds structure is itself a design defect, not compliance.
 - **The smallest structure that works.** Prefer the smallest structure that keeps the design clear. Add a component, port, layer or pattern only for a concrete need: a cycle that tangles ownership, a real difference in what callers need, real repetition, a real hidden dependency that bites.
 - **Deviation with a reason.** A design may knowingly deviate from a practice when the reason holds for this case. It records the deviation and the reason in the design spec (a choice made during implementation goes in the implementation handoff), and reviewers judge the reason, not the conformance. A reason names what following the practice would cost here and why the deviation causes no problem the practice exists to prevent.
-- **What holds in every context.** A few things are not trade-offs, because the problem they prevent is real in every context: the supported behavior basis and product reachability (Principles 1, 6), a clear owner for each concern (3), an evidence-backed persisted-data decision (5), a validated data contract when the change stores or exchanges data (17), no dead code in touched files (7), clean-cut replacement (8), and no behavior decided by a missing owner or a silent fallback (13, 16). A deviation from one of these needs what that principle itself names, such as the user's approval for a compatibility path (8), not a recorded reason alone.
+- **What holds in every context.** A few things are not trade-offs, because the problem they prevent is real in every context: the supported behavior basis and product reachability (Principles 1, 6), a clear owner for each concern and one owner for each fact (3, 18), an evidence-backed persisted-data decision (5), a validated data contract when the change stores or exchanges data (17), no dead code in touched files (7), clean-cut replacement (8), and no behavior decided by a missing owner or a silent fallback (13, 16). A deviation from one of these needs what that principle itself names, such as the user's approval for a compatibility path (8), not a recorded reason alone.
 - **Signals are leads.** A principle's Signals show where to look. A signal alone is not a finding until it names the problem it causes in this change.
 - **Findings name the problem.** A review finding names the concrete problem the design or code causes, not only "Principle X not followed". A different structure the reviewer would prefer, where the design works and causes no such problem, is a suggestion, not a finding ([ticket-scope.md](ticket-scope.md#common-situations)). Added structure that does nothing is not such a preference: an interface, port, adapter or wrapper that meets Principle 13's empty indirection check is a finding, even though it works.
 - **Rulings hold.** Once a review round accepts a shape for a stated reason, later rounds keep that ruling unless new evidence shows a problem with it, and name that evidence when they change it.
@@ -76,6 +78,8 @@ principles and respect the project's own as well.
 - `Module`: an optional intermediate grouping inside a subsystem when the codebase benefits from it. Do not use `module` as a synonym for one file or as the default ownership term.
 - `Folder` / `directory`: a physical grouping used to organize files and any optional module groupings.
 - `File`: one concrete source file and the primary unit where one concrete concern should land.
+- `Use case`: an actor or event, a trigger, and the outcome the user or calling system sees, with the error and refusal outcomes the requirements name. Each in-scope use case has a status: `New`, `Changed`, `Refactored`, `Removed` or `Passing through` (Principle 2).
+- `Area`: the owners and files on all spines of all in-scope use cases, existing and planned.
 - `Primary spine`: the main top-level business-relevant spine for one in-scope use case. There can be multiple primary spines in one design when multiple use cases or major business paths are in scope.
 - `Return/Event spine`: a meaningful return path, callback path, or event-propagation path that matters to the behavior. It may move outward, upward, or back across boundaries; direction is not the deciding factor, business relevance is.
 - `Bounded local spine`: an internal flow inside one owner, such as an event loop, worker cycle, state machine, queue dispatcher, or callback dispatch path. It is attached to a parent owner and adds local detail; it does not replace the longer primary spine.
@@ -101,7 +105,17 @@ A principle may end with **Signals** (what suggests the practice may be broken) 
 
 ### 2. Data-Flow Spine Inventory and Clarity
 
-- Identify and inventory the relevant data-flow spines for each in-scope use case. Build a small inventory early and use it to decide ownership and decomposition.
+- **Use cases first.** List every use case in scope: an actor or event, a trigger, and the outcome the user or calling system sees, with the error and refusal outcomes the requirements name. Give each a status:
+  - `New`: behavior that does not exist yet;
+  - `Changed`: existing behavior the requirements change;
+  - `Refactored`: behavior that stays the same for its user while the code that carries it is reorganized;
+  - `Removed`: behavior the requirements remove;
+  - `Passing through`: existing behavior the change does not alter, whose spine runs through code the change touches. It must keep working.
+
+  A side path of a long requirement is a use case too. A use case left off the list is a spine nobody designs.
+- **Spines per use case.** Each use case gets its own spines: its primary spine and the secondary, return/event and bounded local spines it needs to reach its outcome. For existing behavior, trace the current spines from the code before designing the target ones.
+- **The area** is the union of the owners and files on all spines of all use cases, existing and planned. The ownership descriptions (Principle 3), the overlap check (Principle 18) and the change inventory (Principle 14) cover the whole area.
+- Build the spine inventory early and use it to decide ownership and decomposition.
 - A practical spine inventory row should usually capture:
   - `spine_id`
   - scope
@@ -131,8 +145,8 @@ A principle may end with **Signals** (what suggests the practice may be broken) 
   - Bad: `Exposure Composer -> Browser Surface`
   - Common: CRUD/request `Frontend -> API -> Service -> Repository -> Database`; runtime/worker `API -> Run -> Runtime -> Worker/Event Loop`; bounded local loop/state `Queue/Event Source -> Loop/State Machine -> Handler/Transition -> Output/Next Event`.
   - Pairing: primary spine `Request Surface -> Session Owner -> Runtime -> Event Loop Owner`, with the bounded local spine inside `Event Loop Owner`: `Receive Event -> Normalize -> Select Handler -> Apply Transition -> Emit Next Event`.
-- **Signals:** the declared inventory is incomplete, or the main line, secondary lines, or bounded local spines are hard to draw (the design is probably fragmented); many peer coordinators with no obvious main line; important spines left implicit instead of named; the named spine stops at the local edited helper and hides the initiating surface, authoritative owner boundary, or downstream consequence; event loops or state machines materially affect the behavior but no bounded local spine is described; a governing owner written as "A + B"; a function passed to one mechanism so it can reach another collaborator (Principle 13).
-- **Check:** What are the primary, secondary, return/event, and bounded local spines for the in-scope use cases? With several use cases or major business paths, does each have its own primary spine instead of one vague chain? Is each primary spine stretched to the real business path, authoritative owner, and downstream consequence? Which bounded local spines exist inside owned nodes, and where do they start and end? What are the main domain subject nodes on each spine? What are the return/event spines when the change is async or event-driven?
+- **Signals:** a use case, side path or passing-through flow with no spine; the declared inventory is incomplete, or the main line, secondary lines, or bounded local spines are hard to draw (the design is probably fragmented); many peer coordinators with no obvious main line; important spines left implicit instead of named; the named spine stops at the local edited helper and hides the initiating surface, authoritative owner boundary, or downstream consequence; event loops or state machines materially affect the behavior but no bounded local spine is described; a governing owner written as "A + B"; a function passed to one mechanism so it can reach another collaborator (Principle 13).
+- **Check:** Which use cases are in scope, with which status, side paths and passing-through flows included? What are the primary, secondary, return/event, and bounded local spines for each of them? With several use cases or major business paths, does each have its own primary spine instead of one vague chain? Is each primary spine stretched to the real business path, authoritative owner, and downstream consequence? Which bounded local spines exist inside owned nodes, and where do they start and end? What are the main domain subject nodes on each spine? What are the return/event spines when the change is async or event-driven?
 
 ### 3. Ownership Clarity and Boundary Encapsulation
 
@@ -143,6 +157,16 @@ A principle may end with **Signals** (what suggests the practice may be broken) 
   - sequencing
   - contracts
   - transformations
+- **Describe each owner on any spine under fixed headings.** Existing owners are described from the code, with file and line; planned owners from the design; a modified owner as `Now:` and `After:`.
+  - `Decides`: the rules and choices it makes, each named concretely;
+  - `Holds or writes`: state that outlives a call (fields, stores, maps, caches, files, storage keys);
+  - `Creates`: identities and long-lived objects it mints;
+  - `Starts`: timers, scheduled or deferred work, child processes, long-running tasks;
+  - `Publishes to`: events, messages and responses it sends, and to whom;
+  - `Used by`: which use case and spine step;
+  - `Does not own`: what it leaves to others, and who owns that.
+
+  Write `none` under a heading only after checking for it; "handles state" is not a description. These descriptions are what the overlap check compares (Principle 18). After the check settles, each owner maps to one or more files (Principle 12); a file that holds two owners mixes concerns.
 - Ownership is the concrete form of separation of concerns. Separation of concerns is still mandatory, and it should get stronger as the spine and ownership model become clearer; derive it from the spine, main subject nodes, and ownership boundaries rather than treating it as the starting point.
 - Define what each main-line node owns before splitting off-spine concerns.
 - Main domain subject nodes on the spine should stay coherent; do not force one node to absorb every nearby responsibility just because it is on the main line.
@@ -156,18 +180,18 @@ A principle may end with **Signals** (what suggests the practice may be broken) 
 - When a thin public facade and a deeper governing owner both exist, name both.
 - API, interface, query, and command shape should be derived from this ownership and boundary model (Principle 10).
 - **Signals:** a caller depends on both a public boundary and one of its internal managers, repositories, helpers, or lower-level concerns at the same time; a higher boundary reaches directly into a deeper layer the intended owner should encapsulate; one node collects many unrelated duties; a concern has no clear owner.
-- **Check:** What does each node own? Which boundaries are public entrypoints and which are internal owned sub-layers, and which callers may depend on each? Is any caller depending on both an outer owner and one of its internals, and if so which boundary should remain authoritative?
+- **Check:** What does each node own, under each heading? Which boundaries are public entrypoints and which are internal owned sub-layers, and which callers may depend on each? Is any caller depending on both an outer owner and one of its internals, and if so which boundary should remain authoritative?
 
 ### 4. Off-Spine Concerns Around The Spine
 
 - Off-spine concerns should serve a clear owner on the spine.
 - Keep off-spine concerns off the main line unless they truly own core sequencing.
 - Off-spine concerns may resolve, persist, adapt, map, publish, observe, or translate, but they should not compete with the spine.
-- `Capability-area reuse`: before creating a new off-spine concern or helper, check whether an existing capability area or subsystem already owns that category of work (status, events, handlers, persistence, streaming, bootstrap, shutdown, and similar) and should be reused or extended.
+- `Capability-area reuse`: before creating a new off-spine concern or helper, check whether an existing capability area or subsystem already owns that category of work (status, events, handlers, persistence, streaming, bootstrap, shutdown, and similar) and should be reused or extended. The same holds for every fact, rule or state a new owner would hold. Search the code by what the work is (its domain words and synonyms, the names under which code stores, sends or shows it) and by its category, in every package, not only on the spines. An existing owner that no spine reached is still an owner. Record the search terms and what they found: "none found" without them is not a result.
 - `Spine`, `owner`, and `off-spine concern` are architecture relationship terms, not naming templates.
 - Do not name files, folders, services, classes, or types with vague labels like `Support`, `Supporting`, `OffSpine`, `SideConcern`, or `Helper` just because they sit off the main line. Name them by the concrete concern they own.
 - **Signals:** shared helpers that quietly own business behavior; off-spine concerns sitting on the main line without owning sequencing; new helper or service pieces created ad hoc although an existing subsystem already owns that kind of work.
-- **Check:** Which off-spine concerns serve which owner on the spine? Which off-spine needs should reuse or extend an existing capability area instead of creating a new helper?
+- **Check:** Which off-spine concerns serve which owner on the spine? What was searched before each new owner was created, and what did it find? Which off-spine needs should reuse or extend an existing capability area instead of creating a new helper?
 
 ### 5. Current-Schema Runtime And Proportionate Persisted-Data Transitions
 
@@ -250,7 +274,7 @@ Dead code is code that nothing in the product reaches anymore. It makes the code
   - only the order of construction: connect one collaborator after construction, or give it a narrow interface (Principle 16). Neither is required, and a reviewer does not swap one for the other.
 
   A cycle in which each owner drives part of the other's sequence tangles ownership; that is the one to redesign. See Example 11 in the team's design examples.
-- **Check:** Which dependencies are allowed, and which shortcuts are forbidden? For each dependency that points back against the spine, what is the need behind it, and which answer above fits?
+- **Check:** Which dependencies are allowed, and which shortcuts are forbidden? For each dependency that points back against the spine, what is the need behind it, and which answer above fits? Which dependency does no spine step use (a hidden edge), and which spine step's owner has no way to get what it needs (a missing edge)?
 
 ### 10. Interfaces Follow Ownership
 
@@ -303,7 +327,7 @@ Dead code is code that nothing in the product reaches anymore. It makes the code
 ### 14. A Spine-First, Concrete Design Document
 
 - The design document should read contract-first and spine-first, not file-first: the data contract when the change has one (Principle 17), then the spines. Files, folders, and any optional module groupings are a derived implementation mapping, not the primary structure of the architecture story; let them appear after the design story is clear.
-- Record the change inventory explicitly: `Add`, `Modify`, `Rename/Move`, `Remove`.
+- Record the change inventory explicitly, for every file in the area: `Add`, `Modify`, `Rename/Move`, `Remove`, or `Keep` (on a spine and unchanged). For `Remove`, `Rename/Move`, and any decision moved out of a file, name what replaces it (Principle 8).
 - When the change is not greenfield, define the change or refactor sequence from the current state to the target, including migration only when the approved persisted-data decision requires it (Principle 5).
 - Use concrete examples when they materially improve clarity. Do not leave a non-obvious design entirely abstract when a short example would explain the intended shape faster: when a spine, interface split, folder choice, or bounded local flow would otherwise stay abstract or easy to misread, add a short good-shape example and, when useful, a bad-shape anti-example.
 - **Check:** Which parts of the design need a concrete example to make the intended shape obvious? What is the change or refactor path from the current state to the target?
@@ -311,7 +335,7 @@ Dead code is code that nothing in the product reaches anymore. It makes the code
 ### 15. One Vocabulary: One Word, One Meaning; One Meaning, One Word
 
 - A domain word means one thing everywhere it appears: code identifiers, stored fields, API and wire fields, schemas, tool names and texts, UI words, and docs. A concept has one name everywhere. Each change's names can look natural on their own while the system drifts, so judge a name against its other uses, not only against its own file.
-- Give different aspects different words, for example `remote` for a location (another node) and `peer` for a relationship (a remote node registered with this one). Name an ID for what it identifies; two different IDs never share a name.
+- Give different aspects different words, for example `remote` for a location (another server) and `peer` for a relationship (a remote server registered with this one). Name an ID for what it identifies; two different IDs never share a name.
 - A qualifier that repeats the noun (`ActiveSession` where every session is active) or contradicts the thing (`listOpenOrders` returning closed orders too) is a finding.
 - When the project keeps a glossary (its `DESIGN.md` says where), it is the authority for domain words: a design that introduces a word, or gives a word a new meaning, adds it there in the same change. Without one, list the domain words the design uses in the design spec's Terminology and record `No project glossary found`.
 - Stored names stay in sync with the code. A rename that removes a wrong or second meaning, or a second name, changes code, wire, tool, UI, and stored names together, as a clean cut (Principle 8). The stored name changes through a data migration, following the project's data migration rules (found through its `DESIGN.md`; Principle 5), never behind a permanent mapping from the old name.
@@ -361,18 +385,57 @@ An owner's dependencies are part of the architecture: a reader should see what a
 - **Signals:** spines, interfaces or files decided before the stored or exchanged shape is written down; a field with no named reader; callers that map, join or recompute data to get what a flow needs; a backend change whose view or client payload changes are not part of the contract; a contract never checked against the data already stored.
 - **Check:** Which records and messages does the change add or change, and what are each field's meaning, writer and readers? Was each in-scope flow walked through the contract, with an example per case, and checked against the real data and dependencies it relies on?
 
+### 18. One Owner Per Fact: The Ownership Overlap Check
+
+- Every decision, piece of state, identity, timer or scheduled work, and publication in the design has exactly one owner. Principles 4, 11, 13 and 15 name the common forms a second owner takes: a new helper beside an existing capability area, a fact derived twice, a policy repeated per caller, one concept under two names. This principle is the check that finds them across the whole design, whatever their form.
+- **Compare what owners do, not their names.** The check compares the owners' descriptions (Principle 3). An owner described only as "handles state" cannot be compared, so describe it first.
+- **One pass of the check:**
+  1. **Collect** every item the owners in the area decide, hold, create, start or publish, across all use cases and spines, existing and planned.
+  2. **Group** items that are one decision, fact, identity, timer or publication, even when they are named differently (Principle 15). A group with two or more owners is an overlap. So is a rule written once per parallel path (per subject kind, entry form, local and remote): compare their gates, refusals, results and presentation rule by rule (Principles 1, 13).
+  3. **Decide** each overlap with the code of the existing owners and the requirements:
+     - **one owner** when a change to the requirement's rule would need edits in more than one place, or the owners compute the same value from the same kind of inputs. Choose the owner, preferring an existing one whose area already does this work (Principle 4). The others read its result, or verify it and refuse a mismatch (Principle 11). Record what moves or is removed (Principle 8);
+     - **separate owners** only with a reason the code shows: for each owner, cite the line that shows a different input, rule, subject or consequence, and name one plausible requirement change that would touch one owner and not the other. "Different layer", "different screen", "mirrors X", "as today" and "similar but separate" are not reasons (Principle 1);
+     - **unresolved** when the code and the requirements do not settle it; state what would.
+  4. **Re-check** every "separate owners" verdict, from this pass and earlier ones: does the cited code show the difference, and would the requirements' own scenarios, refusals included, need both owners changed? If so, it is one owner.
+  5. **Revise** the spines and owners for each one-owner verdict, and run the check again over the revised design.
+- **Stop** when a pass finds nothing new, leaves nothing unresolved, and every "separate owners" verdict carries its code-backed reason. Carry anything still open after three passes into the design's open questions, with its evidence.
+- Record each pass in the design spec: the item, its owners with lines, the verdict, the reason or the chosen owner, and what changes.
+- **Where it bends:** a small change runs the check over the owners its spines touch, often in one pass. Shapes that look alike but change for different reasons stay separate (Principle 11): the check asks for the reason, not for a merge.
+- See Example 12 and Common Bad-Practice Patterns 8 and 9 in the team's design examples.
+- **Signals:** a new owner for something the area already does; "separate" or "different reasons" with no cited code; the same value, rule or status worked out in two places; one item named differently in two owners' descriptions; a verdict in the check that the file mapping does not follow.
+- **Check:** Which items does more than one owner decide, hold, create, start or publish? For each "separate owners" verdict, which lines show the difference, and which requirement change would touch only one owner? Does the final mapping keep each item in one owner?
+
+### 19. Validate The Design Against Its Use Cases
+
+- A design is ready for review when its author has checked it, not when it is written. Before handoff, walk it:
+  - **every use case through its spines:** take each scenario the requirements name, error and refusal outcomes included, step by step through the target spines. Each step has an owner; each result or event has a return spine; each timer, loop or state machine has a bounded local spine; each spine reaches the outcome the user or calling system sees (Principle 2); each subject kind and entry form is traced (Principle 1); each `Passing through` use case still works;
+  - **ownership:** the overlap check has settled (Principle 18);
+  - **dependencies, derived from the spines:** each dependency is used by a spine step or by an off-spine concern's owner. One that no spine uses is a hidden edge; a spine step whose owner cannot get what it needs is a missing edge. Direction, back edges and cycles are judged by Principle 9, boundary bypass by Principle 3;
+  - **the change inventory:** every file in the area appears with its change, every removal names its replacement, and the dead code is listed (Principles 7, 8, 14);
+  - **claims:** every statement about existing code cites its file and line (Principle 1).
+- When a walk fails, fix the design and walk again. Record the walks, and what they changed, in the design spec.
+- The reviewers repeat these walks against the code, independently of the design's own account: the design's verdicts are claims to check, not evidence (Principle 1). A reviewer is a second check, not the first one.
+- **Where it bends:** a narrow local fix walks its one use case and the passing-through flows it touches.
+- See Example 12 and Common Bad-Practice Patterns 10 and 11 in the team's design examples.
+- **Signals:** a design handed off with no use case walked; a scenario the requirements name that no spine carries; a dependency in the mapping that no spine uses; a removed file with no replacement; a verdict stated in the design but not visible in its mapping.
+- **Check:** Was every use case, errors and refusals included, walked through the target spines, and what did the walks change? Does every dependency correspond to a spine step? Does the change inventory cover the whole area?
+
 ## Practical Application Guide
 
 Design in this order. Each step applies the principle it names; the design spec's section fill order records the result.
 
 1. Read the current code path and establish the behavioral baseline (Principle 1); confirm the supported scenario basis (Principle 6).
 2. When the change stores or exchanges data, design the data contract and validate it (Principle 17); then make each persisted-data transition decision (Principle 5).
-3. Build the spine inventory and write each primary spine (Principle 2).
-4. Name the main-line nodes in the project's vocabulary (Principle 15) and define what each owns (Principle 3); attach off-spine concerns to their owner, reusing existing capability areas first (Principle 4).
-5. Decide boundaries, dependency direction, and interfaces (Principles 3, 9, 10), including what each dependency that points back against the spine really needs (Principle 9), and how each owner receives its collaborators from the composition root (Principle 16).
-6. Draft file responsibilities, then extract reusable owned structures where repetition appears and tighten them (Principle 11), re-tighten the file responsibilities, and only then finalize folder and path mapping (Principle 12).
-7. List what the target makes unnecessary and the dead code in the touched files (Principles 7, 8).
-8. Record the change inventory and sequence, and add short examples where a shape would stay abstract (Principle 14).
+3. List the use cases with their status, then build each use case's spine inventory: the current spines from the code, then the target spines (Principle 2).
+4. Name the main-line nodes in the project's vocabulary (Principle 15) and describe what each owns under the fixed headings (Principle 3); attach off-spine concerns to their owner, searching for an existing owner or capability area before creating one (Principle 4).
+5. Run the ownership overlap check across the area, and revise until it settles (Principle 18).
+6. Decide boundaries, dependency direction, and interfaces (Principles 3, 9, 10), including what each dependency that points back against the spine really needs (Principle 9), and how each owner receives its collaborators from the composition root (Principle 16).
+7. Draft file responsibilities, then extract reusable owned structures where repetition appears and tighten them (Principle 11), re-tighten the file responsibilities, and only then finalize folder and path mapping (Principle 12).
+8. List what the target makes unnecessary and the dead code in the touched files (Principles 7, 8).
+9. Record the change inventory for the whole area and the change sequence, and add short examples where a shape would stay abstract (Principle 14).
+10. Validate the design against its use cases (Principle 19). A failed walk sends you back to the step it points to.
+
+Steps 3 to 6 repeat as the design is refined: a change to a spine, an owner or a dependency is checked again before the files are final.
 
 ## Structural Triggers
 
@@ -400,6 +463,8 @@ When a trigger fires, apply the principle it names and record in the design spec
 | Vocabulary drift | a domain word gets a second meaning, a concept a second name, or a name says less or more than the thing does | 15 |
 | Hidden dependency | code reaches an owner through a process-wide binding, registry, or `get…()` singleton, or connects a collaborator the owner needs after construction, instead of receiving it; or a design lists such a binding as a boundary (a notification listener does not fire it) | 16 |
 | Backward dependency | two owners need each other, or a dependency points back against the spine | 9 |
+| Ownership overlap | two owners' descriptions decide, hold, create, start or publish the same item, or a new owner is planned for work an existing owner or area already does | 18, 4 |
+| Unwalked use case | a use case, refusal or passing-through flow has not been walked through the target spines | 19 |
 
 ## Task Design Health Assessment
 
@@ -420,6 +485,7 @@ Root-cause classifications:
 - `Missing Invariant`: the right owner exists but does not enforce a required rule consistently.
 - `Boundary Or Ownership Issue`: the task crosses, bypasses, or confuses authoritative ownership (Principle 3).
 - `Duplicated Policy Or Coordination`: fallback, retry, aggregation, routing, fan-out, validation, or selection logic repeats across callers and needs one owner (Principle 13).
+- `Ownership Overlap`: one decision, fact, state, identity, timer or publication is held by two owners, often a new one written beside an existing one (Principles 18, 4).
 - `File Placement Or Responsibility Drift`: the change would expand a file or folder beyond its real concern (Principle 12).
 - `Shared Structure Looseness`: shared DTOs, schemas, types, mappers, or normalizers are redundant, overlapping, or too generic (Principle 11).
 - `Legacy Or Compatibility Pressure`: the proposed answer keeps old paths, dual behavior, wrappers, or fallback branches that should be removed (Principle 8).
@@ -560,7 +626,7 @@ Do not introduce a pattern if it obscures the spine, blurs ownership, or creates
 - Solves: controlled construction of objects, backends, adapters, or runtime variants.
 - Best fit: boundary creation points with explicit ownership.
 - Avoid: turning a factory into a service locator that code asks for owners at runtime without Principle 16's conditions, or into a policy container.
-- Example shape: `AgentFactory` creates runtime/context/handler-registry wiring at the creation boundary instead of scattering construction across runtime code.
+- Example shape: `WorkerFactory` creates runtime/context/handler-registry wiring at the creation boundary instead of scattering construction across runtime code.
 
 ### Registry
 
@@ -574,7 +640,7 @@ Do not introduce a pattern if it obscures the spine, blurs ownership, or creates
 - Solves: translation between external and internal contracts.
 - Best fit: boundaries around providers, transport layers, persistence, or external callbacks.
 - Avoid: embedding core business behavior into boundary translation code.
-- Example shape: event bridges or callback binders translate between member/runtime events and outward-facing team or transport events.
+- Example shape: event bridges or callback binders translate between internal runtime events and outward-facing transport events.
 
 ### Strategy
 

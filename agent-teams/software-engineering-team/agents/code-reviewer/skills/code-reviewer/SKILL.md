@@ -106,7 +106,8 @@ For API/E2E failure-origin review:
    under Implementation Review Rules.
 5. Collect technical observations and apply the structural and design checks
    from macro structure toward detail: data-flow spine, ownership and
-   boundaries, interfaces and dependencies, then subsystem, file-responsibility,
+   boundaries (including a second owner the change adds for a fact, rule or
+   state that already has one: Principle 18), interfaces and dependencies, then subsystem, file-responsibility,
    local source, test-readiness, legacy, and cleanup checks. Observations remain
    provisional until they pass the Candidate Finding And Mechanism Gate below.
 6. Apply the Candidate Finding And Mechanism Gate to every observation that
