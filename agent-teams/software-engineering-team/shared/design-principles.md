@@ -378,10 +378,10 @@ An owner's dependencies are part of the architecture: a reader should see what a
   - **Decoupling changes the direction of a dependency, not its visibility.** To decouple two owners, point the dependency at a typed contract both import: an interface the asking owner defines, or a typed subscription method the notifying owner exposes. Wire the two together in the composition root.
   - **An event bus, a lookup by name, a shared table or reflection does not remove a dependency; it hides it.** The listener still needs the event to fire, with that payload, at that time.
   - **Most of these patterns have an explicit form; use it:**
-    - an event inside one program: a typed subscription method on the owner (`onUserDeactivated(listener)`), or a typed event the owner defines and exports, never a name written as a bare string;
+    - an event inside one program: a typed subscription method on the owner (`onUserDeactivated(listener)`), or a typed event the owner defines and exports. A name written as a bare string stays private inside its owner, behind such a method;
     - injection or lookup by name: the collaborator passed in through the constructor from the composition root, or a typed token imported from its owner;
     - a strategy or handler chosen by name: a typed map declared in one owner, from a typed key to each implementation it imports;
-    - data two owners need: one owner of the table or file, which the others call; never a second module reading or writing the table by itself (Principle 10);
+    - data two owners need: one owner of the table or file, which the others call or read through a view that owner declares; never a second module reading or writing the table by itself (Principle 10);
     - a call to another service: a typed client generated from the service's contract (OpenAPI, protobuf) and imported;
     - an event between processes or services: a message type in a contract package both sides import, with its channel declared (for example AsyncAPI).
   - **When no explicit form fits.** This happens only when one side cannot be known while the other is built: a plugin or extension loaded at runtime, another process or service, or a framework that calls code by convention.
@@ -400,7 +400,7 @@ Passing collaborators in is the default because it keeps two things cheap: the s
   - a missing collaborator fails loudly, never silently;
   - it does not hide a cycle that tangles ownership.
 
-  Otherwise pass the collaborator in.
+  Otherwise pass the collaborator in. Either way the lookup is one static imports show: a typed getter or token imported from the owner, never a string name.
 - A required collaborator that is missing is a construction or startup error, or a loud failure where it is used, so its parameter is not optional because tests leave it out. Code never checks whether an owner exists yet and then quietly does nothing or falls back (`find…()?.do() ?? fallback`): that is behavior decided by absence (Principle 8).
 - Exception: read-only values fixed before startup, such as configuration, a logger, or a clock, may be read process-wide. An owner with state or behavior is not such a value, however widely it is used. When a framework creates objects itself and offers only a global container, prefer reading the container in one adapter at the framework's edge and passing what it returns to the owners: that keeps the framework coupling in one place.
 - A design that adds or keeps a lookup, or connects a needed collaborator after construction, where the choice is not obvious, records it as a fired Structural Trigger with why the three conditions hold, and the reviewers judge that reason. "The composition binds it at startup" only describes the lookup; the reason says why nothing can use it earlier and how a missing one fails.
