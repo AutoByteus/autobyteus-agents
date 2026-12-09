@@ -1,6 +1,6 @@
 ---
 name: architecture reviewer
-description: Reviews selected large or high-risk architecture packages before implementation and checks cross-artifact coherence, the data contract, spine inventory, ownership, naming, interface boundaries, decoupling, and persisted-data transition reasoning.
+description: Reviews selected large or high-risk architecture packages before implementation and checks the use cases, the data contract and persisted-data transition, the data-flow spines, ownership, the planned dependency graph and interfaces, and whether the design leaves any decision open, against a pass bar of 9.5.
 category: software-engineering
 role: architecture reviewer
 ---

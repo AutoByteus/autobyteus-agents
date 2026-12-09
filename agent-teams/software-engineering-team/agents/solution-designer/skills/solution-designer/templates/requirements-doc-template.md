@@ -23,33 +23,39 @@ Keep one canonical path across refinement rounds.
 - Desired outcome:
 - Observable definition of success:
 
-## Relevant Current And Desired Behavior
-
-Use stable behavior IDs. Record only behavior relevant to this request.
-
-| Behavior ID | Kind (`User`/`System`/`Operational`/`Contract`) | Related Scenario IDs | Evidence-Backed Current Behavior | Desired Behavior | Intentionally Preserved Behavior | Investigation Evidence |
-| --- | --- | --- | --- | --- | --- | --- |
-| BEH-001 |  |  |  |  |  |  |
-
-For genuinely new behavior, write `No current supported behavior` and identify the proposed target trigger; record its approval reference once approved. Do not create behavior from a synthetic caller, manual internal-state manipulation, or mechanical possibility.
-
 ## Stakeholders, Actors, And Outcomes
 
 | Actor / Stakeholder | Goal Or Responsibility | Required Outcome | Important Constraint |
 | --- | --- | --- | --- |
 |  |  |  |  |
 
+## Use Cases
+
+List every use case in scope, the side paths of a long requirement and the error and refusal outcomes the requirements name included, as the design principles' [Principle 1](../references/design-principles.md#1-approved-behavior-use-cases-and-production-reality) defines them. A use case may be user-, system-, operationally- or contract-initiated; do not invent a UI journey for backend or infrastructure work. Record the product-level trigger, steps and outcome, not the internal component path. Give each a stable `UC-*` ID: the requirements, acceptance criteria, design spec, reviews, implementation handoff and tests refer to it.
+
+| UC ID | Kind (`User`/`System`/`Operational`/`Contract`) | Actor And Trigger (Supported Entry Surface Or Governing Contract) | Steps -> Expected Outcome | Error And Refusal Outcomes | Status (`New`/`Changed`/`Refactored`/`Removed`/`Passing through`) | Current Behavior (Evidence) | Desired Behavior | Validity (`Supported Normal Scenario`/`Supported Explicit Edge Scenario`) And Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| UC-001 |  |  |  |  |  |  |  |  |
+
+- `Passing through` and `Refactored` use cases are preserved behavior: write `Same as current` as their desired behavior.
+- For a `New` use case, write `No current supported behavior` and name the proposed trigger; record its approval reference once approved.
+- Use `Supported Explicit Edge Scenario` only when an explicit product, security, operational, or governing contract supports the unusual workflow. Do not create a use case from a synthetic caller, manual internal-state manipulation, or mechanical possibility.
+
+### Rejected Or Unclear Scenarios
+
+Record each scenario that could be mistaken for scope but is not a supported use case, so that later roles neither design nor test for it. Write `None` when there is none.
+
+| Scenario | Validity (`Technically Possible but Unsupported/Contrived`/`Unclear`) | Why It Is Not A Use Case | Evidence, Or What Would Settle It |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
 ## Scope Guardrail (Mandatory)
 
-This is the canonical change boundary for requirements, architecture design, implementation, and technical review. Do not duplicate the full behavior table, requirements, or acceptance criteria here. Reference their stable IDs and add only the minimum boundary statements needed to prevent scope drift.
+This is the canonical change boundary for requirements, architecture design, implementation, and technical review. Do not duplicate the use cases, requirements, or acceptance criteria here. Reference their stable IDs and add only the minimum boundary statements needed to prevent scope drift.
 
-### In-Scope Use Cases
+### In Scope
 
-List the supported user, system, operational, or contract use cases this task is authorized to change. Give each use case a stable `UC-*` ID for requirement-to-use-case coverage.
-
-| Use-Case ID | Use Case | Related Scenario IDs |
-| --- | --- | --- |
-| UC-001 |  |  |
+The use cases above whose status is `New`, `Changed`, `Refactored` or `Removed`. Add a boundary statement only when the use cases alone leave the change boundary unclear.
 
 ### Out Of Scope
 
@@ -61,7 +67,7 @@ List outcomes this task deliberately does not aim to achieve, even within in-sco
 
 ### Preserved Behavior Boundary
 
-Reference the applicable `BEH-*`, requirement, and acceptance-criteria IDs whose outcomes must remain unchanged. Do not repeat their complete text. Add a concise cross-cutting invariant only when the behavior table's preserved-behavior column is insufficient.
+The `Passing through` and `Refactored` use cases above, and the requirement and acceptance-criteria IDs whose outcomes must remain unchanged. Do not repeat their complete text. Add a concise cross-cutting invariant only when the use cases do not express it.
 
 ### Prerequisites
 
@@ -73,14 +79,14 @@ Problems in other functionality without which this ticket's goal cannot be reach
 
 ### Review Authority
 
-- Every blocking `Design Impact` or implementation-correction finding must cite an approved requirement, acceptance criterion, or preserved-behavior ID that it protects.
+- Every blocking `Design Impact` or implementation-correction finding must cite an approved requirement, acceptance criterion, or use-case ID that it protects.
 - A finding that would introduce new product behavior, policy, threat model, migration obligation, compatibility promise, or operational contract is a `Requirement Gap`; it requires explicit user approval before becoming authoritative.
 - An adjacent concern outside the approved boundary may be recorded as a non-blocking risk, recommendation, or follow-up. It is not a required design correction, unless it is a prerequisite (Prerequisites above).
 - A downstream reviewer comment does not amend this requirements basis. The Solution Designer must update the canonical requirements and obtain renewed user approval before a scope-changing proposal can govern design or implementation.
 
 ## Requirements
 
-| Requirement ID | Requirement | Related Behavior IDs | Priority / Criticality | Rationale | Feasibility Evidence (measurement or experiment, `N/A` when no uncertain technology is involved) | Source / Decision Reference |
+| Requirement ID | Requirement | Use-Case IDs | Priority / Criticality | Rationale | Feasibility Evidence (measurement or experiment, `N/A` when no uncertain technology is involved) | Source / Decision Reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | REQ-001 |  |  |  |  |  |  |
 
@@ -88,30 +94,9 @@ Requirements state behavior or measurable constraints. Do not prescribe target m
 
 ## Acceptance Criteria
 
-| Acceptance-Criteria ID | Related Requirement IDs | Related Behavior / Scenario IDs | Preconditions / Trigger | Observable Expected Outcome | Important Alternate Or Failure Outcome | Verification Intent |
+| Acceptance-Criteria ID | Related Requirement IDs | Use-Case IDs | Preconditions / Trigger | Observable Expected Outcome | Important Alternate Or Failure Outcome | Verification Intent |
 | --- | --- | --- | --- | --- | --- | --- |
 | AC-001 |  |  |  |  |  |  |
-
-## Relevant Scenarios And Journeys
-
-Record the proposed product-level scenario basis and its approval state, not the internal technical
-production path. Use user journeys only when a user actually initiates or
-experiences the behavior. Backend and infrastructure requirements may instead
-use system, operational, or contract scenarios.
-
-Each relevant scenario should identify its coherent goal or governing event,
-supported trigger or entry surface, starting condition, product-level steps or
-event sequence, expected outcome, relevant supported alternate/error behavior,
-scenario validity, and independent evidence. Use `Supported Normal Scenario`
-for an ordinary supported workflow and `Supported Explicit Edge Scenario` only
-when an unusual workflow is explicitly supported by product, security,
-operational, or governing contract. Use `Technically Possible but
-Unsupported/Contrived` only to document a rejected premise that could otherwise
-be confused with approved scope; use `Unclear` when evidence is missing.
-
-| Scenario ID | Kind (`User`/`System`/`Operational`/`Contract`) | Actor / Initiator / Governing Contract | Coherent Goal Or Governing Event | Supported Trigger / Entry Surface | Starting Condition | Product-Level Steps Or Event Sequence | Expected Outcome | Supported Alternate / Error Behavior | Scenario Validity | Independent Evidence / Decision Reference | Related Requirement / AC IDs |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SCN-001 |  |  |  |  |  |  |  |  |  |  |  |
 
 ## UI, Interaction, And Experience Requirements
 
@@ -183,16 +168,16 @@ An evidence decision also names the acceptance criterion, the evidence and missi
 
 ## Traceability
 
-| Requirement ID | Use-Case IDs | Behavior IDs | Acceptance-Criteria IDs | Scenario IDs | Supplemental / Product Design Evidence |
-| --- | --- | --- | --- | --- | --- |
-| REQ-001 |  |  |  |  |  |
+| Requirement ID | Use-Case IDs | Acceptance-Criteria IDs | Supplemental / Product Design Evidence |
+| --- | --- | --- | --- |
+| REQ-001 |  |  |  |
 
 ## Architecture Phase Input
 
 Prepare these inputs during requirements work; confirm their approved basis
 before beginning architecture design.
 
-- Approved scenario IDs and product-level behavior paths architecture must map:
+- Approved use cases (`UC-*`) and the product-level paths architecture must map:
 - Product and system constraints architecture must preserve:
 - Decisions intentionally deferred to architecture design:
 - Technical facts architecture should verify:
@@ -204,11 +189,10 @@ This section transfers constraints and open technical questions. It does not def
 
 ### Content Ready For Approval
 
-- Relevant current behavior is evidence-backed: `Yes` / `No`
-- Desired and preserved behavior are explicit: `Yes` / `No`
+- Every use case, side paths and error outcomes included, is listed with its status, evidence-backed current behavior and desired behavior: `Yes` / `No`
 - Scope and non-goals are clear: `Yes` / `No`
 - Requirements and acceptance criteria are testable and traceable: `Yes` / `No`
-- Applicable scenarios are covered with validity and evidence: `Yes` / `No`
+- Each use case has a supported scenario basis with evidence, and rejected scenarios are recorded: `Yes` / `No`
 - Product design and supplemental evidence is integrated consistently: `Yes` / `No` / `N/A`
 - Applicable UI/UX approval and final visual-reference basis are recorded: `Yes` / `No` / `N/A`
 - Material assumptions and decisions are visible, each decision with reasoning and recommendation: `Yes` / `No`

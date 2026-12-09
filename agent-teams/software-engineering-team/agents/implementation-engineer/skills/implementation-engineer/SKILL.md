@@ -61,8 +61,8 @@ Use [templates/implementation-revision-record-template.md](templates/implementat
 - When the design hands over a reproduction (its Guidance For Implementation;
   [finding-the-cause.md](references/finding-the-cause.md)), start from it:
   confirm it fails, then make it pass.
-- Implement the design spec's behavior and production-path map. Record each
-  applicable behavior ID's actual implementation path and outcome in the
+- Implement the design spec's use cases and production paths. Record each
+  use case's actual implementation path and outcome in the
   handoff. Do not invent new behavior from a convenient local code path; route
   a concrete mismatch or newly discovered supported behavior upstream.
 - Stay within the requirements doc's Scope Guardrail: change only in-scope use
@@ -92,7 +92,7 @@ Use [templates/implementation-revision-record-template.md](templates/implementat
   Confine historical-schema knowledge there and match the specified ordering,
   completion, validation, interruption, recovery and rollout behavior; do not
   add old-shape branches or dual reads/writes to current services or repositories.
-- Remove dead code in the files and modules you touch, as [Core Principle 7](references/design-principles.md#7-no-dead-code) describes, as part of normal completion, not optional later cleanup. Dead code found elsewhere is a follow-up: add it to the ticket's `follow-ups.md` ([ticket-scope.md](references/ticket-scope.md)).
+- Remove dead code in the files and modules you touch, as [Core Principle 17](references/design-principles.md#17-no-dead-code) describes, as part of normal completion, not optional later cleanup. Dead code found elsewhere is a follow-up: add it to the ticket's `follow-ups.md` ([ticket-scope.md](references/ticket-scope.md)).
 - Keep shared structures tight during implementation. If one case needs extra fields or behavior, prefer a meaningful specialized variant or composition over expanding one shared base into a mostly-optional structure.
 - Treat correct file placement, ownership boundaries, and shared-structure tightness as active implementation concerns, not design-only concerns.
 - Treat boundary encapsulation as an active implementation concern too: when one boundary is the intended public authority for a domain subject, do not let callers above it depend on both that boundary and one of its internal mechanisms.

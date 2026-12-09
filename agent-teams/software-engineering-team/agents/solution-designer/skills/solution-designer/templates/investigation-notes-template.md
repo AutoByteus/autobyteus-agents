@@ -38,18 +38,18 @@ Keep evidence, sources, observations, and unknowns here rather than overloading 
 | --- | --- | --- | --- | --- | --- |
 | YYYY-MM-DD |  |  |  |  |  |
 
-## Relevant Existing Behavior And Supported Product Paths
+## Existing Use Cases And Supported Product Paths
 
-Use stable behavior IDs and supported product or contract evidence. A behavior
-may be user, system, operational, or contract driven. This section records the
+Use the use cases' stable `UC-*` IDs and supported product or contract evidence.
+A use case may be user, system, operational, or contract driven. This section records the
 current product-level behavior path and lifecycle: the supported trigger or
 governing event, observable sequence, and outcome. Technical caller/component
 paths may be recorded in `Relevant Codebase And Technical Facts` as evidence;
-Solution Designer records the target technical production-path map in `design-spec.md` after requirements approval.
+Solution Designer records the target production paths in `design-spec.md`'s Use Cases And Production Paths after requirements approval.
 
-| Behavior ID | Kind | Supported Trigger Or Governing Contract | Current Supported Product Behavior Path / Lifecycle | Current Outcome / Invariants | Evidence | Confidence / Unknown |
+| UC ID | Kind | Supported Trigger Or Governing Contract | Current Supported Product Behavior Path / Lifecycle | Current Outcome / Invariants | Evidence | Confidence / Unknown |
 | --- | --- | --- | --- | --- | --- | --- |
-| BEH-001 |  |  |  |  |  |  |
+| UC-001 |  |  |  |  |  |  |
 
 Record `No current supported behavior` for genuinely new behavior. Do not
 treat synthetic tests, direct internal calls, manual file manipulation, or
@@ -130,7 +130,7 @@ size/risk classification. Keep target architecture decisions in the design spec.
 
 - Product Design request in the current input: `Present` / `Not stated` / `Needs clarification`
 - User's requested outcome, in the user's own terms:
-- Requirement / behavior IDs involved:
+- Use-case / requirement IDs involved:
 - Product decision, uncertainty, or experience to understand or evolve:
 - Critical journey and states:
 - Known constraints and non-goals:
@@ -183,6 +183,6 @@ Summarize the evidence that materially shaped current behavior, desired behavior
 ## Notes For Architecture Design
 
 Record verified constraints, relevant current implementation facts and technical
-questions for architecture design. Include the approved scenario IDs and
-product-level behavior paths that the technical design must realize. Keep target
+questions for architecture design. Include the approved use-case IDs and
+product-level paths that the technical design must realize. Keep target
 structure in the design spec.

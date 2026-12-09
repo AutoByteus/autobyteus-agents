@@ -34,7 +34,7 @@ Keep one canonical report path across reruns. Reuse finding IDs for unresolved f
 
 Temporary probes, logs, screenshots, generated coverage, and execution-only artifacts are evidence, not durable test code under review.
 
-| Durable Test Path | Change (`Added`/`Updated`/`Removed`) | Related Scenario / Requirement | Coherent Test Responsibility | Notes |
+| Durable Test Path | Change (`Added`/`Updated`/`Removed`) | Related Use Case / Requirement (`UC-*`, AC) | Coherent Test Responsibility | Notes |
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 

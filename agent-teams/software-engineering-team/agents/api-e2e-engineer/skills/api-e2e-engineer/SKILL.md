@@ -88,7 +88,9 @@ Do not begin with browser interaction merely because browser tools are available
 
 Test the product the way its real users and real system events use it.
 
-- Start from the requirements doc's `Relevant Scenarios And Journeys` table and the design spec's `Relevant Behavior And Production-Path Map`. They are a starting basis, not a complete list: add the real-use scenarios that your investigation of the implemented behavior shows complete coverage needs, and note them in the coverage investigation.
+- Start from the requirements doc's `Use Cases` table and the design spec's `Use Cases And Production Paths`. They are a starting basis, not a complete list: add the real-use scenarios that your investigation of the implemented behavior shows complete coverage needs, and note each in the coverage investigation under the `UC-*` it belongs to.
+- Cover each in-scope use case by its status: for `New` and `Changed`, prove the new behavior; for `Refactored` and `Passing through`, prove the behavior is unchanged; for `Removed`, prove it is gone and that its tests were removed or rewritten.
+- A scenario that fits no listed use case is a use case missing upstream. Record it under the investigation's Ambiguities Or Reroute Triggers for the Solution Designer: `Design Impact` when it is existing behavior passing through the changed area, `Requirement Gap` when its intended behavior is unknown.
 - Build every test case, journey, and probe to enter through its scenario's real trigger or entry surface and follow the steps its real actor or system event takes, with the sessions, order, and timing that real use produces.
 - A setup that real use does not produce does not represent the scenario; for example, one person driving the same application in two tabs to race an endpoint. Use concurrency, multiple sessions, or forced timing only when real use of the scenario produces them.
 - Do not test a scenario the designer recorded as `Technically Possible but Unsupported/Contrived`; it cannot produce a `Fail` or lower confidence.
@@ -97,7 +99,7 @@ Test the product the way its real users and real system events use it.
 
 - Before durable coverage edits, durable coverage removals, final execution, or failure rerouting, read the full upstream package and inspect the relevant repository-resident unit, integration, API, browser E2E, desktop-shell, lifecycle, CLI, or distributed coverage.
 - Write the initial investigation before changing the test suite. Keep it current as repository or runtime evidence changes the plan.
-- Map real-use scenarios, requirements, acceptance criteria, reviewed design behavior, relevant supplemental task artifacts, implementation-handoff notes, and code-review findings to the real changed boundaries and planned evidence.
+- Map use cases (`UC-*`), real-use scenarios, requirements, acceptance criteria, reviewed design behavior, relevant supplemental task artifacts, implementation-handoff notes, and code-review findings to the real changed boundaries and planned evidence.
 - Classify affected surfaces explicitly, such as domain/backend logic, API/transport, frontend component, browser integration, authentication/session, web-equivalent desktop renderer, desktop shell, process lifecycle, persisted-data transition, worker/queue, distributed coordination, or external integration.
 - Treat existing tests as evidence, not authority. A test's existence does not prove that its assertion still represents approved behavior.
 - Before planning cases, read the results already recorded: the implementation handoff's Checks Run, and on a later round your own earlier Cases. Reuse a result instead of repeating it when both hold:

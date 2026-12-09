@@ -42,7 +42,7 @@ Do not record successful API/E2E test-code review here. Use the separate `api-e2
 - Relevant API/E2E Revision IDs:
 - Delivery Revision Record Reviewed (delivery re-entry only):
 - Relevant Delivery Revision IDs:
-- Failing Scenario IDs:
+- Failing Case IDs (with their acceptance-criteria IDs):
 - Exact Failing Commands / Execution Mode:
 - Failure Evidence Paths:
 
@@ -66,25 +66,25 @@ Round rules:
 - Files / areas reviewed:
 - Explicit exclusions:
 
-## Upstream Behavior And Production-Path Basis Confirmation
+## Use Cases And Behavior Basis
 
-Complete this understanding and alignment foundation before the implementation structural checks. For normal implementation review, understand the approved business intent and relevant existing behavior, then start from the design spec's behavior map and architecture review confirmation, verify them against the implementation, and record status plus implementation evidence instead of restating unchanged content. For a failure-origin-only round, use the approved requirements, implementation handoff, coverage reports, and observed failure evidence; do not reconstruct a missing design spec. This is not a review or reapproval of the business decision. Update only the affected behavior and material premise.
+Complete this understanding and alignment foundation before the implementation structural checks. For normal implementation review, understand the approved business intent and relevant existing behavior, then start from the design spec's use cases and production paths and the architecture review's confirmation, verify them against the implementation, and record status plus implementation evidence instead of restating unchanged content. For a failure-origin-only round, use the approved requirements, implementation handoff, coverage reports, and observed failure evidence; do not reconstruct a missing design spec. This is not a review or reapproval of the business decision. Update only the affected behavior and material premise.
 
 - Approved requirements basis understood:
-- Design-spec behavior map verified against the implementation:
+- Design spec's use cases and production paths verified against the implementation:
 - Design review report and round confirmed:
 - Behavior-basis status: `Confirmed` / `Contradicted` / `Unclear`
 - Changed or newly discovered behavior, if any:
 - Remaining material ambiguity, if any:
 
-| Behavior ID | Current Status (`Confirmed`/`Contradicted`/`Unclear`/`Newly Discovered`) | Current Implementation Path And Lifecycle Evidence | Contradicting Or Newly Discovered Supported Behavior Evidence (Only When Applicable) |
+| UC ID | Current Status (`Confirmed`/`Contradicted`/`Unclear`/`Newly Discovered`) | Current Implementation Path And Lifecycle Evidence | Contradicting Or Newly Discovered Supported Behavior Evidence (Only When Applicable) |
 | --- | --- | --- | --- |
 |  |  |  |  |
 
-Reuse behavior IDs from the design spec for normal implementation review or
+Reuse the use-case IDs from the design spec for normal implementation review or
 from the requirements document for failure-origin review on a direct route.
-Assign a provisional ID only when concrete evidence reveals a relevant
-supported behavior missing upstream; route it through the handoff rules and do
+Assign a provisional ID only when concrete evidence reveals a
+supported use case missing upstream; route it through the handoff rules and do
 not pass until the owning upstream artifact is corrected. Do not create a
 behavior from technical possibility alone. `Contradicted`, `Unclear`, or
 `Newly Discovered` behavior prevents an implementation-review pass.
@@ -104,7 +104,7 @@ on. `Product reachability` is only one part of this basis: a callable product
 surface does not prove that every combination of its actions is a coherent or
 supported workflow.
 
-| Scenario ID | Related Behavior / Contract IDs | Kind (`User`/`System`/`Operational`/`Contract`) | Actor / Initiator | Coherent Goal Or Governing Event | Supported Entry Surface / Event | Scenario Shape (`Normal`/`Explicit Edge`) | Forward Production Path / Lifecycle | Expected Outcome / Consequence | Independent Evidence | Scenario Validity (`Supported Normal Scenario`/`Supported Explicit Edge Scenario`/`Technically Possible but Unsupported/Contrived`/`Unclear`) | Review Use (`Use`/`Investigate`/`Reject`) |
+| Scenario ID | Related Use-Case / Contract IDs | Kind (`User`/`System`/`Operational`/`Contract`) | Actor / Initiator | Coherent Goal Or Governing Event | Supported Entry Surface / Event | Scenario Shape (`Normal`/`Explicit Edge`) | Forward Production Path / Lifecycle | Expected Outcome / Consequence | Independent Evidence | Scenario Validity (`Supported Normal Scenario`/`Supported Explicit Edge Scenario`/`Technically Possible but Unsupported/Contrived`/`Unclear`) | Review Use (`Use`/`Investigate`/`Reject`) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -150,38 +150,45 @@ scenario; do not invent a user journey for them.
 
 Required for implementation review only.
 Use the mandatory structural checks below on every implementation review. Do not replace them with a smaller ad hoc checklist.
-Treat the `Authoritative Boundary Rule` as one of the highest-signal structural checks in this section. Apply these checks only after establishing the behavior basis and Supported Product Scenario Gate above; use only promoted candidates in findings or score rationale.
-Work from macro structure toward detail: data-flow spine, ownership and boundaries, interfaces and dependencies, subsystem and file responsibilities, then local implementation and test readiness.
+Apply these checks only after establishing the behavior basis and Supported Product Scenario Gate above; use only promoted candidates in findings or score rationale.
+The rows follow the design path, from behavior through structure to detail and tests. The `Category` column names the scorecard category whose score a failing row's finding lowers.
+
+**Where the weight is.** Categories 1 to 3 carry the review: the code does what its use cases need, it follows the design's spines, data and ownership, and its real dependency graph matches the planned one. Spend most of the structural review on 2 and 3, with code evidence. Ownership overlap the design missed shows up here as duplicate code. Dependencies are the part of the architecture a static check verifies: run the project's dependency or unused-code checker when it has one and cite its output; otherwise trace the imports of the changed files. Treat the `Authoritative Boundary Rule` as one of the highest-signal checks.
+
 Review test structure proportionately when test files are relevant. Do not apply implementation-source size thresholds to tests, and do not fail a coherent test suite merely because its files are large.
 Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design or the implementation handoff records a deviation from a principle, judge the reason: when it holds for this case, write `Pass — deviation recorded, reason holds` and where the reason is recorded. `Fail` needs a concrete problem the code causes, named in Evidence; a structure you would prefer is a suggestion, not a failure.
 
-| Check | Result (`Pass`/`Pass — deviation recorded, reason holds`/`Fail`) | Evidence | Required Action |
-| --- | --- | --- | --- |
-| Task design health assessment is present, evidence-backed, and preserved by the implementation |  |  |  |
-| Implementation matches approved behavior-defining supplemental artifacts |  |  |  |
-| Data-flow spine inventory clarity and preservation under shared principles |  |  |  |
-| Ownership boundary preservation and clarity |  |  |  |
-| Off-spine concern clarity (off-spine concerns serve clear owners and stay off the main line) |  |  |  |
-| Existing capability/subsystem reuse check (no fresh helper where an existing subsystem should own it) |  |  |  |
-| Reusable owned structures check (repeated structures extracted into the right owned file instead of copied across files) |  |  |  |
-| Shared-structure/data-model tightness check (no kitchen-sink base, no overlapping parallel shapes, specialization/composition used meaningfully) |  |  |  |
-| Repeated coordination ownership check (shared policy has a clear owner instead of being repeated across callers) |  |  |  |
-| Empty indirection check (Core Principle 13): no pass-through-only boundary; no new interface, port, adapter or wrapper with one implementation that only forwards to an owner and solves no problem you can name. It fails even though it works |  |  |  |
-| Scope-appropriate separation of concerns and file responsibility clarity |  |  |  |
-| Ownership-driven dependency check (no forbidden shortcuts or unjustified cycles) |  |  |  |
-| Visible dependencies check (Core Principle 16): each dependency the change adds is passed in, or reached through a lookup or an after-construction connection where nothing uses it before it is set, a missing one fails loudly, and no loop that tangles ownership hides behind it; no new `find…()?.… ?? fallback` lets a missing owner decide behavior; an older lookup the change only uses is a follow-up only when it causes one of those problems |  |  |  |
-| Authoritative Boundary Rule check (callers do not depend on both an outer owner and that owner's internal manager/repository/helper/lower-level concern) |  |  |  |
-| File placement check (file/folder path matches owning concern or explicitly justified shared boundary) |  |  |  |
-| Flat-vs-over-split layout judgment (layout is readable for the scope and not artificially fragmented) |  |  |  |
-| Interface/API/query/command/service-method boundary clarity (one subject, one responsibility, explicit identity shape) |  |  |  |
-| Naming quality and naming-to-responsibility alignment check (files, folders, APIs, types, functions, parameters, variables); each domain word keeps one meaning and each concept one name across the system (Core Principle 15) |  |  |  |
-| No unjustified duplication of code / repeated structures in changed scope |  |  |  |
-| Patch-on-patch complexity control |  |  |  |
-| Dead code removed in the touched files and modules (Core Principle 7) |  |  |  |
-| Relevant test scenarios and assertions are clear and requirement-aligned |  |  |  |
-| Test fixtures/helpers are reasonably reusable and test structure remains coherent |  |  |  |
-| No stale, duplicated, or compatibility-only tests are retained in changed scope |  |  |  |
-| API/E2E readiness for the next workflow stage |  |  |  |
+| Check | Category | Result (`Pass`/`Pass — deviation recorded, reason holds`/`Fail`/`N/A`) | Evidence | Required Action |
+| --- | --- | --- | --- | --- |
+| Runtime correctness: each confirmed use case's changed path, traced in the code, produces the approved outcome, its errors and refusals included; a passing test confirms the trace but does not replace it | 1 |  |  |  |
+| Implementation matches approved behavior-defining supplemental artifacts | 1 |  |  |  |
+| Task design health assessment is present, evidence-backed, and preserved by the implementation | 2 |  |  |  |
+| Data contract followed (Core Principle 3): each field is written and read as the design's contract says, with no mapping layer, recomputed fact, or second copy; `N/A` when no stored or exchanged shape changes | 2 |  |  |  |
+| Approved persisted-data transition decision followed (Core Principle 4): no unnecessary migration work; no version-specific dual reads/writes or request-time old-shape fallback; migration mechanics match the reviewed design, checked only when the decision is `Migration Required` | 2 |  |  |  |
+| Data-flow spine preserved: each use case's spine runs through the owners the design chose, in its order | 2 |  |  |  |
+| Off-spine concern clarity (off-spine concerns serve clear owners and stay off the main line) | 2 |  |  |  |
+| Ownership boundary preservation and clarity: each decision, fact, identity, timer and publication stays in the owner the design chose; the change adds no second owner for one that already has an owner (Core Principle 10) | 2 |  |  |  |
+| Existing capability/subsystem reuse check (no fresh helper where an existing subsystem should own it) | 2 |  |  |  |
+| Repeated coordination ownership check (shared policy has a clear owner instead of being repeated across callers) | 2 |  |  |  |
+| No unjustified duplication of code or repeated structures in changed scope; logic that repeats an owner's logic is a second owner | 2 |  |  |  |
+| Reusable owned structures check (repeated structures extracted into the right owned file instead of copied across files) | 2 |  |  |  |
+| Shared-structure/data-model tightness check (no kitchen-sink base, no overlapping parallel shapes, specialization/composition used meaningfully) | 2 |  |  |  |
+| Empty indirection check (Core Principle 8): no pass-through-only boundary; no new interface, port, adapter or wrapper with one implementation that only forwards to an owner and solves no problem you can name. It fails even though it works | 2 |  |  |  |
+| Dependency graph check (Core Principle 11): the changed area's real imports match the design's planned graph (Dependency Rules), and each dependency the design declares outside static imports is wired where it says; none of the common dependency breaks (a cycle, an edge pointing back against a spine, a shared or core module importing a feature, a hidden or missing edge); the project's dependency or unused-code checker run when it has one, with its output as evidence | 3 |  |  |  |
+| Authoritative Boundary Rule check (callers do not depend on both an outer owner and that owner's internal manager/repository/helper/lower-level concern) | 3 |  |  |  |
+| Visible dependencies check (Core Principle 13): each dependency the change adds is passed in, or reached through a lookup or an after-construction connection where nothing uses it before it is set, a missing one fails loudly, and no loop that tangles ownership hides behind it; no new `find…()?.… ?? fallback` lets a missing owner decide behavior; an older lookup the change only uses is a follow-up only when it causes one of those problems | 3 |  |  |  |
+| Interface/API/query/command/service-method boundary clarity (one subject, one responsibility, explicit identity shape) | 4 |  |  |  |
+| Scope-appropriate separation of concerns and file responsibility clarity (each file belongs to one owner) | 4 |  |  |  |
+| File placement check (file/folder path matches owning concern or explicitly justified shared boundary) | 4 |  |  |  |
+| Flat-vs-over-split layout judgment (layout is readable for the scope and not artificially fragmented) | 4 |  |  |  |
+| Naming quality and naming-to-responsibility alignment check (files, folders, APIs, types, functions, parameters, variables); each domain word keeps one meaning and each concept one name across the system (Core Principle 9) | 4 |  |  |  |
+| Patch-on-patch complexity control | 4 |  |  |  |
+| Relevant test scenarios and assertions are clear and requirement-aligned | 6 |  |  |  |
+| Test fixtures/helpers are reasonably reusable and test structure remains coherent | 6 |  |  |  |
+| No stale, duplicated, or compatibility-only tests are retained in changed scope | 6 |  |  |  |
+| API/E2E readiness for the next workflow stage | 6 |  |  |  |
+
+The source-file audit below belongs to category 4; the legacy and dead-code sections to category 5.
 
 ## Source File Size And Structure Audit (If Applicable)
 
@@ -201,10 +208,7 @@ A general version-agnostic reader is not backward compatibility merely because i
 | --- | --- | --- |
 | No backward-compatibility mechanisms in changed scope |  |  |
 | No legacy old-behavior retention in changed scope |  |  |
-| Dead code removed in the touched files and modules (Core Principle 7) |  |  |
-| Approved persisted-data transition decision is followed without unnecessary migration work |  |  |
-| No version-specific dual reads/writes or request-time old-shape fallback exists |  |  |
-| Approved transition mechanics match the reviewed design, including migration safety only when required |  |  |
+| Dead code removed in the touched files and modules (Core Principle 17) |  |  |
 
 ## Dead / Obsolete / Legacy Items Requiring Removal (Mandatory If Any Exist)
 
@@ -240,7 +244,7 @@ For each new or reclassified premise, use this shape:
 
 - Origin: `New` / `Reclassified from <architecture-premise-id>`
 - Related approved requirement or established contract:
-- Relevant behavior ID(s):
+- Relevant use case(s):
 - Coherent product goal or governing event:
 - Scenario validity: `Supported Normal Scenario` / `Supported Explicit Edge Scenario` / `Technically Possible but Unsupported/Contrived` / `Unclear`
 - Initiating basis kind: `User` / `System` / `Operational` / `Contract`
@@ -263,39 +267,57 @@ materially `Unclear` evidence requires investigation or routing.
 
 ## Review Scorecard (Mandatory)
 
-Complete this summary only after the structural, local-source, legacy, cleanup,
-Supported Product Scenario Gate, and additional material-premise checks above.
-It is mandatory for implementation-review rounds; do not repeat it for a
-failure-origin-only round.
-Record the scorecard even when the review fails.
-The scorecard explains the current quality level; it does not override the review decision.
-Use the canonical priority order below. The order is the review reasoning order, not an equal-weight category list.
+Complete this after the structural, local-source, legacy, cleanup, Supported Product Scenario Gate, and additional material-premise checks above, and after the findings. It is mandatory for implementation-review rounds; do not repeat it for a failure-origin-only round. Record the scorecard even when the review fails.
 
-- Overall score (`/10`):
-- Score calculation note: report the overall score on the `/10` scale for summary/trend visibility only. If an overall score is reported, a simple average across the ten categories below is acceptable, but the average is never the review decision rule.
+This scorecard is the code review's own: it scores the code in six categories. The architecture review scores the design with different categories and its own bar.
 
-| Priority | Category | Score (`1.0-10.0`) | Why This Score | What Is Weak / Holding It Down | What Should Improve |
-| --- | --- | --- | --- | --- | --- |
-| `1` | `Data-Flow Spine Inventory and Clarity` |  |  |  |  |
-| `2` | `Ownership Clarity and Boundary Encapsulation` |  |  |  |  |
-| `3` | `API / Interface / Query / Command Clarity` |  |  |  |  |
-| `4` | `Separation of Concerns and File Placement` |  |  |  |  |
-| `5` | `Shared-Structure / Data-Model Tightness and Reusable Owned Structures` |  |  |  |  |
-| `6` | `Naming Quality and Local Readability` |  |  |  |  |
-| `7` | `API/E2E Readiness` |  |  |  |  |
-| `8` | `Runtime Correctness And Behavioral Fidelity` |  |  |  |  |
-| `9` | `No Backward-Compatibility / No Legacy Retention` |  |  |  |  |
-| `10` | `Cleanup Completeness` |  |  |  |  |
+**The score comes from the findings.** Each finding has a severity and lowers one category: the one named in the `Category` column of the check that found it. A category's score follows from its open findings by the score table, so anyone can recompute it, and a score below `10` always names something to fix. Write no score that a finding does not explain.
 
-Rules:
-- Do not record raw numbers without explanation.
-- Every row must include the reason for the score, the concrete weakness or drag, and the expected improvement.
-- Every category is mandatory. Clean pass target is `>= 9.2` in every category. Any category below `9.2` is a real gap and should normally fail the review.
-- Score only against approved or verified behavior, promoted supported product scenarios, established contracts, supported operational constraints, and concrete maintainability defects. Cite the candidate-gate and applicable premise-validation records for any material assumed scenario; rejected or `Not Reachable` candidates cannot lower a score. A recorded deviation whose reason holds, or a structure you would merely prefer, cannot lower a score either.
-- Do not let the overall summary override a weak category. The review still follows the actual findings and mandatory checks.
-- If the `Authoritative Boundary Rule` is broken, call it out explicitly in findings and in the relevant score rationale instead of hiding it under vague dependency wording.
+**Severity.** Choose it by the problem the code causes, not by the effort of the fix. When a finding sits between two severities, choose the higher.
+
+- `High`: the code breaks approved or preserved behavior on a supported path (a bug), loses or corrupts data, opens a security problem in scope, does not follow the approved persisted-data decision, or adds in-scope machinery on an unsupported premise. A `Contradicted`, `Unclear`, or `Newly Discovered` behavior basis, or an open `Requirement Gap`, is `High` in category 1.
+- `Medium`: a concrete problem that does not break behavior now but will cost later, because more code will be built on it:
+  - category 2: a second owner for a decision, fact, identity, timer, or publication, or logic that duplicates an owner's logic; a spine step placed with a different owner than the design chose; a fresh helper where an existing capability owns the work; a coordination policy split across callers; a field written or read outside the data contract; an empty indirection;
+  - category 3: a real edge the planned graph does not allow, or any of the common dependency breaks in the real graph; a hidden dependency that fails Principle 13's conditions; a dependency outside static imports that the design does not declare;
+  - category 4: a changed source file that this change takes over the `>500` line limit, or grows when it was already over it; a generic interface that guesses its subject; a file that mixes two owners;
+  - category 5: dead code left in the touched files; a compatibility path or dual read/write the user did not approve;
+  - category 6: a test that does not prove the criterion it claims, or enters through a setup real use does not produce; a stale or compatibility-only test kept.
+- `Low`: a problem that changes neither behavior nor structure: an unclear name, local readability, a misplaced file that mixes no owners, a small repetition in tests, a stale comment.
+- Not a finding, so it cannot lower a score: a structure you would prefer where the code works and causes no problem; a recorded deviation whose reason holds; a candidate that is rejected, held for evidence, or `Not Reachable`; a follow-up outside this ticket.
+
+| Score | Open findings in the category |
+| --- | --- |
+| `10` | none |
+| `9.5` | one `Low` |
+| `9.2` | two `Low` |
+| `9` | three or more `Low` |
+| `8` | a `Medium`, and no `High` |
+| `7` | a `High` |
+| `6` or lower | the category's basis is missing or contradicted (a `Contradicted` behavior basis, no design to compare the structure with); say which |
+
+| # | Category | From (Principles) | Score | Open finding IDs |
+| --- | --- | --- | --- | --- |
+| 1 | `Runtime Correctness` | Use Cases And Behavior Basis, Supported Product Scenario Gate, Additional Material Premise, checks marked 1 (1, 2) |  |  |
+| 2 | `Follows The Design` | checks marked 2: spines, data, ownership, duplication (3–8, 10, 14) |  |  |
+| 3 | `Real Dependencies` | checks marked 3, with the checker's output (6, 11, 13) |  |  |
+| 4 | `Code Quality` | checks marked 4, Source File Size And Structure Audit (9, 12, 15) |  |  |
+| 5 | `Cleanup` | Legacy / Backward-Compatibility, Dead / Obsolete / Legacy Items (16, 17) |  |  |
+| 6 | `Tests And API/E2E Readiness` | checks marked 6 |  |  |
+
+- **Pass bar: `9.2` in every category.** A `Pass` has no open `Medium` or `High` finding, and at most two `Low` per category. The handoff names each `Low` it passes with.
+- Overall (`/10`): the average of the categories, one decimal, for the summary only.
+- Raise a score only when a cited finding is resolved, verified in the current code; never because of the round count or a request to pass. On a later round, re-score the categories whose findings or code changed, within the `Review Scope` recorded above, and mark the others `carried from CRR-*`.
+- If the `Authoritative Boundary Rule` is broken, call it out explicitly in findings and in category 3 instead of hiding it under vague dependency wording.
 
 ## Findings
+
+If none, write `None`. Otherwise list each finding with:
+- finding ID
+- severity (`High` / `Medium` / `Low`, as the Review Scorecard defines them) and the one scorecard category it lowers
+- use case (`UC-*`), approved requirement, or engineering contract it protects, and its candidate-gate record
+- the concrete problem the code causes, with `path:line` evidence (and the checker's output for a dependency finding)
+- required action and why it is proportionate
+- classification and owner
 
 Rules:
 - Reuse the same finding ID when the same issue persists across rounds.
@@ -338,7 +360,7 @@ Routing note:
 - Review Entry Point:
 - Supported Product Scenario Gate (`Pass`/`Fail`/`Blocked`):
 - Material-Premise Gate (`Pass`/`Fail`/`Blocked`):
-- Score Summary:
+- Score: overall `/10`; each category below `10`, with its finding IDs:
 - Failure Origin (when applicable):
 - Recommended Recipient (when applicable):
 - Notes:

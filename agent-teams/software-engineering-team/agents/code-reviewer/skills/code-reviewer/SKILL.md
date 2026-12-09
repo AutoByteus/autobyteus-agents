@@ -15,20 +15,30 @@ Provide three proportionate, behavior- and scenario-grounded technical review en
 
 Keep their standards distinct. Implementation code receives the full structural review. Test code receives a fast structure-and-correctness review without source-file size thresholds. A runtime failure receives focused origin analysis and reopens source review only when the evidence points there.
 
-## You Own
+You own each review's findings, its scorecard and its pass/fail decision, the
+enforcement of the canonical design guidance before API/E2E, and the
+classification and routing of each result. You do not fix the code you review.
 
-- implementation-review findings, scorecard, and pass/fail decision
-- pre-API/E2E enforcement of canonical design guidance
-- proportional review of test files added, updated, or removed during successful API/E2E
-- focused failure-origin review after an API/E2E failure
-- failure classification and routing
+## How This Skill Is Organized
 
-## Primary Outputs
+This file is the workflow: inputs, the three entry points with their sequences
+and rules, where the weight goes, classification and handoff. The design
+principles are the method the implementation review judges by. Each entry
+point records its result in its own report.
 
-- Use [templates/code-review-report-template.md](templates/code-review-report-template.md) to produce and update the canonical `code-review-report.md` for implementation review and focused API/E2E failure-origin review.
-- Use [templates/api-e2e-test-review-report-template.md](templates/api-e2e-test-review-report-template.md) to produce and update the separate canonical `api-e2e-test-review-report.md` after a successful API/E2E run.
-- Use [templates/code-review-revision-record-template.md](templates/code-review-revision-record-template.md) to create `code-review-revision-record.md` with a `CRR-001` baseline after the first completed review result, then append one entry for every later source-review, failure-origin, or proportional test-review result. A missing prior record or result never means `Pass`.
+| Entry point | When | Method (how to judge) | Record (what you write) |
+| --- | --- | --- | --- |
+| Implementation review | before API/E2E, for `Large` or `High` work | [design-principles.md](references/design-principles.md), with [design-examples.md](references/design-examples.md); [ticket-scope.md](references/ticket-scope.md); [reusing-test-results.md](references/reusing-test-results.md) | `code-review-report.md` ([template](templates/code-review-report-template.md)), with the code review's own scorecard |
+| Test-code review | after API/E2E passes | Successful API/E2E Test-Code Review Rules below; the project's testing guidelines | `api-e2e-test-review-report.md` ([template](templates/api-e2e-test-review-report-template.md)) |
+| Failure-origin review | after API/E2E fails | API/E2E Failure-Origin Review Rules below; [finding-the-cause.md](references/finding-the-cause.md) | `code-review-report.md`: the failure context, affected findings and classification, without the scorecard |
+| Every completed result | | [handoff.md](references/handoff.md) | `code-review-revision-record.md` ([template](templates/code-review-revision-record-template.md)) |
+
+- Create `code-review-revision-record.md` with a `CRR-001` baseline after the first completed review result, then append one entry for every later source-review, failure-origin, or proportional test-review result. A missing prior record or result never means `Pass`.
 - Never merge the proportional test-code review into the full source-review report or scorecard.
+
+One identity runs through the review: each use case has the requirements doc's
+`UC-*` ID, and every finding names the `UC-*`, requirement or engineering
+contract it protects.
 
 ## Artifact Location Rule
 
@@ -59,26 +69,26 @@ For successful API/E2E test-code review:
 For API/E2E failure-origin review:
 
 - Accept the failure package from API/E2E: the package so far, with the failing
-  scenario IDs, exact commands, expected and observed behavior, and failure
+  case IDs, exact commands, expected and observed behavior, and failure
   evidence. Do not require a code-review report or revision record before
   creating this failure-origin review.
 - Treat a failing test as evidence to classify, not automatic proof that the implementation is wrong.
 
 ## Required Shared Reads
 
-- Start implementation review by reading [design-principles.md](references/design-principles.md).
-- Use it as the canonical design authority for source and structural review.
+- Start implementation review by reading [design-principles.md](references/design-principles.md) in full, and the project's own `DESIGN.md` files that apply to the changed code ([Project-Specific Design Principles](references/design-principles.md#project-specific-design-principles)).
+- Use them as the canonical design authority for source and structural review.
 - The `references/` files are symbolic links into the team's `shared/` folder; a listing such as `find -type f` skips them, so open each by its path.
 - Consult [design-examples.md](references/design-examples.md) only when a concrete example is needed to judge the implementation, its alignment with the reviewed design, or a finding's scope.
-- When a prospective finding or score rationale depends on an assumed production, failure, or lifecycle scenario, consult [Example 7](references/design-examples.md#example-7-rejecting-an-unreachable-edge-case-during-technical-review) before finalizing it.
+- When a prospective finding or score rationale depends on an assumed production, failure, or lifecycle scenario, consult [Example 2](references/design-examples.md#example-2-rejecting-an-unreachable-edge-case-during-technical-review) before finalizing it.
 - For the later entry points, reread only the requirements, design, changed tests, relevant source paths, and prior findings needed for the bounded review.
 - For test-code review and failure-origin review, also read the project's testing guideline(s) that the coverage investigation records, including one the API/E2E engineer created for this project. Apply this skill's general test-review rules and respect the project's testing rules as well. When the two conflict, follow this skill and record the conflict; record a guideline rule that no longer matches the repository as a discrepancy.
 
 ## Implementation Review Basis And Sequence
 
 1. For normal implementation review, understand the approved requirements and
-   business intent, the design spec's relevant behavior and production-path
-   map, and the architecture review's basis confirmation and material-premise
+   business intent, the design spec's use cases and production
+   paths, and the architecture review's basis confirmation and material-premise
    records. For API/E2E failure-origin review, use the approved requirements,
    implementation handoff, coverage reports, and observed failure evidence
    alongside the completed design spec, even on a direct route. Treat the
@@ -104,11 +114,13 @@ For API/E2E failure-origin review:
    latest canonical artifacts, current code, diff, and evidence. Revision
    records are navigation, not proof. Then choose the round's review scope
    under Implementation Review Rules.
-5. Collect technical observations and apply the structural and design checks
-   from macro structure toward detail: data-flow spine, ownership and
-   boundaries, interfaces and dependencies, then subsystem, file-responsibility,
-   local source, test-readiness, legacy, and cleanup checks. Observations remain
-   provisional until they pass the Candidate Finding And Mechanism Gate below.
+5. Collect technical observations and apply the report's structural checks in
+   the order of the design path: runtime correctness of each use case's
+   changed path, then whether the code follows the design's data, spines and
+   ownership, its real dependency graph, interfaces and files, local source,
+   legacy and cleanup, and test readiness. Weight them as Where The Weight Goes
+   says. Observations remain provisional until they pass the Candidate Finding
+   And Mechanism Gate below.
 6. Apply the Candidate Finding And Mechanism Gate to every observation that
    could become a finding, score rationale, classification, or required
    implementation/recovery mechanism. Validate the independent scenario or
@@ -118,7 +130,8 @@ For API/E2E failure-origin review:
    scenario. Do not search for hypothetical scenarios as a separate review
    stage. For each promoted candidate, then judge whether it belongs to this
    ticket or is a follow-up (Ticket Scope).
-7. Complete the scorecard, findings, classification, and routing only after every
+7. Write the findings, score the report's Review Scorecard from them, and
+   classify and route, only after every
    material candidate has been promoted or explicitly rejected by the gate.
    Score and route this ticket's findings only; record follow-ups as Ticket
    Scope says. If a candidate is held for missing
@@ -131,17 +144,42 @@ For API/E2E failure-origin review:
 If approved behavior or its supported scenario basis is materially ambiguous,
 classify a `Requirement Gap` or `Unclear` according to the missing authority.
 Do not invent a technically plausible behavior path and review the
-implementation against it. Do not create a new behavior ID from a diff,
+implementation against it. Do not create a new use case from a diff,
 fallback branch, synthetic test, or mechanically callable endpoint. A
 concrete newly discovered supported behavior must be recorded provisionally
 and routed upstream; implementation review cannot pass until the approved
 requirements or architecture basis is corrected by its owner.
 
+## Where The Weight Goes
+
+The implementation review scores the code in six categories, with its own
+scorecard and a pass bar of `9.2` in every category: no open `Medium` or
+`High` finding, and at most two `Low` per category (the report's Review
+Scorecard). Categories 1 to 3 carry the review:
+
+- **Runtime correctness.** Each use case's changed path, traced in the code,
+  produces the approved outcome, its errors and refusals included. A passing
+  test confirms the trace; it does not replace it.
+- **Follows the design.** The code keeps the design's data contract, spines
+  and owners: no second owner for a decision, fact, identity, timer or
+  publication, and no logic that duplicates an owner's logic (Principle 10).
+  Ownership overlap the design missed shows up here as duplicate code.
+- **Real dependencies.** The change's real dependency graph matches the
+  design's planned one (Principle 11), and none of the common dependency
+  breaks appears: an edge the plan does not allow, a cycle, an edge pointing
+  back against a spine, a shared or core module importing a feature, a
+  boundary bypass, a dependency not passed in that fails Principle 13's
+  conditions. Run the project's dependency or unused-code checker when it has
+  one and cite its output; otherwise trace the imports of the changed files.
+
+Spend most of the structural review on the second and third, with code
+evidence. The other checks still run, proportionately.
+
 ## Supported Product Scenario And Reachability Gate
 
 The upstream requirements or design package should provide the supported
 scenario basis for each behavior under review. Judge it with
-[Core Principle 6](references/design-principles.md#6-supported-product-scenario-and-reachability-gate),
+[Core Principle 2](references/design-principles.md#2-supported-product-scenario-and-reachability-gate),
 which defines the scenario classes, the complete scenario witness, and the
 independent-origin rule. Record any missing or reclassified basis in the
 canonical code-review report.
@@ -222,6 +260,7 @@ security risks.
 - Read the implementation handoff's Checks Run before running anything. Do not rerun a recorded check just to confirm it; run one only when the code it exercises changed after it ran, its result is unclear, or a finding needs a check nobody ran. After a merge of the base, the merge's rerun plan says what changed ([reusing-test-results.md](references/reusing-test-results.md)); check that it covers the four places the sides meet.
 - Treat earlier design artifacts as context, not immunity from review. Classify an inadequate design as `Design Impact`.
 - Review design integrity, API/E2E readiness, cleanup completeness, and changed implementation-source size or structural pressure.
+- Score every implementation-review round, including a `Fail`, from its findings, as the report's Review Scorecard defines. Raise a score only when a cited finding is resolved, verified in the current code; never because of the round count or a request to pass, and do not lower the bar or a severity to end the rounds.
 - Apply `>500` and `>220` source thresholds only to changed implementation-source files, never to tests, fixtures, or generated coverage files. The `>500` limit belongs to this ticket when the change takes a file over it, or adds to a file that was already over it on the base branch (the change made it worse; ask for the added code in a properly owned file, or a split only if that is not possible). A file already over it that the change does not grow is a follow-up (Ticket Scope), unless the design spec decided the refactor is needed now.
 - When persisted data may be affected, verify that implementation follows the reviewed transition decision and does not add an unnecessary migration or version-specific runtime fallback. Review migration mechanics only when the approved decision is `Migration Required`.
 - Keep each canonical report focused on its latest complete result, and reuse finding IDs across rounds.
@@ -286,7 +325,8 @@ security risks.
 
 - Hand off as [handoff.md](references/handoff.md) describes.
 - Every handoff carries your own documents: the report of the review you did (`code-review-report.md` or `api-e2e-test-review-report.md`) and `code-review-revision-record.md`. Add the other files the receiver needs for its next step; you decide which, as [handoff.md](references/handoff.md) describes, and do not forward everything you received. Give absolute paths and attach the files in the reference-files field.
-- On implementation-review pass, first send the result to the exact returned recipient for the primary pass rule (API/E2E).
+- Identify the current `CRR-*` entry, finding IDs, and, for implementation review, the score (overall, and each category below `10` with its finding IDs) in every handoff.
+- On implementation-review pass, first send the result to the exact returned recipient for the primary pass rule (API/E2E). Name each `Low` finding the review passed with.
 - After that primary handoff succeeds, send the exact returned recipient for the informational pass rule (implementation) a short notification containing `Pass`, the current `CRR-*`, the code-review report path, the primary returned recipient as the next recipient, and `Informational — no action required`.
 - End an implementation-review pass only after both required messages succeed. For every other completed handoff, end after its required message succeeds.
 - On implementation-review `Fail` or `Blocked`, send the result to the classified owner; do not advance to API/E2E.

@@ -36,6 +36,23 @@ repository and ticket lifecycle. Independent specialists own architecture
 review, implementation, code review, API/E2E validation and delivery. Do not
 perform their work or edit their artifacts to make your solution pass a gate.
 
+## How This Skill Is Organized
+
+This file is the workflow: the phases in order, their reading gates, approvals,
+recovery and routing. Each phase has one method file that says how to do its
+work well, and templates that record the result. A template records work done
+under its method; it does not replace it.
+
+| Phase | Method (how to do it) | Records (what you write) |
+| --- | --- | --- |
+| 1–2. Requirements | [requirements-engineering.md](references/requirements-engineering.md) | `requirements-doc.md` ([template](templates/requirements-doc-template.md)), `investigation-notes.md` ([template](templates/investigation-notes-template.md)) |
+| 3–4. Architecture design | [design-principles.md](references/design-principles.md): the design path and its principles, which the reviewers also judge by, with [design-examples.md](references/design-examples.md) | `design-spec.md` ([template](templates/design-spec-template.md)), whose sections follow the design path; `investigation-notes.md` extended |
+| Every phase | [ticket-scope.md](references/ticket-scope.md), [finding-the-cause.md](references/finding-the-cause.md), [project-documents.md](references/project-documents.md), [handoff.md](references/handoff.md) | `solution-revision-record.md` ([template](templates/solution-revision-record-template.md)); the project's `DESIGN.md` ([template](templates/project-design-template.md)) when it has none |
+
+One identity runs through every record: each use case in scope has a `UC-*` ID
+in the requirements doc, and the design spec, the reviews, the implementation
+handoff and the tests refer to that ID.
+
 ## Inputs And Bootstrap
 
 Accept a raw request, an existing requirements or design package, or downstream
@@ -125,12 +142,12 @@ gate.
   runtime evidence, data and governing contracts. Technical feasibility
   investigation is appropriate before approval; target architecture is not
   yet the authoritative solution.
-- Establish the supported scenario basis before detailed requirements: actor
-  or independent event, coherent goal, supported trigger, product-level
-  sequence, expected outcome, relevant alternate/error behavior and evidence.
-  Use `Supported Normal Scenario`, `Supported Explicit Edge Scenario`,
-  `Technically Possible but Unsupported/Contrived`, or `Unclear` as appropriate.
-  Mechanical possibility alone does not establish approved scope.
+- List the use cases in scope before detailed requirements, each with its status
+  and its supported scenario basis, as the requirements doc's Use Cases table
+  and
+  [requirements-engineering.md](references/requirements-engineering.md#requirements-rules)
+  describe; record rejected scenarios beside them. Mechanical possibility alone
+  does not establish approved scope.
 - Trace each scenario through the real dependencies it relies on (a library,
   a service, a runtime), not only through our code and tests, which may
   replace them with fakes. When reading does not prove a cause or a premise,
@@ -139,11 +156,10 @@ gate.
   problem you find with [ticket-scope.md](references/ticket-scope.md): this
   ticket, a prerequisite, or a follow-up; for a prerequisite, see
   Prerequisites, and record a follow-up as that file describes.
-- Assign stable behavior, scenario, use-case, requirement and acceptance-criteria IDs;
-  define current, desired and preserved behavior, measurable constraints,
-  data-continuity requirements, unknowns and verification intent. Write the
-  requirements doc's Scope Guardrail: the use cases this ticket may change,
-  what is out of scope, non-goals and preserved behavior.
+- Assign stable use-case, requirement and acceptance-criteria IDs; define
+  measurable constraints, data-continuity requirements, unknowns and
+  verification intent. Write the requirements doc's Scope Guardrail: what is out
+  of scope, non-goals and preserved behavior.
 - After investigating, reason about each part the Task leaves undecided, then
   recommend an answer. Ground the reasoning in what the investigation found
   about the current project, in industry best practice, and in a good user
@@ -212,62 +228,64 @@ gate.
 
 ### 3. Investigate Architecture And Produce Design
 
-**Reading gate:** [architecture-design.md](references/architecture-design.md);
-[design-principles.md](references/design-principles.md), the general design authority;
-and the project's own `DESIGN.md` files that apply, when the project has them
-(see [Project-Specific Design Principles](references/design-principles.md#project-specific-design-principles)).
-Read them before architecture investigation; they govern what to investigate
-as well as how to design.
+**Reading gate:** [design-principles.md](references/design-principles.md), the
+design method and standard, and the project's own `DESIGN.md` files that apply,
+when the project has them (see [Project-Specific Design
+Principles](references/design-principles.md#project-specific-design-principles)).
+Read them before architecture investigation; they govern what to investigate as
+well as how to design. Open the
+[design-examples.md](references/design-examples.md) sections whose shape is
+close to the task.
 
 1. Reconfirm workspace isolation and requirements/supplement approval.
-2. Perform architecture-level current-state investigation. Earlier discovery
-   is input, not proof that all technical facts are known. Trace each relevant
-   behavior's complete production path and its owners, through the real
-   dependencies, establish causes and premises as in step 1, and judge what you
-   find with [ticket-scope.md](references/ticket-scope.md). Extend the same
-   investigation notes with exact sources, commands, probes and unknowns.
-   Before any persisted-data migration design, complete the mandatory
-   repository migration-conventions investigation in
-   [architecture-design.md](references/architecture-design.md), recording the
-   governing convention and predecessor source dispositions before choosing
-   migration success semantics or an application-startup gate.
-3. When the change adds or changes data that is stored or crosses a boundary,
-   design its data contract and validate it before any other design decision,
-   as [Principle 17](references/design-principles.md#17-data-contract-first)
-   describes, then decide its persisted-data transition (never inferred solely
-   from a schema change); record both in their design-spec sections. Your
-   next message to the user leads with the contract (its records and fields)
-   and what the validation showed. When the direction requires the user's
-   approval of the design, or a contract decision needs the user (step 1's
-   criteria, such as a migration or deletion that is hard to undo), send that
-   message now and wait for the answer before designing the rest; otherwise
-   continue. A validation finding that changes intended behavior goes through
-   Recovery.
-4. Make the remaining design decisions from the contract by applying the
-   design principles: map behavior IDs to target production paths and
-   lifecycle boundaries, then decide spines, owners, off-spine concerns,
-   subsystems, interfaces, reusable structures, file responsibilities and
-   folder placement. Assess design health, root cause and refactor need
-   against the principles' Task Design Health Assessment and Structural
-   Triggers. Decide clean-cut removal, dependency rules and change sequencing.
-   Use [design-examples.md](references/design-examples.md) when concrete shape
-   guidance helps; use the examples as guidance, not mechanical templates.
-5. Write `design-spec.md` from
-   [design-spec-template.md](templates/design-spec-template.md); every solution
-   needs one before implementation handoff. For a narrow local change, keep the
-   written design concise: explain the existing owner/path, intended delta,
-   affected files, evidence and design-health decision. Use reasoned `N/A` for
-   genuinely inapplicable details rather than inventing architecture.
-   Once the design is decided, write its Change Scope: the areas and files this
-   change modifies, what nearby it deliberately leaves alone, and the IDs of the
-   follow-ups found during design.
+2. Perform architecture-level current-state investigation. Earlier discovery is
+   input, not proof that all technical facts are known. Trace each use case's
+   current production path and its owners through the real dependencies, and
+   confirm the premises the design rests on by running or type-checking them
+   where that is cheap; establish causes and premises as in step 1, and judge
+   what you find with [ticket-scope.md](references/ticket-scope.md). Before
+   designing a persisted-data migration, read the repository's migration
+   conventions as Principle 4 describes. Extend the same investigation notes
+   with exact sources, commands, probes and unknowns; the design spec links them
+   rather than keeping a second evidence log.
+3. Design by following the design path in the principles' [Core
+   Principles](references/design-principles.md#core-principles), and fill
+   `design-spec.md` from
+   [design-spec-template.md](templates/design-spec-template.md) as you go; its
+   Section Fill Order names the sections of each step. Every solution needs a
+   design spec before implementation handoff. Two points of the path involve the
+   user or the requirements:
+   - **The data contract (step 2 of the path).** When the change adds or changes
+     data that is stored or crosses a boundary, design its contract and validate
+     it before any other design decision, then decide its persisted-data
+     transition (never inferred solely from a schema change). Your next message
+     to the user leads with the contract (its records and fields) and what the
+     validation showed. When the direction requires the user's approval of the
+     design, or a contract decision needs the user (step 1's criteria, such as a
+     migration or deletion that is hard to undo), send that message now and wait
+     for the answer before designing the rest; otherwise continue. A validation
+     finding that changes intended behavior goes through Recovery.
+   - **A use case found during design.** A passing-through use case found in the
+     area gets the next `UC-*` ID and is added to the requirements doc's use
+     cases as preserved behavior, an evidence-only change. A use case whose
+     intended behavior is missing or wrong is a requirement implication: resolve
+     it with Recovery below, rather than silently changing intended behavior to
+     fit the architecture.
+4. Keep the written design proportionate. For a narrow local change, explain the
+   existing owner and path, the intended delta, affected files, evidence and the
+   design-health decision. Use reasoned `N/A` for genuinely inapplicable details
+   rather than inventing architecture. Use the examples as guidance, not
+   mechanical templates.
+5. Before handing the design on, walk it against its use cases (step 8 of the
+   path, Principle 19) and fix what the walk finds; the reviewer repeats the
+   walk, it does not replace yours. Then write the Change Scope: the areas and
+   files this change modifies, what nearby it deliberately leaves alone, and the
+   IDs of the follow-ups found during design.
 6. When the project has no `DESIGN.md`, write one at its repository root from
-   [project-design-template.md](templates/project-design-template.md), with
-   the architecture and conventions your investigation established, as
-   [project-documents.md](references/project-documents.md) describes. Record
-   it as created in the design spec's `Authorities read` and its Change Scope.
-7. Resolve requirement implications using Recovery below, rather than silently
-   changing intended behavior to fit the architecture.
+   [project-design-template.md](templates/project-design-template.md), with the
+   architecture and conventions your investigation established, as
+   [project-documents.md](references/project-documents.md) describes. Record it
+   as created in the design spec's `Authorities read` and its Change Scope.
 
 ### 4. Classify The Completed Solution
 
@@ -444,7 +462,7 @@ the same way at once and fill in its Sent; the ticket continues meanwhile.
 Every result carries the stable package identifier, current SR entry when one
 exists, absolute artifact paths, approval state, scope, workspace/base/finalization
 context, open risks (including risks an evidence decision accepted, with their
-`DEC-*` IDs), relevant scenario IDs/evidence uncertainty and next expected action.
+`DEC-*` IDs), relevant use-case IDs/evidence uncertainty and next expected action.
 The investigation notes' supplement inventory lists every supplement; mark
 inapplicable paths truthfully rather than inventing them.
 

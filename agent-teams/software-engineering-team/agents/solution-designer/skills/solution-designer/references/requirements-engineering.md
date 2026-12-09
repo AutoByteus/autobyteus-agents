@@ -9,8 +9,8 @@ Read during discovery, requirements refinement and requirement-impact recovery. 
 - Record exact sources, commands, observations, and unresolved questions in the investigation notes.
 - Distinguish supported user actions, system events, operational actions, and governing contracts from synthetic calls, manual corruption, internal-file manipulation, or mechanical possibility.
 - Do not turn a code branch, mocked test, or technically callable method into a requirement without an independently supported product or contract basis.
-- For every relevant behavior, establish the supported product-scenario basis before interpreting technical evidence as a requirement. Record the product-level trigger and behavior sequence separately from the technical caller or component path.
-- Mark an unusual scenario as `Supported Explicit Edge Scenario` only when an explicit product, security, operational, or governing contract supports it. If the scenario is merely callable or the evidence is missing, record `Technically Possible but Unsupported/Contrived` or `Unclear` rather than approving it.
+- For every use case, establish the supported product-scenario basis before interpreting technical evidence as a requirement. Record the product-level trigger and steps separately from the technical caller or component path.
+- Mark an unusual scenario as `Supported Explicit Edge Scenario` only when an explicit product, security, operational, or governing contract supports it. If the scenario is merely callable or the evidence is missing, record it as a rejected scenario, `Technically Possible but Unsupported/Contrived` or `Unclear`, rather than approving it.
 - For genuinely new behavior, record that no current supported behavior exists and identify the proposed target trigger, recording its approval reference once approved.
 - **Feasibility per requirement.** A requirement whose outcome depends on uncertain technology (model output, ranking or classification, a confidence or relevance grade, performance, an external service) cites the measurement or experiment that shows it can be achieved; without one it stays `Unclear`. For a grade, label or filter computed from scores, measure the scores of real matches and of verified non-matches (cases counted as absent in the real data, not assumed): when the two overlap, no absolute grade can be promised.
 - **Feasibility of the proof.** When proving a critical acceptance criterion needs an environment the team may not have (another operating system or CPU architecture, credentials or signing keys, a privileged host change, a production workflow, the user's own device or account), its Verification Intent names the evidence and a safe way to get it. When there is none, decide it before approval as the main skill's Evidence Decisions describes, so validation does not find it last.
@@ -21,18 +21,16 @@ Read during discovery, requirements refinement and requirement-impact recovery. 
 ## Requirements Rules
 
 - State the problem and desired outcome precisely before listing detailed requirements.
-- For every relevant behavior, describe current behavior, desired behavior, and intentionally preserved behavior.
-- A behavior may be user-initiated, system-initiated, operational, or contract-driven; do not invent a UI journey for backend or infrastructure work.
-- Use the canonical `Relevant Scenarios And Journeys` records to define the supported product-level trigger, goal/event, steps, outcome, alternate/error behavior, validity, and evidence for each relevant behavior. Do not add internal component or call-graph design to this requirements-owned record.
-- Use the mandatory scope guardrail as the canonical change boundary. Keep in-scope use cases, out-of-scope concerns, non-goals, preserved behavior, and review authority explicit without duplicating the full behavior table or acceptance criteria.
-- Require every blocking downstream `Design Impact` or implementation-correction finding to trace to an approved requirement, acceptance criterion, or preserved-behavior ID. A proposed new product behavior, policy, threat model, migration obligation, compatibility promise, or operational contract is a `Requirement Gap`, not an automatic design correction.
+- List the use cases in the requirements doc's Use Cases table, as the design principles' [Principle 1](design-principles.md#1-approved-behavior-use-cases-and-production-reality) defines them: each with its actor and trigger, steps and outcome, error and refusal outcomes, status, evidence-backed current behavior, desired behavior, validity and evidence. A use case may be user-initiated, system-initiated, operational, or contract-driven; do not invent a UI journey for backend or infrastructure work. The side paths of a long requirement are use cases too: a use case left off the list is behavior nobody designs or tests. Do not add internal component or call-graph design to this requirements-owned record.
+- Use the mandatory scope guardrail as the canonical change boundary. Keep in-scope use cases, out-of-scope concerns, non-goals, preserved behavior, and review authority explicit without duplicating the use cases or acceptance criteria.
+- Require every blocking downstream `Design Impact` or implementation-correction finding to trace to an approved requirement, acceptance criterion, or use-case ID. A proposed new product behavior, policy, threat model, migration obligation, compatibility promise, or operational contract is a `Requirement Gap`, not an automatic design correction.
 - Do not incorporate a scope-changing downstream proposal into the approved requirements basis without explicit user approval. Until approved, retain it only as a non-authoritative question, risk, recommendation, or follow-up and keep downstream work blocked when the unresolved decision is material.
 - Give each in-scope use case a stable `UC-*` ID, each requirement a stable `REQ-*` ID, and each acceptance criterion a stable `AC-*` ID.
 - Write acceptance criteria as observable, verifiable outcomes. Include important alternate, error, empty, permission, lifecycle, and recovery behavior only when it is supported and relevant.
 - Separate scope, non-goals, assumptions, constraints, and unresolved decisions.
 - Record technical requirements as behavior or measurable constraints, not as an unapproved target architecture.
-- Link every acceptance criterion to at least one requirement and relevant behavior or scenario.
-- Ensure every relevant behavior and requirement maps to at least one supported scenario or explicitly documented contract; if the scenario basis is unclear, keep the package `Draft`, `Ready for Approval`, or `Blocked` as appropriate.
+- Link every acceptance criterion to at least one requirement and use case.
+- Ensure every use case and requirement rests on a supported scenario or an explicitly documented contract; if the scenario basis is unclear, keep the package `Draft`, `Ready for Approval`, or `Blocked` as appropriate.
 - Link every behavior-defining supplement from the requirements doc and include it in the approval basis.
 - When Product design visuals help define the intended UI, link the Product-owned approved UI/UX specification and its final references from the requirements doc.
 - When an exploratory requirements visualizer is used, link its brief,
@@ -55,7 +53,7 @@ When Product Team support is requested, include:
 
 - the user's requested outcome in the user's own terms, without translating it
   into a Product UI/UX Designer mode
-- the requirements, behavior, and acceptance-criteria IDs in question
+- the use-case, requirement, and acceptance-criteria IDs in question
 - the exact product decision, uncertainty, or experience the user wants to
   understand or evolve
 - the critical journey, states, constraints, and non-goals that are already
@@ -111,11 +109,10 @@ product-experience design package, verify that it includes explicit user confirm
 Before presenting the package as ready for approval or a downstream route, confirm:
 
 - the problem and desired outcome are unambiguous
-- relevant current behavior is evidence-backed
-- desired and preserved behavior are explicit
+- every use case is listed with its status, evidence-backed current behavior and desired behavior
 - scope and non-goals are clear
 - requirements and acceptance criteria are stable, linked, and testable
-- applicable user, system, operational, and contract scenarios are covered
+- the user, system, operational, and contract use cases, side paths and error outcomes included, are covered
 - design evidence and behavior-defining supplements are reflected consistently when applicable
 - when a product-experience design result is returned, the Product-owned UI/UX
   specification and production-quality final visual references have explicit user confirmation,
@@ -126,7 +123,7 @@ Before presenting the package as ready for approval or a downstream route, confi
   evidence; no final UI/UX specification is required yet
 - quality and operational constraints are measurable when relevant
 - data-preservation and acceptable-loss requirements are explicit when relevant
-- every relevant behavior and requirement has a supported scenario or governing-contract basis, with validity and evidence recorded
+- every use case and requirement has a supported scenario or governing-contract basis, with validity and evidence recorded, and rejected scenarios are recorded
 - every requirement that depends on uncertain technology has feasibility evidence, and every challenged requirement carries the user's decision
 - assumptions and unresolved decisions are visible
 - no target architecture has been invented to fill a requirements gap
