@@ -39,36 +39,29 @@ Round rules:
 
 ## Upstream Behavior And Production-Path Basis Confirmation
 
-Complete this understanding and alignment gate before applying the structural checks below. Understand the approved business intent and relevant existing behavior, then confirm the design spec's behavior map against the approved requirements, investigation evidence, and real current code. This is technical validation of the architecture basis, not a review or reapproval of the business decision and not an invitation to reconstruct behavior from isolated code.
+Complete this understanding and alignment gate before applying the structural checks below. Understand the approved business intent and relevant existing behavior, then confirm the design spec's use cases and production paths against the approved requirements, investigation evidence, and real current code. This is technical validation of the architecture basis, not a review or reapproval of the business decision and not an invitation to reconstruct behavior from isolated code.
 
 - Overall Basis Status (`Confirmed`/`Contradicted`/`Blocked`):
 - Approved requirements / intended behavior understood:
 - Relevant existing behavior and evidence confirmed:
-- Scope guardrail confirmed (`In-Scope Use Cases` / `Out of Scope` / `Preserved Behavior Boundary` / `Review Authority`):
+- Scope guardrail confirmed (`In Scope` / `Out Of Scope` / `Preserved Behavior Boundary` / `Review Authority`):
 - Approved change, preserved behavior, and outside scope understood:
-- Every prospective blocking `Design Impact` finding is traceable to an approved requirement, acceptance criterion, or preserved-behavior ID (`Yes`/`No`):
+- Every prospective blocking `Design Impact` finding is traceable to an approved requirement, acceptance criterion, or use-case ID (`Yes`/`No`):
 - Remaining material ambiguity, if any:
+- Use cases missing from the design, judged against the requirements, not the design's own account: side paths, refusals and passing-through flows in the area included (Principles 1, 5); each is a row below:
 - Statements about existing code the design relies on, opened at their cited lines (an unsourced or false one is a finding; Principle 1):
 
-| Behavior ID | Kind | Design Alignment With Approved Intent (`Pass`/`Fail`) | Approved Trigger / Contract And Current-State Evidence (`Pass`/`Fail`/`Unclear`) | Target Outcome / Path / Spine Coherence (`Pass`/`Fail`/`Unclear`) | Status (`Confirmed`/`Needs Correction`/`Unclear`) | Required Action |
+| UC ID | Status | Design Alignment With Approved Intent (`Pass`/`Fail`) | Approved Trigger / Contract And Current-State Evidence (`Pass`/`Fail`/`Unclear`) | Has Its Spines; Target Outcome / Path / Spine Coherence (`Pass`/`Fail`/`Unclear`) | Status (`Confirmed`/`Needs Correction`/`Unclear`) | Required Action |
 | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |
 
-Reuse the design spec's stable behavior IDs. Assign a provisional ID only when concrete evidence reveals a relevant supported behavior missing upstream; classify that as a `Requirement Gap` for the Solution Designer, and do not treat the proposed behavior as authoritative until the requirements basis receives any required user approval. Do not create a behavior row from technical possibility alone. An overall `Confirmed` status requires every relevant row to be `Confirmed` and every prospective `Design Impact` blocker to pass scope traceability.
+Reuse the requirements' `UC-*` IDs. Assign a provisional ID only when concrete evidence reveals a supported use case missing upstream. A missing passing-through use case in the design's area is a `Design Impact`; a missing use case with intended behavior of its own is a `Requirement Gap` for the Solution Designer, not authoritative until the requirements basis receives any required user approval. Do not create a use case from technical possibility alone. An overall `Confirmed` status requires every relevant row to be `Confirmed` and every prospective `Design Impact` blocker to pass scope traceability.
 
 After the initial review result, complete the applicable prior-finding resolution table in `architecture-review-revision-record.md` after confirming this behavior basis and before finalizing prospective new findings.
 
 Apply the remaining technical sections proportionately. If a whole section is genuinely inapplicable, write `N/A` with a short reason; do not invent a design concern to populate the template.
 
 Judge each check by its purpose ([The Approach](../references/design-principles.md#the-approach-data-and-spine-first-practices-in-context)). Where the design records a deviation from a principle, judge the reason: when it holds for this case, the check passes as `Pass — deviation recorded, reason holds`, with where the reason is recorded. Fail a check for a concrete problem the design causes, not for a structure you would prefer; a preference goes under Residual Risks as a suggestion.
-
-## Use Case Coverage Verdict
-
-Every use case in scope is listed with its status, side paths, refusals and passing-through flows included, and each has its own spines (Principles 1, 5). Judge the list against the requirements, not against the design's own account: `Pass` / `Fail`
-
-| Requirement Scenario | Listed As (Behavior ID / missing) | Has Its Spines? (`Pass`/`Fail`) | Verdict (`Pass`/`Fail`) | Notes |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
 
 ## Supplemental Artifact Coherence Verdict
 
@@ -226,7 +219,7 @@ For each recorded premise, use this shape:
 ### `<premise-id>` — `<technical premise>`
 
 - Related approved requirement or established contract:
-- Relevant behavior ID(s):
+- Relevant use case(s):
 - Initiating basis kind: `User` / `System` / `Operational` / `Contract`
 - Independent product-supported initiating trigger or applicable governing contract:
 - Support evidence: for `User`, name the exposed product surface and supported user action; for `System`, the supported runtime event; for `Operational`, the supported operator action; for `Contract`, why the governing contract applies:
@@ -258,7 +251,7 @@ Otherwise list actionable findings with:
 - type
 - finding ID
 - severity (`High` / `Medium` / `Low`, as the Review Scorecard defines them) and the one scorecard category it lowers
-- approved requirement, acceptance criterion, or preserved-behavior ID protected
+- approved requirement, acceptance criterion, or use-case ID protected
 - scope status (`Within Approved Scope` / `Requirement Gap — User Approval Required` / `Out-of-Scope Recommendation`)
 - whether the required update changes approved behavior (`Yes`/`No`); if `Yes`, record user-approval status
 - affected approved behavior, relevant existing behavior, journey, or established contract
@@ -298,7 +291,7 @@ Severity:
 
 | # | Category | From the verdicts above (Principles) | Score | Open finding IDs |
 | --- | --- | --- | --- | --- |
-| 1 | `Behavior Basis And Product Reality` | Routing Classification, Behavior Basis, Use Case Coverage, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 2) |  |  |
+| 1 | `Behavior Basis And Product Reality` | Routing Classification, Behavior Basis, Supplemental Artifacts, Material Premise, Unresolved Gaps (1, 2) |  |  |
 | 2 | `Data Contract And Persisted-Data Transition` | Data Contract, Persisted-Data Transition (3, 4); `N/A` when no stored or exchanged shape changes |  |  |
 | 3 | `Data-Flow Spine Inventory and Clarity` | Spine Inventory (5, 7) |  |  |
 | 4 | `Ownership Clarity and Boundary Encapsulation` | Boundary Encapsulation, Ownership Overlap, Dependency Direction, Subsystem Allocation (6, 8, 10, 11, 13) |  |  |

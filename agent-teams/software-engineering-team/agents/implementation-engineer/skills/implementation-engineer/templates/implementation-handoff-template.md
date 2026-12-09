@@ -44,11 +44,11 @@ them against the completed implementation before handoff.
 
 ## Reviewed Behavior Implementation Trace
 
-Reuse stable behavior IDs from the design spec and approved requirements.
+Reuse the use-case IDs from the design spec and approved requirements.
 Record the actual implementation path and outcome without copying the full
 upstream behavior narrative.
 
-| Behavior ID | Approved Change / Preserved Outcome | Implemented Production Path / Key Files | Result / Notes |
+| UC ID | Approved Change / Preserved Outcome | Implemented Production Path / Key Files | Result / Notes |
 | --- | --- | --- | --- |
 |  |  |  |  |
 

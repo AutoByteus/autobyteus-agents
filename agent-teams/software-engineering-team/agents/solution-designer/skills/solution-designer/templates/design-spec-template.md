@@ -10,14 +10,14 @@ Write this artifact to a canonical file path in the assigned task workspace befo
 - User approval of the design, when the direction requires it: `Not required` / `Obtained` (who, when, reference) / `Pending`
 - Design status: `Draft` / `Ready` / `Needs Revision` / `Blocked`
 - Canonical investigation-notes path:
-- Authorities read (design reading gate; file and date): `references/architecture-design.md`, `references/design-principles.md`, applicable project `DESIGN.md` path(s) (`Created: <path>` when the project had none); `references/design-examples.md` sections, if used:
+- Authorities read (design reading gate; file and date): `references/design-principles.md`, applicable project `DESIGN.md` path(s) (`Created: <path>` when the project had none); `references/design-examples.md` sections, if used:
 - Project design-principle conflicts with the general principles, or discrepancies (for the user, with your reasoning and recommendation):
 
 Changed intended behavior requires renewed approval (Solution Designer skill, step 2) before affected design is authoritative. An evidence-only or technical-design revision does not itself invalidate unchanged requirements approval.
 
 ## Current-State Read
 
-Summarize the relevant current flow and lifecycle, ownership boundaries, verified coupling or fragmentation problems when any exist, and constraints that the target design must respect. Reference investigation evidence and the behavior IDs below instead of duplicating their complete production paths here. Do not imply that every task has a structural problem.
+Summarize the relevant current flow and lifecycle, ownership boundaries, verified coupling or fragmentation problems when any exist, and constraints that the target design must respect. Reference investigation evidence and the use cases below instead of duplicating their complete production paths here. Do not imply that every task has a structural problem.
 
 ## Task Size And Architectural Risk (Mandatory)
 
@@ -60,7 +60,7 @@ Define only task-specific terms needed to interpret this design. Do not repeat t
 
 The sections after this one follow the steps of the design path in [design-principles.md](../references/design-principles.md#core-principles); fill them in order. Change Scope and Task Size And Architectural Risk appear above so readers see them first, but are written last, from the completed design.
 
-1. Understand the behavior: Current-State Read, Architecture Investigation Evidence and Intended Change above; Relevant Behavior And Production-Path Map (one row per use case, with its status); Relevant Supplemental Task Artifacts; Task Design Health Assessment.
+1. Understand the behavior: Current-State Read, Architecture Investigation Evidence and Intended Change above; Use Cases And Production Paths; Relevant Supplemental Task Artifacts; Task Design Health Assessment.
 2. Design the data: Data Contract; Persisted Data / State Transition Decision.
 3. Draw the spines for each use case: Data-Flow Spine Inventory (and the area) through Spine Actors / Main-Line Nodes.
 4. Settle ownership: Ownership Map through Ownership Overlap Check, repeated until it settles.
@@ -71,15 +71,15 @@ The sections after this one follow the steps of the design path in [design-princ
 
 Steps 3 to 5 repeat as the design is refined. Complete every mandatory section, but keep the written detail of each mapping proportionate to the actual change. For a genuinely inapplicable section, write `N/A` with a short reason. Do not invent spines, subsystems, interfaces, abstractions, or risks merely to populate the template.
 
-## Relevant Behavior And Production-Path Map (Mandatory)
+## Use Cases And Production Paths (Mandatory)
 
-Synthesize the approved current-and-desired behavior from the requirements and the supporting existing-behavior evidence from the investigation notes before making structural design decisions. Use the stable behavior IDs from investigation. Each row is one use case in scope ([Principle 1](../references/design-principles.md#1-approved-behavior-use-cases-and-production-reality)): side paths, error and refusal outcomes, and passing-through flows included, each with its status. A small or backend-only change may need only one system, operational, or contract row; do not invent rows for unsupported technical possibilities.
+Map each use case to the production path that carries it before making structural design decisions. Use the requirements doc's `UC-*` IDs and statuses ([Principle 1](../references/design-principles.md#1-approved-behavior-use-cases-and-production-reality)): the requirements own the use case, and this map adds its current and target production paths. A passing-through use case found in the area during design gets the next ID and is added to the requirements doc as preserved behavior. Do not invent rows for unsupported technical possibilities.
 
-| Behavior ID | Kind (`User`/`System`/`Operational`/`Contract`) | Status (`New`/`Changed`/`Refactored`/`Removed`/`Passing through`) | Approved Requirement / Intent And Acceptance-Criteria IDs | Approved Trigger Or Governing Contract | Relevant Existing Behavior And Evidence Reference | Approved Change Or Preserved Outcome | Target Production Path / Lifecycle And Spine ID(s) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| BEH-001 |  |  |  |  |  |  |  |
+| UC ID | Status | Current Production Path / Lifecycle (Evidence) | Target Production Path / Lifecycle | Spine IDs |
+| --- | --- | --- | --- | --- |
+| UC-001 |  |  |  |  |
 
-The behavior map defines what real behavior the design must serve. The later data-flow spine sections define how the target technical structure carries it; they complement this map rather than replace it.
+This map says which real behavior the design must serve; the spine sections say how the target structure carries it.
 
 ## Relevant Supplemental Task Artifacts
 
@@ -128,7 +128,7 @@ Design and validate it with [Principle 3](../references/design-principles.md#3-d
 
 ### Data Contract Validation
 
-| Use Case / Scenario ID | Flow Step (Refusals Included) | Reads | Writes | Served By The Contract? (`Yes` / `No`: the change made) |
+| UC ID | Flow Step (Refusals Included) | Reads | Writes | Served By The Contract? (`Yes` / `No`: the change made) |
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
@@ -178,9 +178,9 @@ When migration is required, complete or gate it before affected current runtime 
 
 ## Data-Flow Spine Inventory
 
-List every relevant spine that matters to understanding the design, per use case (behavior row): each use case's primary spine and the secondary, return/event and bounded local spines it needs. For existing behavior, trace the current spine from the code first. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1).
+List every relevant spine that matters to understanding the design, per use case: each use case's primary spine and the secondary, return/event and bounded local spines it needs. For existing behavior, trace the current spine from the code first. When a mechanism serves several kinds of subject or entry forms, give each its row or name it in Scope (Principle 1).
 
-| Spine ID | Scope (`Primary End-to-End`/`Return-Event`/`Bounded Local`) | Related Behavior ID(s) | Start | End | Governing Owner | Why It Matters |
+| Spine ID | Scope (`Primary End-to-End`/`Return-Event`/`Bounded Local`) | Use Case(s) | Start | End | Governing Owner | Why It Matters |
 | --- | --- | --- | --- | --- | --- | --- |
 | DS-001 |  |  |  |  |  |  |
 
@@ -430,7 +430,7 @@ Describe the order of change from current state to target state, including any t
 
 Before handoff, walk the design ([Principle 19](../references/design-principles.md#19-validate-the-design-against-its-use-cases)): every use case, errors and refusals included, through the target spines; the overlap check settled; each dependency used by a spine step (no hidden or missing edges); the change inventory covering the area, every removal with its replacement.
 
-| Walk (Behavior ID / scenario, or check) | Result (`Pass`/`Fixed`) | What Failed And What Changed |
+| Walk (UC ID, or check) | Result (`Pass`/`Fixed`) | What Failed And What Changed |
 | --- | --- | --- |
 |  |  |  |
 

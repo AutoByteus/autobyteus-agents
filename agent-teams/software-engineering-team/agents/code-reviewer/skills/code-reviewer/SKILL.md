@@ -59,7 +59,7 @@ For successful API/E2E test-code review:
 For API/E2E failure-origin review:
 
 - Accept the failure package from API/E2E: the package so far, with the failing
-  scenario IDs, exact commands, expected and observed behavior, and failure
+  case IDs, exact commands, expected and observed behavior, and failure
   evidence. Do not require a code-review report or revision record before
   creating this failure-origin review.
 - Treat a failing test as evidence to classify, not automatic proof that the implementation is wrong.
@@ -77,8 +77,8 @@ For API/E2E failure-origin review:
 ## Implementation Review Basis And Sequence
 
 1. For normal implementation review, understand the approved requirements and
-   business intent, the design spec's relevant behavior and production-path
-   map, and the architecture review's basis confirmation and material-premise
+   business intent, the design spec's use cases and production
+   paths, and the architecture review's basis confirmation and material-premise
    records. For API/E2E failure-origin review, use the approved requirements,
    implementation handoff, coverage reports, and observed failure evidence
    alongside the completed design spec, even on a direct route. Treat the
@@ -132,7 +132,7 @@ For API/E2E failure-origin review:
 If approved behavior or its supported scenario basis is materially ambiguous,
 classify a `Requirement Gap` or `Unclear` according to the missing authority.
 Do not invent a technically plausible behavior path and review the
-implementation against it. Do not create a new behavior ID from a diff,
+implementation against it. Do not create a new use case from a diff,
 fallback branch, synthetic test, or mechanically callable endpoint. A
 concrete newly discovered supported behavior must be recorded provisionally
 and routed upstream; implementation review cannot pass until the approved

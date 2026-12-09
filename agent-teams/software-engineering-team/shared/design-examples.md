@@ -41,7 +41,7 @@ The user wants to rename a Site and save the change through the Editor.
 
 | Field | Evidence-backed basis |
 | --- | --- |
-| Scenario ID | `SCN-SITE-EDIT-001` |
+| Use-case ID | `UC-SITE-EDIT-001` |
 | Actor and coherent goal | A user edits the active Site hierarchy and wants the saved name to appear on the next load |
 | Supported entry surface | Editor and its Save action |
 | Forward production path | `Editor -> Site API -> authoritative hierarchy manager -> persisted Site definition -> reload/published hierarchy` |
@@ -62,7 +62,7 @@ root hierarchy while retaining its authored Site definition for later reuse.
 
 | Field | Evidence-backed basis |
 | --- | --- |
-| Scenario ID | `SCN-SITE-DETACH-001` |
+| Use-case ID | `UC-SITE-DETACH-001` |
 | Actor and coherent goal | A user temporarily detaches a Site from the active topology without deleting its authored definition |
 | Supported entry surface | The documented topology-management action in the Editor |
 | Forward production path | `Editor detach action -> topology manager -> active-root manifest -> definition library remains addressable -> later checkout/re-attach` |
@@ -90,7 +90,7 @@ machinery.
 
 | Field | Correct assessment |
 | --- | --- |
-| Scenario ID | `SCN-SITE-RACE-001` |
+| Use-case ID | None: a rejected scenario is not a use case |
 | Observed technical facts | Both actions are individually callable |
 | Missing product basis | No coherent user goal, collaboration requirement, or explicit concurrent-edit contract explains the contradictory timing |
 | Missing independent path | The two action endpoints do not prove that this ordering is a supported workflow |
@@ -196,15 +196,15 @@ A reviewer notices that each setting update can resolve the current client. From
 
 Those mechanisms are technically coherent, but the premise must be checked against the supported product journey before they become design requirements.
 
-### Upstream Behavior And Production-Path Map
+### Upstream Use Cases And Production Paths
 
 The approved behavior is to edit settings for the account represented by the current account window. No requirement introduces in-place account switching for that window.
 
 The solution designer records this basis before review:
 
-| Behavior ID | Kind | Approved Requirement / Intent | Approved Trigger / Contract | Relevant Existing Behavior And Evidence | Approved Change / Preserved Outcome | Target Production Path / Lifecycle And Spine ID(s) |
+| UC ID | Kind | Approved Requirement / Intent | Approved Trigger / Contract | Relevant Existing Behavior And Evidence | Approved Change / Preserved Outcome | Target Production Path / Lifecycle And Spine ID(s) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `BEH-SETTINGS-001` | User | Settings apply to the account represented by the current account window | User opens or focuses one account window | Window creation/focus, bootstrap binding, production callers of `bindAccountContext(...)`, and the settings action show that account identity remains stable for the window lifetime | Preserve account identity while saving the approved setting changes | `DS-SETTINGS-001`: `Account list -> account window -> bootstrap binding -> settings card -> existing setting action` |
+| `UC-SETTINGS-001` | User | Settings apply to the account represented by the current account window | User opens or focuses one account window | Window creation/focus, bootstrap binding, production callers of `bindAccountContext(...)`, and the settings action show that account identity remains stable for the window lifetime | Preserve account identity while saving the approved setting changes | `DS-SETTINGS-001`: `Account list -> account window -> bootstrap binding -> settings card -> existing setting action` |
 
 The architecture reviewer validates this map against the approved requirements, investigation evidence, and current code before applying structural checks. The relevant evidence shows:
 
@@ -219,7 +219,7 @@ The architecture reviewer validates this map against the approved requirements, 
 #### `EDGE-SETTINGS-001` — Account binding changes during one multi-setting save
 
 - Related approved requirement or established contract: settings apply to the account represented by the current account window.
-- Relevant behavior ID(s): `BEH-SETTINGS-001`.
+- Relevant use case(s): `UC-SETTINGS-001`.
 - Initiating basis kind: `User`.
 - Independent product-supported initiating trigger or applicable governing contract: the user opens or focuses one account window.
 - Support evidence: the Account list exposes that product surface and its window creation/focus path implements the supported user action.
@@ -269,7 +269,7 @@ If such a path exists, record its trigger, lifecycle, material consequence, and 
 
 ### Downstream Code-Review Use
 
-The code reviewer receives the design spec's `BEH-SETTINGS-001` map row and the design review report's `EDGE-SETTINGS-001` decision.
+The code reviewer receives the design spec's `UC-SETTINGS-001` map row and the design review report's `EDGE-SETTINGS-001` decision.
 
 - If the implementation preserves the account window lifecycle, mark the behavior and edge-case decision `Confirmed` by ID without copying the full reasoning.
 - If the implementation introduces a real in-window rebinding path, reuse `EDGE-SETTINGS-001`, record the changed evidence, and reclassify it.

@@ -37,15 +37,15 @@ Summarize the current behavior that must be proven from the approved requirement
 
 ## Supported Scenarios And Real Usage
 
-- Designer scenarios covered (`SCN-*`):
+- Designer use cases covered (`UC-*`):
 - Real-use scenarios added from investigating the implemented behavior, each with its real trigger:
-- Designer scenarios recorded as `Technically Possible but Unsupported/Contrived` (not tested):
+- Scenarios the designer rejected as `Technically Possible but Unsupported/Contrived` (not tested):
 
 ## Changed Behavior Summary
 
 Identify behavior added, changed, removed, or intentionally preserved.
 
-| Behavior ID / Boundary | Change Type (`Added`/`Changed`/`Removed`/`Preserved`/`Unclear`) | Upstream Evidence | Coverage Consequence |
+| UC ID / Boundary | Change Type (`Added`/`Changed`/`Removed`/`Preserved`/`Unclear`) | Upstream Evidence | Coverage Consequence |
 | --- | --- | --- | --- |
 |  |  |  |  |
 

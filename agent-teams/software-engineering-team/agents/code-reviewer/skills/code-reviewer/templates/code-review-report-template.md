@@ -42,7 +42,7 @@ Do not record successful API/E2E test-code review here. Use the separate `api-e2
 - Relevant API/E2E Revision IDs:
 - Delivery Revision Record Reviewed (delivery re-entry only):
 - Relevant Delivery Revision IDs:
-- Failing Scenario IDs:
+- Failing Case IDs (with their acceptance-criteria IDs):
 - Exact Failing Commands / Execution Mode:
 - Failure Evidence Paths:
 
@@ -77,14 +77,14 @@ Complete this understanding and alignment foundation before the implementation s
 - Changed or newly discovered behavior, if any:
 - Remaining material ambiguity, if any:
 
-| Behavior ID | Current Status (`Confirmed`/`Contradicted`/`Unclear`/`Newly Discovered`) | Current Implementation Path And Lifecycle Evidence | Contradicting Or Newly Discovered Supported Behavior Evidence (Only When Applicable) |
+| UC ID | Current Status (`Confirmed`/`Contradicted`/`Unclear`/`Newly Discovered`) | Current Implementation Path And Lifecycle Evidence | Contradicting Or Newly Discovered Supported Behavior Evidence (Only When Applicable) |
 | --- | --- | --- | --- |
 |  |  |  |  |
 
-Reuse behavior IDs from the design spec for normal implementation review or
+Reuse the use-case IDs from the design spec for normal implementation review or
 from the requirements document for failure-origin review on a direct route.
-Assign a provisional ID only when concrete evidence reveals a relevant
-supported behavior missing upstream; route it through the handoff rules and do
+Assign a provisional ID only when concrete evidence reveals a
+supported use case missing upstream; route it through the handoff rules and do
 not pass until the owning upstream artifact is corrected. Do not create a
 behavior from technical possibility alone. `Contradicted`, `Unclear`, or
 `Newly Discovered` behavior prevents an implementation-review pass.
@@ -104,7 +104,7 @@ on. `Product reachability` is only one part of this basis: a callable product
 surface does not prove that every combination of its actions is a coherent or
 supported workflow.
 
-| Scenario ID | Related Behavior / Contract IDs | Kind (`User`/`System`/`Operational`/`Contract`) | Actor / Initiator | Coherent Goal Or Governing Event | Supported Entry Surface / Event | Scenario Shape (`Normal`/`Explicit Edge`) | Forward Production Path / Lifecycle | Expected Outcome / Consequence | Independent Evidence | Scenario Validity (`Supported Normal Scenario`/`Supported Explicit Edge Scenario`/`Technically Possible but Unsupported/Contrived`/`Unclear`) | Review Use (`Use`/`Investigate`/`Reject`) |
+| Scenario ID | Related Use-Case / Contract IDs | Kind (`User`/`System`/`Operational`/`Contract`) | Actor / Initiator | Coherent Goal Or Governing Event | Supported Entry Surface / Event | Scenario Shape (`Normal`/`Explicit Edge`) | Forward Production Path / Lifecycle | Expected Outcome / Consequence | Independent Evidence | Scenario Validity (`Supported Normal Scenario`/`Supported Explicit Edge Scenario`/`Technically Possible but Unsupported/Contrived`/`Unclear`) | Review Use (`Use`/`Investigate`/`Reject`) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -240,7 +240,7 @@ For each new or reclassified premise, use this shape:
 
 - Origin: `New` / `Reclassified from <architecture-premise-id>`
 - Related approved requirement or established contract:
-- Relevant behavior ID(s):
+- Relevant use case(s):
 - Coherent product goal or governing event:
 - Scenario validity: `Supported Normal Scenario` / `Supported Explicit Edge Scenario` / `Technically Possible but Unsupported/Contrived` / `Unclear`
 - Initiating basis kind: `User` / `System` / `Operational` / `Contract`
