@@ -142,10 +142,23 @@ evidence, because a mistake there costs most to undo once code is built on it:
   and the planned graph is the part of the design a static check can verify
   after implementation. So it must be explicit: each edge named by owner and
   path, used by a spine step, and each dependency static imports do not show
-  declared. Check it, and the current code whose edges it keeps, for the
-  common dependency breaks: a cycle, an edge pointing back against a spine, a
-  shared or core module depending on a feature, a boundary bypass, a hidden
-  dependency, a hidden or missing edge (Principles 11, 13).
+  declared (Principles 11, 13). Check it for the common dependency breaks
+  (Principle 11), in this order:
+  1. In the first round, build the module graph of the current code once,
+     with the project's dependency checker or an import parser, not a search
+     by line. List the module pairs that import each other. Later rounds reuse
+     it and check only the edges that changed.
+  2. Check each edge the design adds against that graph and the spines: an
+     edge from A to B closes a cycle when B already reaches A, directly or
+     through a third. Report as findings the breaks the change adds or
+     extends, as Principle 11 defines them. Record the others in one
+     follow-up, with the list of pairs.
+  3. For each break, name its ownership cause before the required update: the
+     piece in the wrong module and its owner, or the real need and the answer
+     Principle 11 gives for it. A required update that only reverses an edge,
+     copies a type or adds a port, with no cause named, is not finished.
+  4. Check each design claim about imports ("imports only X", "a leaf
+     module") with the same checker or parser.
 - **Completeness.** No use case in the area is missing from the design, and no
   rule a use case needs is left for implementation to decide (Principles 1,
   19). Earlier reviews let both through.

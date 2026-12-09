@@ -52,7 +52,7 @@ The sections below follow the steps of the design path in [design-principles.md]
 
 Then Material Premise Validation for a finding that rests on an assumed scenario, Unresolved Gaps, the Review Decision, Findings and the Review Scorecard.
 
-**Where the weight is.** The scorecard scores the architecture itself in six categories, and the bar is `9.5` in each: in all six, a real problem in the architecture is at least `Medium` and fails the review. Ownership (step 4, with the owner-to-file mapping of step 6) and dependencies (step 5) carry the most; spend most of the review there, with code evidence. Search the code for existing owners yourself and open the lines the design cites. Overlapping ownership becomes duplicate code once owners are mapped to files. Dependencies are where an architecture commonly breaks, and the planned graph is the part of the design a static check can verify after implementation, so it must be explicit and free of the common breaks.
+**Where the weight is.** The scorecard scores the architecture itself in six categories, and the bar is `9.5` in each: in all six, a real problem in the architecture is at least `Medium` and fails the review. Ownership (step 4, with the owner-to-file mapping of step 6) and dependencies (step 5) carry the most; spend most of the review there, with code evidence. Search the code for existing owners yourself and open the lines the design cites. Overlapping ownership becomes duplicate code once owners are mapped to files. Check dependencies in the order [Where The Weight Goes](../SKILL.md#where-the-weight-goes) gives.
 
 Apply the sections proportionately. If a whole section is genuinely inapplicable, write `N/A` with a short reason; do not invent a design concern to populate the template.
 
@@ -143,7 +143,9 @@ Check the design's overlap check against the code (Principle 10): for every new 
 
 ## Dependency Graph Verdict
 
-The design's Dependency Rules are its planned dependency graph ([Principle 11](../references/design-principles.md#11-dependency-direction)). Check that the graph is explicit, then check it, and the current code whose edges it keeps, for the common dependency breaks. Read the current imports of the area yourself, or run the project's dependency checker on the current code, so the edges the design keeps are the real ones.
+The design's Dependency Rules are its planned dependency graph ([Principle 11](../references/design-principles.md#11-dependency-direction)). Check that the graph is explicit, then check it against the module graph of the current code for the common dependency breaks.
+
+Module graph of the current code: the tool or parser, the commit, the module pairs that import each other, and each edge the design adds that closes or extends a cycle (carried from `ARCH-REV-*` when an earlier round built it and the base did not change):
 
 The planned graph is explicit (`Pass`/`Fail`):
 - each dependency the change adds or keeps in the area is listed, each end named by its owner and its path or module, precisely enough that a dependency checker could enforce it after implementation;
@@ -151,14 +153,16 @@ The planned graph is explicit (`Pass`/`Fail`):
 - each dependency static imports do not show (an event subscription, a registration or injection by name, a route or plugin registration, reflection) is declared with where it is wired;
 - each owner the change adds or touches receives its collaborators from the composition root, and each process-wide binding, registry, singleton, or after-construction connection that reaches an owner meets Principle 13's conditions (nothing uses it before it is set, a missing one fails loudly, it hides no loop that tangles ownership); no missing collaborator becomes a silent no-op or fallback.
 
-| Common Dependency Break (Principle 11) | Found In The Planned Graph Or The Kept Code? (`No`/`Yes`) | Evidence (Edge, `path:line`) | Verdict (`Pass`/`Pass — deviation recorded, reason holds`/`Fail`) |
-| --- | --- | --- | --- |
-| A cycle between modules, directly or through a third |  |  |  |
-| An edge pointing back against a spine whose need none of Principle 11's cases resolves |  |  |  |
-| A shared, core, or lower-level module depending on a feature or higher-level module |  |  |  |
-| A boundary bypass: a caller, another feature included, depending on a boundary and one of its internals, or a layer reaching past the boundary that owns a deeper one |  |  |  |
-| A hidden dependency: a lookup or after-construction connection that fails Principle 13's conditions, or an undeclared dependency static imports do not show |  |  |  |
-| A hidden edge no spine step or off-spine concern uses, or a missing edge where a spine step's owner has no way to get what it needs |  |  |  |
+| Common Dependency Break (Principle 11) | The Change Adds Or Extends It? (`No`/`Yes`; only kept: follow-up ID) | Evidence (Edge, `path:line`) | Ownership Cause And The Move That Removes It | Verdict (`Pass`/`Pass — deviation recorded, reason holds`/`Fail`) |
+| --- | --- | --- | --- | --- |
+| A cycle between modules, directly or through a third |  |  |  |  |
+| An edge pointing back against a spine whose need none of Principle 11's cases resolves |  |  |  |  |
+| A shared, core, or lower-level module depending on a feature or higher-level module |  |  |  |  |
+| A boundary bypass: a caller, another feature included, depending on a boundary and one of its internals, or a layer reaching past the boundary that owns a deeper one |  |  |  |  |
+| A hidden dependency: a lookup or after-construction connection that fails Principle 13's conditions, or an undeclared dependency static imports do not show |  |  |  |  |
+| A hidden edge no spine step or off-spine concern uses, or a missing edge where a spine step's owner has no way to get what it needs |  |  |  |  |
+
+Each claim in the design about imports ("imports only X", "a leaf module"), checked with the same tool or parser: `Pass` / `Fail` / `N/A`
 
 ## Interface Boundary Verdict
 
@@ -313,7 +317,7 @@ Score after the findings, on every completed review round, including a `Fail`. T
   - a field without one meaning, a writer and a reader; a fact stored twice;
   - a spine that skips an owner, has two owners at one step, or cannot be followed in call order;
   - a decision, fact, identity, timer, or publication with two owners; a new owner where an existing one should be reused; an overlap verdict that does not hold against the code; a file mapped to two owners; a coordination policy split across callers; a word with two meanings; a resource that grows with no owner;
-  - any of the common dependency breaks; a planned graph too vague to check, or missing when the change adds dependencies; an empty indirection (Principle 8);
+  - any of the common dependency breaks the change adds or extends; a planned graph too vague to check, or missing when the change adds dependencies; an empty indirection (Principle 8);
   - a rule a use case needs that is left for implementation to decide; dead code in the touched files missing from the removal plan; a compatibility path the user did not approve.
 - `Low`: only a problem in how the design is written that changes neither what is built nor how it behaves: an unclear sentence, a stale reference, a name used inconsistently in the document, a missing example where the design is otherwise unambiguous.
 - Not a finding, so it cannot lower a score: a structure you would prefer where the design works and causes no problem; a recorded deviation whose reason holds; a premise that is `Not Reachable` or unsupported; a follow-up outside this ticket.

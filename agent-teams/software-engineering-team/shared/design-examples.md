@@ -1392,12 +1392,28 @@ Principle 14.
 - **The lesson:** a picture shown in several places is one derived fact. Every second builder is a place the next change must remember.
 - **Notice it by:** the same rows, names or statuses composed in two places: a detail page and a list, desktop and mobile, a server query and a stream snapshot.
 
+### Case 12: A Cycle From A Misplaced Port
+
+Principles 10 and 11.
+
+- **Situation:** subscriptions place orders and read the order history, so the subscription module depends on the order-history module. A change lets users delete orders, and order history must refuse to delete an order that a subscription still owns.
+- **The mistake:** the port that answers "does a subscription own this order" was declared in the subscription module, beside the class that implements it, so order history imported the subscription module to use it. Order history also imported the subscription context type from the subscription module's models file, which only re-exported it from the shared contracts package. A second port in another module answered the same question for the order list. The design listed each edge as allowed; the modules now depended on each other. The first fix proposed copied the types into order history: the cycle was gone, but each type had two owners.
+- **The better design:** each piece moved to its owner. Order history asks the question, so it declares the port, and the subscription module implements it. The context type is imported from the contracts package that owns it. One port answers the question for both readers. Subscriptions still depend on order history, the edge their spine needs, and no edge points back.
+
+  ```text
+  ❌ order-history → subscriptions (port, re-exported type) → order-history
+  ✅ subscriptions → order-history (declares OrderOwnershipCheck) ; both → contracts
+  ```
+
+- **The lesson:** none of the backward edges was a real need. Each came from a piece in the module that implemented or re-exported it instead of the module that owned it. Moving the piece removed the cycle; reversing edges or copying types would have hidden it.
+- **Notice it by:** a port imported from the module that implements it; a type imported from a module that does not declare it; two ports for one question; a cycle found by reading edges one at a time, round after round. Build the module graph once with the project's checker or a parser, and list the module pairs that already depend on each other.
+
 ## How To Use These Examples
 
 - Start from the example whose shape is closest to the current task.
 - For any change with more than one use case or a new owner, follow Example 12's records: use cases with status, spines per use case, ownership descriptions, the existing-owner search, the overlap check, the walk, and the change inventory.
 - Check a design against the Common Bad-Practice Patterns before handoff; Patterns 1, 6, 7 and 10 are the ones a design's own author most often misses.
-- Read the case studies when a design touches the same shape: a claim about existing code, several kinds or entry forms, a stored record or payload the change adds or changes, a sequence across components, a rule applied by several callers, a decision by absence, a name used in several places, a port or setter chosen to break a cycle, a collaborator optional only for tests, a reader of derived data, or a picture shown in several places.
+- Read the case studies when a design touches the same shape: a claim about existing code, several kinds or entry forms, a stored record or payload the change adds or changes, a sequence across components, a rule applied by several callers, a decision by absence, a name used in several places, a port or setter chosen to break a cycle, a collaborator optional only for tests, a reader of derived data, a picture shown in several places, or a cycle between modules.
 - Reuse the reasoning style, not the exact names.
 - The practices these examples illustrate live in [design-principles.md](design-principles.md), in the order of the design path: use cases and reachable premises (Principles 1, 2), the data contract first and persisted-data decisions (3, 4), spines for each use case (5), explicit ownership and named facades (6), off-spine concerns and the existing-owner search (7), one owner per sequence and no empty layers (8), one vocabulary (9), one owner per fact through the overlap check (10), two owners that need each other (11), singular interfaces (12), visible dependencies wired in one composition root (13), file placement after the design story (15), a spine-first design document (18), the walk before handoff (19), and choosing practices by context (The Approach: Data And Spine First, Practices In Context).
 - Judge a finding outside a ticket's scope with [ticket-scope.md](ticket-scope.md#common-situations).
