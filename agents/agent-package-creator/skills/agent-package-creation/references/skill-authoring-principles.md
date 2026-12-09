@@ -2,67 +2,34 @@
 
 ## Write the operating contract
 
-For a new skill, establish the intended trigger, users, behavior, outputs, constraints, and stopping point from the request and confirmed repository conventions. For an update, read the existing skill and linked resources first; distinguish the requested change from its accepted trigger, outputs, approvals, recovery, and stopping condition. Preserve those commitments unless the user approves a change or evidence reveals a contradiction.
+- **New skill:** take its trigger, users, outputs, constraints and stopping point from the request and the repository's conventions.
+- **Update:** read the skill and its linked files first. Keep its accepted trigger, outputs, approvals, recovery and stopping point unless the user approves a change or evidence shows a contradiction.
+- **The frontmatter `description`:** the task and its boundary, so the skill is selected for the right requests. Not a personality, not a list of tools.
+- **The body,** in the order of the work: trigger and purpose → inputs → decisions and work → outputs → checks and recovery → handoff or stop.
+  - Say what a finished output contains and what shows it is ready.
+  - Put an approval or safety gate next to the action it controls.
+  - Leave room for judgement where several approaches work; give exact steps or a script where the operation is fragile or deterministic.
 
-The frontmatter `description` should make selection accurate: state the task and a meaningful boundary, not a broad personality or exhaustive list of tools. In the body, give the shortest coherent path:
+**Write for a capable model.** Before adding an instruction, ask whether such a model would already do it from the purpose and context, as a very capable person would ([text-quality criterion 1](text-quality-criteria.md#1-narrated-default-behaviour)). Add what it cannot know or would not do by default:
+- project facts and team conventions;
+- permissions and boundaries;
+- irreversible actions;
+- lessons from real incidents.
 
-`trigger and purpose → inputs/prerequisites → core decisions and work → outputs → validation/recovery → handoff or stop`
+Models keep improving, and an instruction they do not need only makes the skill longer.
 
-Specify what a finished artifact contains and what evidence proves it ready. Put approval or safety gates next to the action they control. Allow judgment where multiple approaches can satisfy the request; prescribe exact steps or scripts where the operation is fragile or deterministic.
+A Team member's skill classifies the result its handoff rules need; the Team or Org config owns the recipients. An `agent.md` may remind the role to use its skill, but does not repeat it. A standalone skill does not imply an Agent or tools it does not have.
 
-Write for a capable model. Before adding an instruction, ask whether such a model would already do it from the purpose and context, as a very capable person would. Add what it cannot know or would not do by default: project facts, team conventions, permissions and boundaries, irreversible actions, and lessons from real incidents. Leave out how to do work it already reasons through well. Models keep improving, and an instruction they do not need only makes the skill longer.
+## Ground each instruction
 
-A skill used by a Team member may classify the result needed by handoff rules, but the Team/Org config owns conditional recipients. An Agent shell may remind the role to use its skill; it should not repeat the skill's full procedure. A standalone skill should not imply an Agent attachment or runtime tool access it does not have.
+- State facts about files, tools, defaults and runtime effects only from what you observed: the request, the repository, the tool's own description, a run. Mark an assumption as one.
+- Keep a prohibition only when you can name the plausible mistake it prevents and what the agent does instead.
 
-## Ground and prioritize instructions
+## Supporting files
 
-Resolve structure and flow before local wording. For each material instruction, identify its condition, action, result, owner, and evidence. Distinguish actions, constraints, exceptions, and validation gates from explanation that changes no decision, output, or safeguard. Ground claims about files, tools, defaults, guarantees, and runtime effects in the request, approvals, repository contract, observed capability, or trusted sources; label assumptions and surface behavior-changing gaps.
+- `SKILL.md` holds the main path.
+- `references/` or `templates/` hold a standard or an output shape that only some steps need, each rule in one file.
+- `scripts/` hold a repeated deterministic operation; check a changed script by running it.
+- `assets/` hold files copied into outputs, never hidden instructions.
 
-For a prohibition, identify the positive route, a plausible normal-path mistake, and the distinct boundary it protects; otherwise remove it or move package context to docs. Use domain terms by default. Name a platform, product, company, or project only when it changes the trigger, file format, tool integration, or behavior.
-
-## Use supporting resources deliberately
-
-- Keep common routing and the primary workflow in `SKILL.md`.
-- Put substantial conditional standards, worked examples, and schemas in directly linked `references/` or `templates/`, with one authoritative owner per rule.
-- Use `scripts/` when a repeatable deterministic operation materially improves reliability; run focused checks on changed scripts.
-- Use `assets/` for files copied or adapted into outputs, not as hidden instructions.
-
-An ordinary small skill may need only `SKILL.md`. Add a resource when it owns distinct instructions or output material; check for unfinished scaffold placeholders during validation.
-
-## Minimal examples
-
-**Standalone Skill.** The user requests a reusable source-dossier procedure, not a new research Agent. The confirmed skill source contains:
-
-```text
-<skill-source-root>/source-dossier/
-  SKILL.md
-```
-
-Its `SKILL.md` could begin:
-
-```markdown
----
-name: source-dossier
-description: Build a source-grounded dossier from a topic or supplied materials when the user needs reusable research evidence rather than an article draft.
----
-
-# Source Dossier
-
-Identify the question and supplied sources. Gather relevant evidence, record
-claim-to-source links and unresolved uncertainty, then deliver a concise dossier
-with a source index. Check that each substantive claim has support before handoff.
-```
-
-This is a Skill package, not an Agent: no `agent.md` or `agent-config.json` is created for it. A later Agent may attach the skill if its role actually uses this procedure.
-
-**Bundled Skill.** The user requests a `source-researcher` Agent whose specialist procedure is source-dossier work. The Agent package can contain:
-
-```text
-agents/source-researcher/
-  agent.md
-  agent-config.json       # includes "skillNames": ["source-dossier"]
-  skills/source-dossier/
-    SKILL.md
-```
-
-Here `agent.md` owns the researcher's identity and runtime stance; `agent-config.json` owns tool and skill wiring; `SKILL.md` owns the dossier procedure. If several Agents should share the same skill independently, move that procedure to a confirmed standalone skill source and configure each consumer rather than maintaining divergent copies.
+A small skill needs only `SKILL.md`. Before handing off, check for unfinished placeholders.

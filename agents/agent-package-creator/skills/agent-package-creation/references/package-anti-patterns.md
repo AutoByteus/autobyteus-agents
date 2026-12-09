@@ -67,7 +67,7 @@ Keep entries short and general: one cause per entry, the incident in one or two 
 ### 5. Colliding with an existing identity
 
 - **Incident:** A new "Project Task Manager" agent duplicated a built-in agent of the same name in the server, so the user saw the wrong one.
-- **Breaks:** [§9](package-design-principles.md#9-update-and-restructure-safely): inspect existing packages and the runtime before choosing an identity.
+- **Breaks:** [§8](package-design-principles.md#8-update-and-restructure-safely): inspect existing packages and the runtime before choosing an identity.
 - **Instead:** Before creating, search the target repository, related repositories, and the runtime's built-ins for the same name or purpose; extend, replace, or rename deliberately.
 - **Detect:** Search for the display name and ID across the repositories the runtime loads.
 
@@ -124,7 +124,7 @@ Keep entries short and general: one cause per entry, the incident in one or two 
 
 - **Incident:** The Computer Use Operator kept its knowledge of each website in each Project's workspace, so Projects relearned the same sites and three sites had drifting copies (2026-11-09).
 - **Breaks:** [§2](package-design-principles.md#2-design-responsibilities-before-files), knowledge an agent reuses across Projects.
-- **Instead:** Keep it in the agent's semantic memory, which every agent has. Its skill keeps the agent's craft there and leaves only the Project's own part (which account, the Project's steps) in the Project. It also says how concurrent runs write, and where the files go when the app gives no semantic memory.
+- **Instead:** Keep it in the agent's semantic memory, as principles §2 ("Knowledge an agent reuses across Projects") describes.
 - **Detect:** For each skill that writes files meant for later tasks (knowledge, notes, an index of earlier work), ask whose they are: the Project's work or state, or the agent's craft that another Project would reuse. The second, under `<workspace>/`, is a lead.
 
 ## Skill content
@@ -167,7 +167,7 @@ Keep entries short and general: one cause per entry, the incident in one or two 
 ### 20. Symlinked references the reader cannot see in a listing
 
 - **Incident:** The Solution Designer skill's required reading `design-principles.md` is a symlink into the team's `shared/` folder. The agent listed the skill folder with `find -type f`, which skips symlinks, decided the file did not exist, and told the user so twice (2026-10-16).
-- **Breaks:** [Ground and prioritize instructions](skill-authoring-principles.md#ground-and-prioritize-instructions): a skill that depends on a package fact the reader cannot easily see should state it.
+- **Breaks:** [Ground each instruction](skill-authoring-principles.md#ground-each-instruction): a skill that depends on a package fact the reader cannot easily see should state it.
 - **Instead:** Where the skill tells the reader to read a symlinked file, add one hint: some files are symbolic links; open them by path.
 - **Detect:** List links with `find <package> -type l` and check that the skill that reads each one carries the hint; `find -L <package> -type l` prints broken links.
 

@@ -17,6 +17,8 @@ An Agent definition can be standalone, team-local under a Team's `agents/`, or o
 
 **Before proposing a second Agent, ask: does the next step need everything the first step learned, or must it judge that work independently or run with different limits?** Keep one Agent for the first. Research then writing stays together: a separate writer would have to re-load and re-understand the evidence the researcher already holds. Split for the second. Implementation then review splits: an author reviewing its own work thinks it did well, while a fresh Agent whose job is to criticize finds the problems, and it still reads the requirements and the work. Split for independence, not for sequence; a mode or skill switch inside one Agent keeps the same context and blind spots. Other reasons to split are a context that overflows or compacts too often (try notes the agent keeps for itself first), different tools, permissions or models, work that runs in parallel (helpers may gather in parallel, but one Agent does the thinking that needs it all), and a security boundary. A distinct decision or output alone is not one. Record in the result what each handoff loses and what the split gains, and give the Agents clean handoff rules. A reviewer or coordinator needs a real work contract, not a title.
 
+One task may need several kinds: creating a Team can include new Agents and their bundled skills. Report the requested top-level kind (`team`) and validate the nested definitions; create a separate standalone Skill only when the user needs an independently owned skill package.
+
 ## 2. Design responsibilities before files
 
 For each role, write a compact contract:
@@ -73,9 +75,9 @@ The standard has five levels, from the flow down to the lines. Creating, analyzi
 
 1. **The flow:** for each use case, the path from trigger and inputs through decisions, work, outputs, recovery, and handoff or stop works end to end. Every result a role hands on has a route; every step has the tools it needs, and every tool serves a step. Prerequisites come before the actions that depend on them.
 2. **The nodes:** the smallest topology that can own the work (§1); each behavior, route, rule, fact and kind of record has one owner, and the others point to it (§2, §3).
-3. **The files:** each file has one purpose and serves one reader at one moment of the work; its name says what it holds; each skill links only the files it uses. When this fails, restructure (§9).
+3. **The files:** each file has one purpose and serves one reader at one moment of the work; its name says what it holds; each skill links only the files it uses. When this fails, restructure (§8).
 4. **Inside each file:** the order follows the flow, and exceptions sit beside the action they modify. Obligations come from the user's request, the repository's contract, observed files and tools, or approvals; assumptions are marked as such. Rules agree with each other ([step 4](../SKILL.md#4-validate-and-recover), "a rule in a set of rules"). Terms stay stable; name the actor, action, object, condition and result where ambiguity would change what is done; give an example where a boundary would stay abstract.
-5. **The lines:** each line changes what the agent does: an action, a condition, a scope, an owner, the evidence, the output, or a safety boundary. Cut a line that describes its file or who uses it (the files that use it link it and say when), an announcement, a repeat of a rule that has a home, history or incident detail the rule does not need, an instruction for what the model does anyway, and jargon. Keep meaningful distinctions and the prohibitions that prevent plausible failures. A package grows only by lines that do something.
+5. **The lines:** each line changes what the agent does: an action, a condition, a scope, an owner, the evidence, the output, or a safety boundary. The [text-quality criteria](text-quality-criteria.md) name what fails this and how to measure it; history or incident detail the rule does not need goes too. Keep meaningful distinctions and the prohibitions that prevent plausible failures. A package grows only by lines that do something.
 
 The same test prevents both wordiness and over-shortening:
 
@@ -121,18 +123,7 @@ An Org has `members`, `handoffs`, `avatarUrl`, and `defaultLaunchConfig` in `org
 
 Shared catalog references may be syntactically valid but unresolved in the current environment. Verify catalog availability when possible and otherwise report the dependency explicitly. Do not copy a private or external shared package just to make a local link appear resolved.
 
-## 8. Boundary examples
-
-These examples show where a responsibility belongs; adapt names and detail to the actual request.
-
-- **Standalone Skill:** A reusable source-auditing procedure can live at `<skill-source-root>/<skill-name>/SKILL.md`, with a linked evidence checklist only if the procedure needs it. It has a trigger, inputs, checks, and output, but no `agent.md` or handoff roster. An Agent may later attach it explicitly through `skillNames`.
-- **Individual Agent:** A research role owns evidence gathering and a research result. Its `agent.md` identifies that role, `agent-config.json` supplies its tools and attached research skill, and the skill explains its work. The Agent does not need a one-member Team merely to exist.
-- **Team:** In the repository's Evidence-Driven Delivery example, Planner owns the next-task decision, Implementer executes that task, and Validator reports observed feedback. The Team config routes a completed `/validator` result back to `/planner`; Validator's skill does not decide the next task or hard-code the recipient.
-- **Org:** The Software Development Department mounts shared Engineering and Product Teams without copying their members or adding an Org coordinator. Its `org-config.json` owns cross-Team routes; each Team keeps its coordinator and internal routes. An Org with local Agents/Teams instead places those definitions under its own root and uses resolvable org-local references.
-
-The same task may need several kinds: creating a Team can include new Agents and their bundled skills. Report the requested top-level kind as `team` and validate the nested definitions; create a separate standalone Skill only when the user needs an independently owned skill package.
-
-## 9. Update and restructure safely
+## 8. Update and restructure safely
 
 Before creating, inspect the repository's instructions, analogous packages, and the runtime's built-in definitions, so a new identity extends, replaces, or deliberately differs from what exists. Before changing, build the full picture and write the analysis, as the [skill](../SKILL.md#inputs-and-operation) describes.
 

@@ -50,7 +50,7 @@ Each rule the request concerns, with every file that states it.
 
 ## 3. Quality check of the package as it is
 
-The levels of [principles §4](../references/package-design-principles.md#4-apply-one-authoring-standard). Levels 1 and 2 collect the map's verdict columns: a row that fails there fails its level. Levels 3 to 5 are judged from the files. Write `Pass` with what was checked when nothing is found. Do not design yet.
+The levels of [principles §4](../references/package-design-principles.md#4-apply-one-authoring-standard). Levels 1 and 2 collect the map's verdict columns: a row that fails there fails its level. Levels 3 and 4 are judged from the files, and level 5 from the Text quality table below. Write `Pass` with what was checked when nothing is found. Do not design yet.
 
 | Level | Result | Evidence (map rows, file and line) |
 | --- | --- | --- |
@@ -58,9 +58,24 @@ The levels of [principles §4](../references/package-design-principles.md#4-appl
 | 2. The nodes (kinds of record: one home; rules: one owner; the smallest topology, §1) | | |
 | 3. The files | | |
 | 4. Inside each file (also the rules table: do statements agree) | | |
-| 5. The lines | | |
+| 5. The lines (the Text quality table) | | |
 | Detection checks (which anti-patterns apply, and what their checks found) | | |
-| Size (lines per file now) | | |
+| Size (KB and lines per file now, from `text-measures.py`) | | |
+
+### Text quality (mandatory)
+
+Every file of the affected package, measured against each of the [text-quality criteria](../references/text-quality-criteria.md) (`text-measures.py` gives the numbers). One row per place that fails. A criterion with no failure gets one row with the measurement that shows it is clean; a criterion without a measurement is not checked.
+
+| Criterion | File and place | Text (short) | Why it fails | Evidence (measurement, citation count, `git blame`) | Fix |
+| --- | --- | --- | --- | --- | --- |
+| 1. Narrated default behaviour | | | | | |
+| 2. Textbook content | | | | | |
+| 3. Repetition | | | | | |
+| 4. Jargon and noun chains | | | | | |
+| 5. Text about the file | | | | | |
+| 6. Template ceremony and over-structure | | | | | |
+| 7. Project specifics in a general package | | | | | |
+| 8. Unused text | | | | | |
 
 ## 4. Cause
 
