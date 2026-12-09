@@ -160,7 +160,7 @@ The planned graph is explicit (`Pass`/`Fail`):
 | A shared, core, or lower-level module depending on a feature or higher-level module |  |  |  |  |
 | A boundary bypass: a caller, another feature included, depending on a boundary and one of its internals, or a layer reaching past the boundary that owns a deeper one |  |  |  |  |
 | A hidden dependency: a lookup or after-construction connection that fails Principle 13's conditions |  |  |  |  |
-| A hidden edge no spine step or off-spine concern uses, or a missing edge where a spine step's owner has no way to get what it needs |  |  |  |  |
+| An edge no spine step or off-spine concern uses, or a missing edge where a spine step's owner has no way to get what it needs |  |  |  |  |
 
 Each claim in the design about imports ("imports only X", "a leaf module"), checked with the same tool or parser: `Pass` / `Fail` / `N/A`
 
