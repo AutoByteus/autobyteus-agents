@@ -11,13 +11,13 @@ Keep entries short and general: one cause per entry, the incident in one or two 
 | 3 | A member describing another team's internals | Package design |
 | 4 | One rule, fact or kind of record in several places | Package design |
 | 5 | Colliding with an existing identity | Package design |
-| 6 | Project specifics in a reusable skill | Moved to [text-quality-criteria.md](text-quality-criteria.md) |
-| 7 | Over-structuring what people write naturally | Moved to [text-quality-criteria.md](text-quality-criteria.md) |
-| 8 | Instructing default runtime behavior | Moved to [text-quality-criteria.md](text-quality-criteria.md) |
+| 6 | Project specifics in a reusable skill | Moved to [writing-anti-patterns.md](writing-anti-patterns.md) |
+| 7 | Over-structuring what people write naturally | Moved to [writing-anti-patterns.md](writing-anti-patterns.md) |
+| 8 | Instructing default runtime behavior | Moved to [writing-anti-patterns.md](writing-anti-patterns.md) |
 | 9 | Procedures that assume an external system's behavior | Skill content |
 | 12 | Hard-coding recipients in a skill | Package design |
 | 13 | Treating a proxy signal as decisive evidence | Skill content |
-| 14 | Writing in jargon instead of plain actions | Moved to [text-quality-criteria.md](text-quality-criteria.md) |
+| 14 | Writing in jargon instead of plain actions | Moved to [writing-anti-patterns.md](writing-anti-patterns.md) |
 | 15 | One full procedure for every request | Skill content |
 | 16 | Re-reading state instead of keeping it | Skill content |
 | 18 | Handoffs that forward everything | Package design |
@@ -32,7 +32,7 @@ Keep entries short and general: one cause per entry, the incident in one or two 
 | 35 | A link that leaves the skill folder | Package design |
 | 36 | Leaving behind what a role created in the user's shared space | Package design |
 | 37 | An agent's own reusable knowledge kept in a Project's folder | Package design |
-| 42 | Text that describes the file instead of the work | Moved to [text-quality-criteria.md](text-quality-criteria.md) |
+| 42 | Text that describes the file instead of the work | Moved to [writing-anti-patterns.md](writing-anti-patterns.md) |
 
 ## Package design
 
