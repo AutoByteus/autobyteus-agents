@@ -96,6 +96,22 @@ One row per in-scope use case, with its status from the requirements doc, and a 
 - Migration-specific completion/recovery scenarios, only when `Migration Required`:
 - Upstream ambiguity or reroute required:
 
+## Independent Group Pick
+
+Write this from the project's test catalog when its testing guideline has one, before you read the implementation handoff's Test Impact Plan. Then read that plan and work from the union of both picks: the inventory and planned cases below cover every group in it. Without a test catalog, write `N/A — no test catalog`.
+
+Picked groups: every group whose feature the change touches, and every group the catalog names for this kind of change.
+
+| Group | Reason | Cross-cutting kind (or `—`) |
+| --- | --- | --- |
+|  |  |  |
+
+Union, after reading the Test Impact Plan:
+
+| Group | In Which Pick (`Both`/`API/E2E only`/`Implementation only`) | What API/E2E Does With It |
+| --- | --- | --- |
+|  |  |  |
+
 ## Existing Durable Coverage Inventory
 
 List relevant repository-resident API, E2E, integration, lifecycle, CLI, or executable coverage artifacts for the changed scope.

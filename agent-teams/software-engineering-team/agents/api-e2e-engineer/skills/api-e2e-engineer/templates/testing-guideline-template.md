@@ -41,6 +41,15 @@ configuration, code generation and the release workflow files.
 Which layer proves which kind of change, and what each layer cannot prove, for
 example a test with a mocked service does not prove the real service.
 
+## Test Catalog
+
+When the project keeps a test catalog, a document that groups the tests by the
+feature they prove: where it is, the command that lists a group's test files
+and the check that keeps it true, how to pick groups for a change (the groups
+it touches, the groups the catalog names for its kind of change, and a search
+for the names it removes or renames), and how a new test or a new feature gets
+its group and folder. Delete this section when the project has none.
+
 ## Environments, Credentials And Data
 
 Which tests need a database, a service, an account, a key or a running app; how
