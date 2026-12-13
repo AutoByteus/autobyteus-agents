@@ -92,6 +92,34 @@ upstream behavior narrative.
 
 ## Environment Or Dependency Notes
 
+## Test Impact Plan
+
+Write this before changing code, from the project's test catalog when its testing guideline has one, and update it when the change grows. API/E2E reads it only after recording its own Independent Group Pick; the code reviewer compares it with the diff. Without a test catalog, write `N/A — no test catalog` and keep the plan where the testing guideline says.
+
+Picked groups: every group whose feature the change touches, and every group the catalog names for this kind of change.
+
+| Group | Reason | Cross-cutting kind (or `—`) |
+| --- | --- | --- |
+|  |  |  |
+
+Unaffected areas: the groups not picked, gathered under one reason each.
+
+- <reason>: <group>, <group>
+
+Search: every name the change removes or renames, and every owner it changes. A test found is a candidate whatever its group.
+
+| Name Or Owner | Command | Tests Found |
+| --- | --- | --- |
+|  |  |  |
+
+Coverage decisions: the picked groups' tests and the search's hits. A new test goes into its group's folder.
+
+| Test Path Or Case | Group | Decision (`Still Valid`/`Needs Update`/`Replace`/`Stale / Remove`/`Add`) | Behavior / AC IDs | Reason |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
+- Selected to run: <Check IDs in Checks Run>
+
 ## Checks Run
 
 The implementation-scoped checks you ran, such as build, typecheck, unit tests, narrow integration checks around the changed code, and the preview setup for frontend self-validation. Code review and API/E2E read this first and reuse a result instead of repeating it when the code it exercises has not changed, so record what lets them judge that. Evidence files follow [evidence-files.md](../references/evidence-files.md). These are not API/E2E sign-off: do not stand up broader downstream environments here or report API, E2E, or broader checks as passed.

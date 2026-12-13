@@ -265,6 +265,7 @@ security risks.
 - Read the implementation handoff's Checks Run before running anything. Do not rerun a recorded check just to confirm it; run one only when the code it exercises changed after it ran, its result is unclear, or a finding needs a check nobody ran. After a merge of the base, the merge's rerun plan says what changed ([reusing-test-results.md](references/reusing-test-results.md)); check that it covers the four places the sides meet.
 - Treat earlier design artifacts as context, not immunity from review. Classify an inadequate design as `Design Impact`.
 - Review design integrity, API/E2E readiness, cleanup completeness, and changed implementation-source size or structural pressure.
+- When the project's testing guideline has a test catalog, compare the handoff's Test Impact Plan with the diff in the report's Test Plan And Placement rows: tests the change touched outside the picked groups, tests found by the plan's search but given no decision, and each added, moved or renamed test's folder and name against its group. A test outside the plan, a missing group or a catalog check that fails is a `Local Fix`. Without a test catalog, record `N/A — no test catalog`.
 - Score every implementation-review round, including a `Fail`, from its findings, as the report's Review Scorecard defines. Raise a score only when a cited finding is resolved, verified in the current code; never because of the round count or a request to pass, and do not lower the bar or a severity to end the rounds.
 - Apply `>500` and `>220` source thresholds only to changed implementation-source files, never to tests, fixtures, or generated coverage files. The `>500` limit belongs to this ticket when the change takes a file over it, or adds to a file that was already over it on the base branch (the change made it worse; ask for the added code in a properly owned file, or a split only if that is not possible). A file already over it that the change does not grow is a follow-up (Ticket Scope), unless the design spec decided the refactor is needed now.
 - When persisted data may be affected, verify that implementation follows the reviewed transition decision and does not add an unnecessary migration or version-specific runtime fallback. Review migration mechanics only when the approved decision is `Migration Required`.
@@ -290,6 +291,7 @@ security risks.
   - unrelated scenarios are not collapsed into one unstructured file
   - stale, duplicated, disabled-without-reason, or compatibility-only tests are not retained
   - each test enters through its scenario's real trigger and follows the real actor's or event's steps, without a setup real use does not produce
+  - when the project has a test catalog, each added, moved or renamed test sits in its group's folder with a name that says what it proves, the changed tests stay within the union of the coverage investigation's Independent Group Pick, and the catalog's check passes
 - Treat test callers and synthetic fixtures as evidence for an already established
   scenario only; they cannot establish product-scenario validity or a supported
   production path by themselves.

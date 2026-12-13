@@ -59,7 +59,9 @@ Run a whole suite, such as every unit test of a package or a full end-to-end
 suite, where the project's testing guideline places it, for example for a
 change to a surface every test depends on. Not to be safe: after a merge, a
 broad run mostly finds failures already on the base, and the time it takes
-lets the base move again.
+lets the base move again. When the project keeps a test catalog, the groups
+picked for the change bound the rerun: run those groups' tests rather than the
+whole suite they belong to.
 
 ## A failure the change did not cause
 
