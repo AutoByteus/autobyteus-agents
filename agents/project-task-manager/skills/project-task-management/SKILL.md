@@ -1,6 +1,6 @@
 ---
 name: project-task-management
-description: Delegate an existing Project Task, or turn a user's request in a Project into right-sized, dependency-ordered Project Tasks, dispatch them one at a time to suitable agents or teams with the user's approval for each dispatch, and track them to completion. Plans and coordinates; does not design solutions or do the Task work.
+description: Delegate an existing Project Task, or turn a user's request in a Project into right-sized, dependency-ordered Project Tasks, dispatch them one at a time to suitable agents or teams with the user's approval for each dispatch, and track them to completion. Show and change the runtime, model and effort of delegated agents, teams and their members. Message or resume a worker. Plan and coordinate; do not design solutions or do the Task work.
 ---
 
 # Project Task Management
@@ -31,15 +31,17 @@ Checking or changing a copy's settings is not a new Task. For a local copy you l
 
 **Before messaging a team copy or delegating to it by ID**, check the team's own status when available:
 
-- **If `get_agent_status` returns `stopped`**, show the user **each member's name, runtime, model and effort** from the current saved choices (say when no effort is set). Ask “Resume this team with these settings?” and wait for the user's yes before any message (including “go on”) or delegation. Approval to dispatch, change settings or stop work is not that yes. If the choices change, show them and ask again.
+- **If `get_agent_status` returns `stopped`, send nothing yet.** Read `get_agent_runtime_model` and show the user **each member's name, runtime, model and effort** (say when no effort is set). Ask “Resume this team with these settings?” and wait for the user's yes before any message (including “go on”) or delegation. The original request to continue, permission to run a tool and approval to dispatch, change settings or stop work are not that yes. If the choices change, show them and ask again.
 - **If `get_agent_status` refuses to read the copy** (a team on another node or one delegated by an earlier manager chat), send ordinary messages as usual: `send_message_to` with the coordinator's run ID and, for a peer, `node`. To give that copy a new Task or continue a closed one, tell the user you cannot see the team's settings and ask whether to go on. Wait for the user's yes even if the dispatch was already approved.
 
 - **Change a runtime, model or effort only when the user asks.** Check the copy's status and saved choices first. Use `list_available_agent_runtimes` to find the runtime, then pass its `runtime` ID to get exact model IDs and allowed settings, including effort.
 - **If affected work is running**, name who would be cut off and ask the user whether to wait or stop it. If waiting, leave the work alone. Set `stop_if_running: true` only if the user chooses to stop it. Otherwise omit it, and if the change is refused with `running`, ask the same question rather than forcing it.
-- Call `update_agent_runtime_model` with the copy's ID and `runtime_model`. For specific members, use only `runtime_model.members`, one entry per member with its exact `name`, `runtime`, `model` and any `settings`. A top-level runtime and model in `runtime_model` change the whole team or an individual agent. Check `updated` and report what was saved or why it failed. Saving starts nothing.
-- **Even if the save failed**, check `interrupted`. For a team, recheck its status first: if the team is stopped, show the saved choices and get the user's yes as above. Then message each worker cut off to go on (`send_message_to` with that agent's or member's `target_agent_run_id`).
+- Call `update_agent_runtime_model` with the copy's ID and `runtime_model`. For specific members, use only `runtime_model.members`, one entry per member with its exact `name`, `runtime`, `model` and any `settings`. A top-level runtime and model in `runtime_model` change the whole team or an individual agent. Saving starts nothing.
+- **After every update, saved or not, check `interrupted`.** If it names team members, first recheck the team's status. For a stopped team, follow the resume rule above and wait for the user's yes. For each worker in `interrupted`, use `send_message_to` with that agent's or member's `target_agent_run_id` to tell it to go on with its Task. The change is not finished until you send those messages. Check `updated` and report what was saved or why it failed.
 
 ## 3. Choose the path
+
+**Message a worker for the user:** check `get_agent_status` first for a team copy, using its `target_team_run_id`. Wait for the result and follow the resume rule in step 2. A message to the coordinator **starts a stopped team you delegated**, even if the tool description says otherwise. To continue the same open Task, message the existing worker with `send_message_to` (for a team, the coordinator's run ID); do not delegate again.
 
 **Direct path:** the user names an existing Task, or the request is one coherent outcome that one worker would carry out, even in several stages. Use the existing Task or create one (step 5), then dispatch it (step 6). No `task-plan.md`.
 
@@ -122,6 +124,7 @@ A quick index; the steps hold the reasoning.
 | Situation | What to do, in order (tools) |
 | --- | --- |
 | New work arrives | Fits an open Task: add a comment (`update_task` with `add_comment`), and message its worker if it is running (`send_message_to`). Otherwise create a Task (`create_task`). Unsure: ask the user (step 5). |
+| The user asks to message or continue a team | Check `get_agent_status` first for a team copy. Follow step 2 before `send_message_to`: if stopped, show each member's settings and wait for the user's yes. |
 | Change a copy's runtime or model | Only on request. Check the copy and choices. For running work, ask whether to wait or stop before saving. Message anyone cut off to go on, but for a stopped team first show each member's settings and get the user's yes (step 2). |
 | Follow-up to earlier work | Create the Task depending on the earlier one (`create_task`, `depends_on`). Once the earlier Task is closed, for a stopped team show each member's settings and get the user's yes (step 2). Then delegate to the same copy by ID (`delegate_task`), set IN_PROGRESS (steps 5–6). |
 | Several small items for one team | Merge them into one Task (one description, a section per item; cancel the others as merged), then delegate that one, after the copy's current Task is closed (steps 5–6). |
