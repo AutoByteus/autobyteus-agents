@@ -36,7 +36,7 @@
   "lifecycleProcessorNames": [],
   "avatarUrl": null,
   "defaultLaunchConfig": {
-    "llmModelIdentifier": "gemini-4-argon-medium",
+    "llmModelIdentifier": "gemini-4-neon-medium",
     "runtimeKind": "antigravity_cli",
     "llmConfig": null
   }
