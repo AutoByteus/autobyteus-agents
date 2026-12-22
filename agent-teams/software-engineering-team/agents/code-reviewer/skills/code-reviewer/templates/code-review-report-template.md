@@ -45,6 +45,7 @@ Do not record successful API/E2E test-code review here. Use the separate `api-e2
 - Failing Case IDs (with their acceptance-criteria IDs):
 - Exact Failing Commands / Execution Mode:
 - Failure Evidence Paths:
+- Reality check of each failing case, answered by you before reading the code (who does this whole sequence, and why; the coincidences it needs; what the test held, delayed or scripted):
 
 ## Routing Classification Review
 
@@ -99,23 +100,13 @@ Technical observations may be collected provisionally, but they cannot affect
 the review result until the candidate gate below promotes them. Do not search
 for hypothetical edge cases as a separate completeness exercise.
 
-Record the supported scenarios or contracts that the review actually relies
-on. `Product reachability` is only one part of this basis: a callable product
-surface does not prove that every combination of its actions is a coherent or
-supported workflow.
+Record the supported scenarios or contracts that the review relies on.
 
 | Scenario ID | Related Use-Case / Contract IDs | Kind (`User`/`System`/`Operational`/`Contract`) | Actor / Initiator | Coherent Goal Or Governing Event | Supported Entry Surface / Event | Scenario Shape (`Normal`/`Explicit Edge`) | Forward Production Path / Lifecycle | Expected Outcome / Consequence | Independent Evidence | Scenario Validity (`Supported Normal Scenario`/`Supported Explicit Edge Scenario`/`Technically Possible but Unsupported/Contrived`/`Unclear`) | Review Use (`Use`/`Investigate`/`Reject`) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |  |  |  |
 
-Use `Supported Normal Scenario` or `Supported Explicit Edge Scenario` only
-when the scenario has a coherent product goal or governing event and an
-evidence-backed supported path. Use
-`Technically Possible but Unsupported/Contrived` when it is merely callable or
-constructible, requires contradictory intent or artificial timing, or lacks an
-independent product, security, operational, or contractual basis. Use `Unclear`
-when material evidence is missing. A scenario that is unsupported or unclear
-cannot support a finding, score deduction, or required mechanism.
+The classes are defined in [Core Principle 2](../references/design-principles.md#2-supported-product-scenario-and-reachability-gate). Only the two supported ones can support a finding, score deduction, or required mechanism.
 
 ### Candidate Finding And Mechanism Gate
 
@@ -126,7 +117,7 @@ fields. Pure structural, ownership, naming, or maintainability observations
 may link to an approved design or engineering contract instead of a user
 scenario; do not invent a user journey for them.
 
-| Candidate ID | Observation Or Mechanism | Scenario / Contract ID | Independent Trigger | Forward Path / Lifecycle / Consequence | Evidence | Disposition (`Promote`/`Hold for Evidence`/`Reject`) | Scope, if promoted (`This ticket`/`Follow-up`/`Requirement Gap`) | Reason / Proportionate Response |
+| Candidate ID | Observation Or Mechanism | Scenario / Contract ID | Reality Check: Who Does This Whole Sequence, And Why; Coincidences It Needs | Forward Path / Lifecycle / Consequence | Evidence | Disposition (`Promote`/`Hold for Evidence`/`Reject`) | Scope, if promoted (`This ticket`/`Follow-up`/`Requirement Gap`) | Reason / Proportionate Response |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |
 
@@ -137,12 +128,6 @@ scenario; do not invent a user journey for them.
   do not score, route, or prescribe machinery.
 - `Reject`: the premise is technically possible but unsupported/contrived or
   not reachable; remove it from findings and do not deduct from the score.
-- Two individually supported actions do not establish a supported concurrent
-  workflow. Multi-tab, cross-session, race, or contradictory-action findings
-  require an independent product goal or explicit contract.
-- Tests, diffs, endpoints, callbacks, internal methods, and proposed
-  mechanisms can confirm an already established path but cannot establish the
-  product scenario by themselves.
 - Apply the same gate to existing as well as newly introduced fallback,
   recovery, defensive, concurrency, lifecycle, and compatibility machinery.
 

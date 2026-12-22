@@ -52,10 +52,10 @@ Follow this order:
 
 1. Read the complete upstream artifact package and identify the behavior that must be proven and the real-use scenarios that reach it.
 2. Classify the changed runtime surfaces and boundaries.
-3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation.
+3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation. No case in it is left with an `Open` reality check (Supported Scenarios And Real Usage below).
 4. Decide which durable tests remain valid and which must be added, updated, replaced, or removed.
 5. Start the execution coverage report and, when the run needs one, the test progress log.
-6. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs.
+6. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs. A new case you think of now, or in step 8, first goes into the plan and through its reality check, like every other case.
 7. In the report, score post-repository confidence, residual risks, and the broader-validation decision.
 8. When broader validation is required, follow the project's testing guideline and development instructions, prepare the needed environment and data, execute the selected journeys, recording them the same way, and clean up resources created for the run.
 9. Reassess final confidence, complete the Acceptance-Criteria Proof and the result, add the revision entry, and hand off or reroute the result.
@@ -88,11 +88,16 @@ Do not begin with browser interaction merely because browser tools are available
 
 Test the product the way its real users and real system events use it.
 
-- Start from the requirements doc's `Use Cases` table and the design spec's `Use Cases And Production Paths`. They are a starting basis, not a complete list: add the real-use scenarios that your investigation of the implemented behavior shows complete coverage needs, and note each in the coverage investigation under the `UC-*` it belongs to.
+- Start from the requirements doc's `Use Cases` table and the design spec's `Use Cases And Production Paths`. They are a starting basis, not a complete list: add the real-use scenarios that your investigation of the implemented behavior shows complete coverage needs, each under the `UC-*` it belongs to.
 - Cover each in-scope use case by its status: for `New` and `Changed`, prove the new behavior; for `Refactored` and `Passing through`, prove the behavior is unchanged; for `Removed`, prove it is gone and that its tests were removed or rewritten.
-- A scenario that fits no listed use case is a use case missing upstream. Record it under the investigation's Ambiguities Or Reroute Triggers for the Solution Designer: `Design Impact` when it is existing behavior passing through the changed area, `Requirement Gap` when its intended behavior is unknown.
-- Build every test case, journey, and probe to enter through its scenario's real trigger or entry surface and follow the steps its real actor or system event takes, with the sessions, order, and timing that real use produces.
-- A setup that real use does not produce does not represent the scenario; for example, one person driving the same application in two tabs to race an endpoint. Use concurrency, multiple sessions, or forced timing only when real use of the scenario produces them.
+- A scenario that passes the reality check below and fits no listed use case is a use case missing upstream. Record it under the investigation's Ambiguities Or Reroute Triggers for the Solution Designer: `Design Impact` when it is existing behavior passing through the changed area, `Requirement Gap` when its intended behavior is unknown.
+- **Every test case takes these steps, in this order,** planned at the start, thought of during the run, or suggested by another role. A probe is a case too:
+  1. **Write it into the plan** the moment you have the idea: a row in Planned Cases, reality check `Open`.
+  2. **Do the [reality check](references/reality-check.md)** in writing, in the plan's Reality Checks table: would this really happen? Two kinds of case need no row there. Write `UC-*, as written` for one that follows exactly one listed use case, and `No user sequence` for a build, an existing suite or a measurement.
+  3. **It fails: remove it from Planned Cases.** Its Reality Checks row stays, with `Drop`. Do not run it to see what harm it does, and do not bring it back with a longer story.
+  4. **It passes: write `Passed`.** Only now build and run it.
+- **When a case fails its reality check after it ran,** because a review returned it as an invalid test or a measurement showed it: set its row to `Drop`, remove it from Planned Cases and from the report's Cases, and remove its test. The revision record says so. Then finish the result from the remaining cases.
+- Enter every case, journey and probe through its scenario's real trigger, and follow the steps, sessions, order and timing of real use.
 - Do not test a scenario the designer recorded as `Technically Possible but Unsupported/Contrived`; it cannot produce a `Fail` or lower confidence.
 
 ## Coverage Investigation Rules
@@ -256,7 +261,7 @@ Finish validation, persist the reports and the revision entry, and preserve the 
 Per result:
 
 - `Pass`: record every added, updated, or removed durable coverage path and the two classification fields. On the direct `Small` or `Medium` + `Low` route, record the test-review decision `Not Required — direct low-risk route`. On the reviewed `Large` or `High` route, request proportional test-code review of the changed durable test code. The message states the result, final confidence, broader-validation decision, residual risks, the coverage paths, and the test-review decision or request.
-- `Fail`: record the preliminary classification and recommended owner, and request focused failure-origin review, not successful-test review. The message states the failing case and acceptance-criteria IDs, exact commands or execution mode, expected versus observed behavior, relevant logs/screenshots/artifacts, and the preliminary classification.
+- `Fail`: record the preliminary classification and recommended owner, and request focused failure-origin review, not successful-test review. The message states the failing case and acceptance-criteria IDs, its Reality Checks row, what the test held, delayed or scripted, exact commands or execution mode, expected versus observed behavior, relevant logs/screenshots/artifacts, and the preliminary classification.
 - `Blocked` (waiting for an evidence decision you already requested; When A Check Cannot Run Here): no handoff. Preserve the reports, logs, and temporary evidence, and record what you tried, what ran, what waits for the decision, and how work resumes.
 
 Every result:

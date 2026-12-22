@@ -38,7 +38,7 @@ Summarize the current behavior that must be proven from the approved requirement
 ## Supported Scenarios And Real Usage
 
 - Designer use cases covered (`UC-*`):
-- Real-use scenarios added from investigating the implemented behavior, each with its real trigger and the `UC-*` it belongs to:
+- Real-use scenarios added from investigating the implemented behavior (case IDs in Planned Cases):
 - Scenarios that fit no listed use case (recorded under Ambiguities Or Reroute Triggers): `None` / list
 - Scenarios the designer rejected as `Technically Possible but Unsupported/Contrived` (not tested):
 
@@ -130,13 +130,21 @@ Decision rules:
 
 ## Planned Cases
 
-Every case you plan to run, repository checks and broader journeys alike, narrowest first. The execution report's Cases table records each one under the same ID.
+Every case you plan to run, repository checks and broader journeys alike, narrowest first. Write a case's row the moment you think of it, also during the run, with the reality check `Open`. Build and run it only when the check has passed; remove the row when it has not. The execution report's Cases table records each one under the same ID.
 
-| Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
+| Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Reality Check (`Open`/`Passed`/`UC-*, as written`/`No user sequence`) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
 
 - Test progress log needed (more than one case, or a long case): `Yes` / `No`
+
+### Reality Checks
+
+The [reality check](../references/reality-check.md) of every case that Planned Cases marks `Open` or `Passed`. Dropped cases stay here, so that nobody plans them again.
+
+| Case ID | The Whole Sequence | Who Does It, And Why | Coincidences It Needs (each named, then the count) | What The Test Holds, Delays Or Scripts, And How Long That Takes In Real Use | Result (`Passed`/`Drop`) | For `Drop`: The True Observation Behind It |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
 
 ## Durable Coverage To Add
 

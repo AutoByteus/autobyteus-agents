@@ -34,7 +34,7 @@ Each case names the environment it ran in.
 
 ## Cases
 
-The one record of what ran and what it proves, under the case IDs the investigation planned (add new IDs only for newly found cases, and reuse them across rounds). Write a case's row when it completes. A case that could not run (a missing dependency, named in Notes) or was interrupted is `Not Tested`; a case left for the next round is `Next Round`, with what it waits for in Notes. Never infer a result. A `Reused` case names its implementation check (for example `IMP-03`) in Command Or Steps and leaves Env, Evidence Files and Look For to that check's row in the implementation handoff; Notes says why it still holds.
+The one record of what ran and what it proves, under the case IDs the investigation planned (a newly found case goes into Planned Cases and through its reality check first; reuse IDs across rounds). Write a case's row when it completes. A case that could not run (a missing dependency, named in Notes) or was interrupted is `Not Tested`; a case left for the next round is `Next Round`, with what it waits for in Notes. Never infer a result. A `Reused` case names its implementation check (for example `IMP-03`) in Command Or Steps and leaves Env, Evidence Files and Look For to that check's row in the implementation handoff; Notes says why it still holds.
 
 | Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Boundary / Surface | Command Or Steps | Env | Result (`Pass`/`Fail`/`Blocked`/`Not Tested`/`Next Round`) | Evidence Files | Look For | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -131,6 +131,8 @@ Probes, harnesses, processes, data and browser state this run created, and what 
 |  |  |  |  |
 
 ## Preliminary Classification (On `Fail`)
+
+- What each failing case's test really held, delayed or scripted: `None` / list. When it differs from the case's row in the plan's Reality Checks, do the check again before you report the failure.
 
 - `Local Fix`: the main issue is a bounded implementation, test, fixture, environment, execution, or report correction; identify the owning specialist.
 - `Design Impact`: the main issue is a weakness or mismatch in the reviewed design.

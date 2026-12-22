@@ -148,4 +148,6 @@ If the change does not affect a rendered frontend, write `Not Applicable` with a
 
 ## Downstream Coverage Hints / Suggested Scenarios
 
+Only scenarios that pass the [reality check](../references/reality-check.md), each with its reason.
+
 ## API / E2E / Executable Coverage Investigation And Execution Still Required

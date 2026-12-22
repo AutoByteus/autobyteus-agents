@@ -116,7 +116,8 @@ in. The report's Review Order maps each step to its sections.
      obligation, or operational contract, it is a `Requirement Gap` that needs
      the user's approval, not a `Design Impact`.
    - When a finding, or a proposed or existing mechanism, depends on a scenario
-     outside the established behavior basis, identify an independent
+     outside the established behavior basis, first do the
+     [reality check](references/reality-check.md). Then identify an independent
      product-supported trigger or governing contract and trace it forward
      through normal production execution to the claimed lifecycle state and
      consequence. Complete the report's material-premise record before
