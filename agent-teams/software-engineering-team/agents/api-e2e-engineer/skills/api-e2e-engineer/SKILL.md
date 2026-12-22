@@ -52,7 +52,7 @@ Follow this order:
 
 1. Read the complete upstream artifact package and identify the behavior that must be proven and the real-use scenarios that reach it.
 2. Classify the changed runtime surfaces and boundaries.
-3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation. Each case in it has passed the reality check (Supported Scenarios And Real Usage below).
+3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation. No case in it is left with an `Open` reality check (Supported Scenarios And Real Usage below).
 4. Decide which durable tests remain valid and which must be added, updated, replaced, or removed.
 5. Start the execution coverage report and, when the run needs one, the test progress log.
 6. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs.
@@ -91,10 +91,11 @@ Test the product the way its real users and real system events use it.
 - Start from the requirements doc's `Use Cases` table and the design spec's `Use Cases And Production Paths`. They are a starting basis, not a complete list: add the real-use scenarios that your investigation of the implemented behavior shows complete coverage needs, and note each in the coverage investigation under the `UC-*` it belongs to.
 - Cover each in-scope use case by its status: for `New` and `Changed`, prove the new behavior; for `Refactored` and `Passing through`, prove the behavior is unchanged; for `Removed`, prove it is gone and that its tests were removed or rewritten.
 - A scenario that fits no listed use case is a use case missing upstream. Record it under the investigation's Ambiguities Or Reroute Triggers for the Solution Designer: `Design Impact` when it is existing behavior passing through the changed area, `Requirement Gap` when its intended behavior is unknown.
-- **Reality check, mandatory for every test case,** planned at the start or thought of during the run. Do it the moment you have the idea, before you build or run anything:
-  1. Use common sense, from the user's side: would this really happen? Who does this whole sequence, and why? How many coincidences does it need? [reality-check.md](references/reality-check.md) has the steps and examples.
-  2. No: drop it, and list it under the plan's dropped cases. Do not run it to see what harm it does, and do not bring it back with a longer story.
-  3. Yes: add it to Planned Cases with the answer. Only then build and run it. A case that follows a listed use case as written names that use case as its answer.
+- **Every test case takes these steps, in this order,** planned at the start or thought of during the run:
+  1. **Write it into the plan** the moment you have the idea: a row in Planned Cases, reality check `Open`.
+  2. **Do the reality check** in writing, in the plan's Reality Checks table: would this really happen? Who does this whole sequence, and why? How many coincidences does it need? [reality-check.md](references/reality-check.md) has the steps and examples. A case that follows one listed use case as written needs no row there: write `UC-*, as written` in Planned Cases.
+  3. **It fails: remove it from Planned Cases.** Its Reality Checks row stays, with `Drop`. Do not run it to see what harm it does, and do not bring it back with a longer story.
+  4. **It passes: write `Passed`.** Only now build and run it.
 - Enter every case, journey and probe through its scenario's real trigger, and follow the steps, sessions, order and timing of real use.
 - Do not test a scenario the designer recorded as `Technically Possible but Unsupported/Contrived`; it cannot produce a `Fail` or lower confidence.
 
