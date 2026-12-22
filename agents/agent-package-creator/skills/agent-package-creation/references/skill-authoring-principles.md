@@ -10,7 +10,7 @@
   - Put an approval or safety gate next to the action it controls.
   - Leave room for judgement where several approaches work; give exact steps or a script where the operation is fragile or deterministic.
 
-**Write for a capable model.** Before adding an instruction, ask whether such a model would already do it from the purpose and context, as a very capable person would ([text-quality criterion 1](text-quality-criteria.md#1-narrated-default-behaviour)). Add what it cannot know or would not do by default:
+**Write for a capable model.** Before adding an instruction, ask whether such a model would already do it from the purpose and context, as a very capable person would ([writing anti-pattern 1](writing-anti-patterns.md#1-narrated-default-behaviour)). Add what it cannot know or would not do by default:
 - project facts and team conventions;
 - permissions and boundaries;
 - irreversible actions;
