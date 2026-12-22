@@ -1,7 +1,8 @@
 # Reality Check
 
-Answer this in writing before you build a test case, report a failure, accept
-a finding, or change a design because of one:
+Use common sense, from the user's side: would this really happen? Answer in
+writing before you build a test case, report a failure, accept a finding, or
+change a design because of one:
 
 **Who does this whole sequence, in this order, and why?**
 
