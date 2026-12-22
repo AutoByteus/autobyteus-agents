@@ -133,7 +133,7 @@ Decision rules:
 
 Every case you plan to run, repository checks and broader journeys alike, narrowest first. A case you think of during the run gets its row here before you build it. The execution report's Cases table records each one under the same ID.
 
-| Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Reality Check: Who Does This Whole Sequence, And Why (for a use case as written: `UC-*, as written`) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
+| Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Reality Check: Who Does This Whole Sequence, And Why; Bad Luck It Needs (`0`/`1`, named; `2` or more: drop it) (for a use case as written: `UC-*, as written`) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
 | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |
 

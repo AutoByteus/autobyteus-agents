@@ -92,8 +92,8 @@ Test the product the way its real users and real system events use it.
 - Cover each in-scope use case by its status: for `New` and `Changed`, prove the new behavior; for `Refactored` and `Passing through`, prove the behavior is unchanged; for `Removed`, prove it is gone and that its tests were removed or rewritten.
 - A scenario that fits no listed use case is a use case missing upstream. Record it under the investigation's Ambiguities Or Reroute Triggers for the Solution Designer: `Design Impact` when it is existing behavior passing through the changed area, `Requirement Gap` when its intended behavior is unknown.
 - **Reality check, mandatory for every test case,** planned at the start or thought of during the run. Do it the moment you have the idea, before you build or run anything:
-  1. Use common sense, from the user's side: would this really happen? Who does this whole sequence, and why? [reality-check.md](references/reality-check.md) has the steps and examples.
-  2. No: drop it, and list it under the plan's dropped cases. Do not run it to see what harm it does.
+  1. Use common sense, from the user's side: would this really happen? Who does this whole sequence, and why? What must happen by chance? [reality-check.md](references/reality-check.md) has the steps and examples.
+  2. No: drop it, and list it under the plan's dropped cases. Do not run it to see what harm it does, and do not bring it back with a longer story.
   3. Yes: add it to Planned Cases with the answer. Only then build and run it. A case that follows a listed use case as written names that use case as its answer.
 - Enter every case, journey and probe through its scenario's real trigger, and follow the steps, sessions, order and timing of real use.
 - Do not test a scenario the designer recorded as `Technically Possible but Unsupported/Contrived`; it cannot produce a `Fail` or lower confidence.

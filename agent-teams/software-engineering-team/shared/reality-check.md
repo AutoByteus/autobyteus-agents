@@ -12,14 +12,23 @@ change a design because of one:
 2. Give the reason for the whole sequence. For an event, say when it happens in
    normal use. These are not reasons: "each step is ordinary", "the code allows
    it", "the damage is serious".
-3. Only when there is a reason, compare the timing: what does the test hold,
-   delay or script, and how long does that take in real use? Measure it, or
-   cite a measurement.
+3. Count what must happen by chance. One piece of bad luck is normal life: the
+   network drops just after he taps Save. What he then does because of it, such
+   as tapping again, is not a second one. A sequence that needs two is dropped,
+   unless the requirements name that combination. For example: a photo upload
+   fails, **and** he closes the app before he sees that, **and** he has renamed
+   the album on another computer before he opens the app again.
+4. Compare the timing: what does the test hold, delay or script, and how long
+   does that take in real use? Measure it, or cite a measurement.
+
+Two use cases put together are a new sequence that needs its own answer. Do not
+save a dropped case with a longer story: every "and then he happens to" makes
+it less likely.
 
 | Answer | What to do |
 | --- | --- |
-| A real reason, and timing that real use produces | Go on. |
-| No reason, or timing that real use never produces | Drop it: no test case, no failure, no finding, no design change, however serious the damage looks. |
+| A real reason, at most one piece of bad luck, and timing that real use produces | Go on. |
+| No reason, two pieces of bad luck, or timing that real use never produces | Drop it: no test case, no failure, no finding, no design change, however serious the damage looks. |
 | You cannot tell | Look in the requirements and at how the product is used. Still no reason: drop it and say so in your report. |
 
 A finding about the structure of the code, such as duplicated logic, needs no
@@ -36,4 +45,4 @@ your report. It is not a case until a sequence with a reason makes it matter.
 | A user picks the dark theme on his phone in the morning and the blue theme on his laptop in the evening. | One user who changed his mind. | Go on |
 | One user opens the same page in two tabs and saves in both at the same moment. | Nobody. | Drop |
 | Two colleagues edit the same shared list at the same time. | Two people; the list is shared so that they can. | Go on |
-| The network drops just after a user taps Save on a train, and he taps Save again. | He sees no answer and wants his change saved. | Go on |
+| The network drops just after a user taps Save on a train, and he taps Save again. | He sees no answer and wants his change saved. One piece of bad luck. | Go on |

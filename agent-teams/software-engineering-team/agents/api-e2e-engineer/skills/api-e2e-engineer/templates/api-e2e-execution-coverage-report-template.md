@@ -132,7 +132,7 @@ Probes, harnesses, processes, data and browser state this run created, and what 
 
 ## Preliminary Classification (On `Fail`)
 
-- Reality check of each failing case ([reality-check.md](../references/reality-check.md)): who does this whole sequence, and why:
+- Reality check of each failing case ([reality-check.md](../references/reality-check.md)): who does this whole sequence, and why; the bad luck it needs:
 - What the test held, delayed or scripted, and how long that takes in real use (measured, with the source): `None` / list
 
 - `Local Fix`: the main issue is a bounded implementation, test, fixture, environment, execution, or report correction; identify the owning specialist.

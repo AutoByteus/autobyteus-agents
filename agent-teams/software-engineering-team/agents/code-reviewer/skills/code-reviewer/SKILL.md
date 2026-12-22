@@ -207,9 +207,8 @@ report and choose one disposition:
   not reachable; do not include it as a finding or deduct from the score.
 
 The candidate record must link to the supported scenario or contract, answer
-the [reality check](references/reality-check.md) for its whole sequence (two
-scenarios put together are a new sequence with its own answer), and identify
-the forward path, lifecycle and consequence, evidence, and disposition.
+the [reality check](references/reality-check.md) for its whole sequence, and
+identify the forward path, lifecycle and consequence, evidence, and disposition.
 
 ## Ticket Scope
 
