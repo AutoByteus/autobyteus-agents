@@ -12,12 +12,18 @@ change a design because of one:
 2. Give the reason for the whole sequence. For an event, say when it happens in
    normal use. These are not reasons: "each step is ordinary", "the code allows
    it", "the damage is serious".
-3. Count what must happen by chance. One piece of bad luck is normal life: the
-   network drops just after he taps Save. What he then does because of it, such
-   as tapping again, is not a second one. A sequence that needs two is dropped,
-   unless the requirements name that combination. For example: a photo upload
-   fails, **and** he closes the app before he sees that, **and** he has renamed
-   the album on another computer before he opens the app again.
+3. Count the coincidences. Each of these is one:
+   - something fails in the short moment that matters: the network drops, or
+     the phone goes to sleep, while a request is still open;
+   - he changes his mind about the same thing before he has seen what his first
+     choice did, also when hours lie between.
+
+   Not a coincidence: what people do every day, such as putting the phone away
+   after a tap, and what he does because of what he sees, such as tapping Save
+   again after an error.
+
+   One is normal life. Two or more: drop the case, unless the requirements name
+   that combination.
 4. Compare the timing: what does the test hold, delay or script, and how long
    does that take in real use? Measure it, or cite a measurement. When you
    cannot, say so and judge by common sense: a missing measurement alone is no
@@ -29,8 +35,8 @@ it less likely.
 
 | Answer | What to do |
 | --- | --- |
-| A real reason, at most one piece of bad luck, and timing that real use produces | Go on. |
-| No reason, two pieces of bad luck, or timing that real use never produces | Drop it: no test case, no failure, no finding, no design change, however serious the damage looks. |
+| A real reason, at most one coincidence, and timing that real use produces | Go on. |
+| No reason, two or more coincidences, or timing that real use never produces | Drop it: no test case, no failure, no finding, no design change, however serious the damage looks. |
 | You cannot tell who does it or why | Look in the requirements and at how the product is used. Still no reason: drop it and say so in your report. |
 
 A finding about the structure of the code, such as duplicated logic, needs no
@@ -47,4 +53,6 @@ your report. It is not a case until a sequence with a reason makes it matter.
 | A user picks the dark theme on his phone in the morning and the blue theme on his laptop in the evening. | One user who changed his mind. | Go on |
 | One user opens the same page in two tabs and saves in both at the same moment. | Nobody. | Drop |
 | Two colleagues edit the same shared list at the same time. | Two people; the list is shared so that they can. | Go on |
-| The network drops just after a user taps Save on a train, and he taps Save again. | He sees no answer and wants his change saved. One piece of bad luck. | Go on |
+| The network drops just after a user taps Save on a train, and he taps Save again. | He sees no answer and wants his change saved. One coincidence. | Go on |
+| A user sends a message and puts the phone away. The network drops, and the message is never sent. | Anyone who sends a message and walks on. One coincidence. | Go on |
+| A user renames an album on his phone and puts it away; the network drops in that moment. In the evening he gives the album another name on his computer. The next day he opens the phone, and it sends the first name again. | Two coincidences: the drop, and another name before he saw the first one. | Drop |

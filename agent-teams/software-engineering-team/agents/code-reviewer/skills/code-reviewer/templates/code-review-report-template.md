@@ -45,7 +45,7 @@ Do not record successful API/E2E test-code review here. Use the separate `api-e2
 - Failing Case IDs (with their acceptance-criteria IDs):
 - Exact Failing Commands / Execution Mode:
 - Failure Evidence Paths:
-- Reality check of each failing case, answered by you before reading the code (who does this whole sequence, and why; the bad luck it needs; what the test held, delayed or scripted):
+- Reality check of each failing case, answered by you before reading the code (who does this whole sequence, and why; the coincidences it needs; what the test held, delayed or scripted):
 
 ## Routing Classification Review
 
@@ -117,7 +117,7 @@ fields. Pure structural, ownership, naming, or maintainability observations
 may link to an approved design or engineering contract instead of a user
 scenario; do not invent a user journey for them.
 
-| Candidate ID | Observation Or Mechanism | Scenario / Contract ID | Reality Check: Who Does This Whole Sequence, And Why; Bad Luck It Needs | Forward Path / Lifecycle / Consequence | Evidence | Disposition (`Promote`/`Hold for Evidence`/`Reject`) | Scope, if promoted (`This ticket`/`Follow-up`/`Requirement Gap`) | Reason / Proportionate Response |
+| Candidate ID | Observation Or Mechanism | Scenario / Contract ID | Reality Check: Who Does This Whole Sequence, And Why; Coincidences It Needs | Forward Path / Lifecycle / Consequence | Evidence | Disposition (`Promote`/`Hold for Evidence`/`Reject`) | Scope, if promoted (`This ticket`/`Follow-up`/`Requirement Gap`) | Reason / Proportionate Response |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |
 
