@@ -41,6 +41,7 @@ Summarize the current behavior that must be proven from the approved requirement
 - Real-use scenarios added from investigating the implemented behavior, each with its real trigger and the `UC-*` it belongs to:
 - Scenarios that fit no listed use case (recorded under Ambiguities Or Reroute Triggers): `None` / list
 - Scenarios the designer rejected as `Technically Possible but Unsupported/Contrived` (not tested):
+- Cases dropped by the reality check, planned or thought of during the run (the sequence, why nobody does it, and the true observation behind it): `None` / list
 
 ## Changed Behavior Summary
 
@@ -130,11 +131,11 @@ Decision rules:
 
 ## Planned Cases
 
-Every case you plan to run, repository checks and broader journeys alike, narrowest first. The execution report's Cases table records each one under the same ID.
+Every case you plan to run, repository checks and broader journeys alike, narrowest first. A case you think of during the run gets its row here before you build it. The execution report's Cases table records each one under the same ID.
 
-| Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
+| Case ID | Use Case And Criteria (UC / AC / Requirement IDs) | Reality Check: Who Does This Whole Sequence, And Why (for a use case as written: `UC-*, as written`) | Boundary / Surface | Kind (`Durable`/`Existing Test`/`Temporary Probe`/`Journey`/`Reused`) | Planned Command Or Steps (for `Reused`: the implementation check ID) | Why (Temporary Probe: why not durable; `Reused`: why it still holds) |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
 
 - Test progress log needed (more than one case, or a long case): `Yes` / `No`
 

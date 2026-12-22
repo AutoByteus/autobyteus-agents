@@ -216,8 +216,10 @@ report and choose one disposition:
 - `Reject`: the scenario is technically possible but unsupported/contrived or
   not reachable; do not include it as a finding or deduct from the score.
 
-The candidate record must link to the supported scenario or contract, identify
-the independent trigger, forward path, lifecycle and consequence, evidence, and
+The candidate record must link to the supported scenario or contract, answer
+the [reality check](references/reality-check.md) for its whole sequence (two
+scenarios put together are a new sequence with its own answer), and identify
+the forward path, lifecycle and consequence, evidence, and
 disposition. A test, diff, endpoint, callback, internal method, or proposed
 mechanism may confirm an already established path but cannot establish the
 scenario by itself.
@@ -290,7 +292,7 @@ security risks.
   - tests remain isolated and deterministic enough for their boundary
   - unrelated scenarios are not collapsed into one unstructured file
   - stale, duplicated, disabled-without-reason, or compatibility-only tests are not retained
-  - each test enters through its scenario's real trigger and follows the real actor's or event's steps, without a setup real use does not produce
+  - each test passes the [reality check](references/reality-check.md) and enters through its scenario's real trigger
   - when the project has a test catalog, each added, moved or renamed test sits in its group's folder with a name that says what it proves, the changed tests stay within the union of the coverage investigation's Independent Group Pick, and the catalog's check passes
 - Treat test callers and synthetic fixtures as evidence for an already established
   scenario only; they cannot establish product-scenario validity or a supported
@@ -302,13 +304,10 @@ security risks.
 
 ## API/E2E Failure-Origin Review Rules
 
+- **First, the reality check.** Before you look at the code, answer the question in [reality-check.md](references/reality-check.md) for the failing case yourself; do not copy the tester's answer. Read what the test held, delayed or scripted. No real reason: the case is an invalid test. Raise no finding, and return it to API/E2E as a `Local Fix`: drop the case.
 - Use the failure context in the review meta and scope, affected findings or score rationale when needed, classification/routing, and latest-result fields. Do not repeat the full source audit or scorecard.
 - Confirm only that the failing scenario still represents approved behavior; do not generally review the test suite.
-- Confirm the supported product-scenario basis and its independent initiating
-  trigger or applicable governing contract through normal production execution
-  before attributing a source defect. A failing or synthetic test may reproduce
-  an established path; it cannot establish product-scenario validity or the
-  product path itself.
+- Confirm that normal production execution reaches the failing path before attributing a source defect.
 - Inspect the failure evidence and the smallest relevant test, environment, execution, or implementation path needed to classify the cause. When that does not settle it, reproduce or instrument it as [finding-the-cause.md](references/finding-the-cause.md) describes.
 - Decide whether the origin is an implementation defect, earlier review gap, runtime-only behavior, implementation change after review, invalid/stale test, fixture/environment/execution issue, design impact, requirement gap, a pre-existing problem unrelated to this change, or unclear.
 - For a pre-existing problem unrelated to this change, add it as a follow-up (Ticket Scope) and return the package to the API/E2E owner, with its follow-up ID, to record the failure as out of scope. If the pre-existing problem keeps an in-scope acceptance criterion from passing, it is this ticket or a prerequisite instead ([ticket-scope.md](references/ticket-scope.md)); route it as Ticket Scope says.
@@ -333,7 +332,7 @@ security risks.
 - Hand off as [handoff.md](references/handoff.md) describes.
 - Every handoff carries your own documents: the report of the review you did (`code-review-report.md` or `api-e2e-test-review-report.md`) and `code-review-revision-record.md`. Add the other files the receiver needs for its next step; you decide which, as [handoff.md](references/handoff.md) describes, and do not forward everything you received. Give absolute paths and attach the files in the reference-files field.
 - Identify the current `CRR-*` entry, finding IDs, and, for implementation review, the score (overall, and each category below `10` with its finding IDs) in every handoff.
-- On implementation-review pass, first send the result to the exact returned recipient for the primary pass rule (API/E2E). Name each `Low` finding the review passed with.
+- On implementation-review pass, first send the result to the exact returned recipient for the primary pass rule (API/E2E). Name each `Low` finding the review passed with. List something as not tested yet only when it passes the [reality check](references/reality-check.md), with its reason.
 - After that primary handoff succeeds, send the exact returned recipient for the informational pass rule (implementation) a short notification containing `Pass`, the current `CRR-*`, the code-review report path, the primary returned recipient as the next recipient, and `Informational — no action required`.
 - End an implementation-review pass only after both required messages succeed. For every other completed handoff, end after its required message succeeds.
 - On implementation-review `Fail` or `Blocked`, send the result to the classified owner; do not advance to API/E2E.

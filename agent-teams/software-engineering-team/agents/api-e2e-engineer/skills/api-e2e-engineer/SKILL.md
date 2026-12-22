@@ -54,11 +54,12 @@ Follow this order:
 2. Classify the changed runtime surfaces and boundaries.
 3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation.
 4. Decide which durable tests remain valid and which must be added, updated, replaced, or removed.
-5. Start the execution coverage report and, when the run needs one, the test progress log.
-6. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs.
-7. In the report, score post-repository confidence, residual risks, and the broader-validation decision.
-8. When broader validation is required, follow the project's testing guideline and development instructions, prepare the needed environment and data, execute the selected journeys, recording them the same way, and clean up resources created for the run.
-9. Reassess final confidence, complete the Acceptance-Criteria Proof and the result, add the revision entry, and hand off or reroute the result.
+5. Do the reality check for every planned case, and drop each case that has no real reason.
+6. Start the execution coverage report and, when the run needs one, the test progress log.
+7. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs.
+8. In the report, score post-repository confidence, residual risks, and the broader-validation decision.
+9. When broader validation is required, follow the project's testing guideline and development instructions, prepare the needed environment and data, execute the selected journeys, recording them the same way, and clean up resources created for the run.
+10. Reassess final confidence, complete the Acceptance-Criteria Proof and the result, add the revision entry, and hand off or reroute the result.
 
 Do not begin with browser interaction merely because browser tools are available. Do not stop at repository tests merely because they pass. Let the changed boundary, evidence directness, and residual risk determine the next validation surface.
 
@@ -91,8 +92,9 @@ Test the product the way its real users and real system events use it.
 - Start from the requirements doc's `Use Cases` table and the design spec's `Use Cases And Production Paths`. They are a starting basis, not a complete list: add the real-use scenarios that your investigation of the implemented behavior shows complete coverage needs, and note each in the coverage investigation under the `UC-*` it belongs to.
 - Cover each in-scope use case by its status: for `New` and `Changed`, prove the new behavior; for `Refactored` and `Passing through`, prove the behavior is unchanged; for `Removed`, prove it is gone and that its tests were removed or rewritten.
 - A scenario that fits no listed use case is a use case missing upstream. Record it under the investigation's Ambiguities Or Reroute Triggers for the Solution Designer: `Design Impact` when it is existing behavior passing through the changed area, `Requirement Gap` when its intended behavior is unknown.
-- Build every test case, journey, and probe to enter through its scenario's real trigger or entry surface and follow the steps its real actor or system event takes, with the sessions, order, and timing that real use produces.
-- A setup that real use does not produce does not represent the scenario; for example, one person driving the same application in two tabs to race an endpoint. Use concurrency, multiple sessions, or forced timing only when real use of the scenario produces them.
+- **Reality check, mandatory for every test case.** Before you build a case, answer the question in [reality-check.md](references/reality-check.md) in its Planned Cases row: who does this whole sequence, and why. No real reason, no case. A case that follows a listed use case as written names that use case.
+- **The same for a case you think of during the run.** When something odd in a test gives you an idea for another case, first add its Planned Cases row with the reality check, then build it. Do not work backwards from the harm it could do.
+- Enter every case, journey and probe through its scenario's real trigger, and follow the steps, sessions, order and timing of real use.
 - Do not test a scenario the designer recorded as `Technically Possible but Unsupported/Contrived`; it cannot produce a `Fail` or lower confidence.
 
 ## Coverage Investigation Rules
@@ -256,7 +258,7 @@ Finish validation, persist the reports and the revision entry, and preserve the 
 Per result:
 
 - `Pass`: record every added, updated, or removed durable coverage path and the two classification fields. On the direct `Small` or `Medium` + `Low` route, record the test-review decision `Not Required — direct low-risk route`. On the reviewed `Large` or `High` route, request proportional test-code review of the changed durable test code. The message states the result, final confidence, broader-validation decision, residual risks, the coverage paths, and the test-review decision or request.
-- `Fail`: record the preliminary classification and recommended owner, and request focused failure-origin review, not successful-test review. The message states the failing case and acceptance-criteria IDs, exact commands or execution mode, expected versus observed behavior, relevant logs/screenshots/artifacts, and the preliminary classification.
+- `Fail`: record the preliminary classification and recommended owner, and request focused failure-origin review, not successful-test review. The message states the failing case and acceptance-criteria IDs, its reality check with what the test held, delayed or scripted, exact commands or execution mode, expected versus observed behavior, relevant logs/screenshots/artifacts, and the preliminary classification.
 - `Blocked` (waiting for an evidence decision you already requested; When A Check Cannot Run Here): no handoff. Preserve the reports, logs, and temporary evidence, and record what you tried, what ran, what waits for the decision, and how work resumes.
 
 Every result:

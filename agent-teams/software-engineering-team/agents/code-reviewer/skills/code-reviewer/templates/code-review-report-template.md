@@ -45,6 +45,7 @@ Do not record successful API/E2E test-code review here. Use the separate `api-e2
 - Failing Case IDs (with their acceptance-criteria IDs):
 - Exact Failing Commands / Execution Mode:
 - Failure Evidence Paths:
+- Reality check of each failing case, answered by you before reading the code (who does this whole sequence, and why; what the test held, delayed or scripted):
 
 ## Routing Classification Review
 
@@ -126,7 +127,7 @@ fields. Pure structural, ownership, naming, or maintainability observations
 may link to an approved design or engineering contract instead of a user
 scenario; do not invent a user journey for them.
 
-| Candidate ID | Observation Or Mechanism | Scenario / Contract ID | Independent Trigger | Forward Path / Lifecycle / Consequence | Evidence | Disposition (`Promote`/`Hold for Evidence`/`Reject`) | Scope, if promoted (`This ticket`/`Follow-up`/`Requirement Gap`) | Reason / Proportionate Response |
+| Candidate ID | Observation Or Mechanism | Scenario / Contract ID | Reality Check: Who Does This Whole Sequence, And Why | Forward Path / Lifecycle / Consequence | Evidence | Disposition (`Promote`/`Hold for Evidence`/`Reject`) | Scope, if promoted (`This ticket`/`Follow-up`/`Requirement Gap`) | Reason / Proportionate Response |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |
 
@@ -137,9 +138,6 @@ scenario; do not invent a user journey for them.
   do not score, route, or prescribe machinery.
 - `Reject`: the premise is technically possible but unsupported/contrived or
   not reachable; remove it from findings and do not deduct from the score.
-- Two individually supported actions do not establish a supported concurrent
-  workflow. Multi-tab, cross-session, race, or contradictory-action findings
-  require an independent product goal or explicit contract.
 - Tests, diffs, endpoints, callbacks, internal methods, and proposed
   mechanisms can confirm an already established path but cannot establish the
   product scenario by themselves.

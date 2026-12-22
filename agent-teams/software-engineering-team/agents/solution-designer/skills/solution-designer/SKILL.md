@@ -318,6 +318,12 @@ artifacts and classify the actual impact before revising them. Preserve package
 identity, stable IDs and history. Investigation may resume in either phase.
 Revising requirements or design re-enters that phase, so its reading gate applies.
 
+**First, the reality check.** Before you investigate or redesign for a finding,
+whoever reported it and however serious it looks, answer the question in
+[reality-check.md](references/reality-check.md) yourself. No real reason: change
+nothing, reply to the sender that the finding is rejected and why, and record it
+in the solution revision record.
+
 | Finding | Required work | Approval / forward-work boundary |
 | --- | --- | --- |
 | Evidence-only clarification | Update investigation notes, affected rationale and solution revision record; update design if its technical basis changes | No renewed approval when intended behavior and behavior-defining supplements are unchanged |
