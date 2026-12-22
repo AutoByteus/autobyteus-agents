@@ -19,7 +19,9 @@ change a design because of one:
    fails, **and** he closes the app before he sees that, **and** he has renamed
    the album on another computer before he opens the app again.
 4. Compare the timing: what does the test hold, delay or script, and how long
-   does that take in real use? Measure it, or cite a measurement.
+   does that take in real use? Measure it, or cite a measurement. When you
+   cannot, say so and judge by common sense: a missing measurement alone is no
+   reason to drop a case. On a slow network, tapping twice is normal.
 
 Two use cases put together are a new sequence that needs its own answer. Do not
 save a dropped case with a longer story: every "and then he happens to" makes
@@ -29,7 +31,7 @@ it less likely.
 | --- | --- |
 | A real reason, at most one piece of bad luck, and timing that real use produces | Go on. |
 | No reason, two pieces of bad luck, or timing that real use never produces | Drop it: no test case, no failure, no finding, no design change, however serious the damage looks. |
-| You cannot tell | Look in the requirements and at how the product is used. Still no reason: drop it and say so in your report. |
+| You cannot tell who does it or why | Look in the requirements and at how the product is used. Still no reason: drop it and say so in your report. |
 
 A finding about the structure of the code, such as duplicated logic, needs no
 reality check.
