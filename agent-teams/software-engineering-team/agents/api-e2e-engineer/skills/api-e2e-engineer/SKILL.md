@@ -55,7 +55,7 @@ Follow this order:
 3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation. No case in it is left with an `Open` reality check (Supported Scenarios And Real Usage below).
 4. Decide which durable tests remain valid and which must be added, updated, replaced, or removed.
 5. Start the execution coverage report and, when the run needs one, the test progress log.
-6. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs.
+6. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs. A new case you think of now, or in step 8, first goes into the plan and through its reality check, like every other case.
 7. In the report, score post-repository confidence, residual risks, and the broader-validation decision.
 8. When broader validation is required, follow the project's testing guideline and development instructions, prepare the needed environment and data, execute the selected journeys, recording them the same way, and clean up resources created for the run.
 9. Reassess final confidence, complete the Acceptance-Criteria Proof and the result, add the revision entry, and hand off or reroute the result.
