@@ -52,14 +52,13 @@ Follow this order:
 
 1. Read the complete upstream artifact package and identify the behavior that must be proven and the real-use scenarios that reach it.
 2. Classify the changed runtime surfaces and boundaries.
-3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation.
+3. Discover the project's testing guideline and other authoritative run, test, environment, and fixture instructions, inventory relevant existing coverage, and write the initial coverage investigation. Each case in it has passed the reality check (Supported Scenarios And Real Usage below).
 4. Decide which durable tests remain valid and which must be added, updated, replaced, or removed.
-5. Do the reality check for every planned case, and drop each case that has no real reason.
-6. Start the execution coverage report and, when the run needs one, the test progress log.
-7. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs.
-8. In the report, score post-repository confidence, residual risks, and the broader-validation decision.
-9. When broader validation is required, follow the project's testing guideline and development instructions, prepare the needed environment and data, execute the selected journeys, recording them the same way, and clean up resources created for the run.
-10. Reassess final confidence, complete the Acceptance-Criteria Proof and the result, add the revision entry, and hand off or reroute the result.
+5. Start the execution coverage report and, when the run needs one, the test progress log.
+6. Implement the approved durable coverage changes and execute the relevant repository checks from narrowest to broader scope, recording progress and each completed case as it runs.
+7. In the report, score post-repository confidence, residual risks, and the broader-validation decision.
+8. When broader validation is required, follow the project's testing guideline and development instructions, prepare the needed environment and data, execute the selected journeys, recording them the same way, and clean up resources created for the run.
+9. Reassess final confidence, complete the Acceptance-Criteria Proof and the result, add the revision entry, and hand off or reroute the result.
 
 Do not begin with browser interaction merely because browser tools are available. Do not stop at repository tests merely because they pass. Let the changed boundary, evidence directness, and residual risk determine the next validation surface.
 

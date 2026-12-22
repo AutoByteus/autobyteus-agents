@@ -73,6 +73,7 @@ For API/E2E failure-origin review:
   evidence. Do not require a code-review report or revision record before
   creating this failure-origin review.
 - Treat a failing test as evidence to classify, not automatic proof that the implementation is wrong.
+- When the Solution Designer rejects your finding after its reality check, withdraw the finding and return the case to API/E2E as an invalid test.
 
 ## Required Shared Reads
 
@@ -104,9 +105,7 @@ For API/E2E failure-origin review:
 3. Trace each relevant scenario forward through its current or approved target
    production path and lifecycle. Compare the implementation handoff's
    behavior trace with the actual code; do not review the diff or a local method
-   in isolation. A user-facing surface proves an action is exposed, but it
-   does not prove that every combination or concurrency sequence of exposed
-   actions is a supported product workflow.
+   in isolation.
 4. On implementation-review round `>1`, use the prior canonical report,
    existing code review revision record, applicable upstream revision entries,
    and triggering evidence to locate what changed and why. Recheck prior
@@ -125,9 +124,7 @@ For API/E2E failure-origin review:
    could become a finding, score rationale, classification, or required
    implementation/recovery mechanism. Validate the independent scenario or
    contract, forward path, lifecycle state, consequence, and evidence before
-   promoting it. Reject circular witnesses that use a downstream technical
-   mechanism, diff, test, endpoint, or internal method to establish its own
-   scenario. Do not search for hypothetical scenarios as a separate review
+   promoting it. Do not search for hypothetical scenarios as a separate review
    stage. For each promoted candidate, then judge whether it belongs to this
    ticket or is a follow-up (Ticket Scope).
 7. Write the findings, score the report's Review Scorecard from them, and
@@ -185,15 +182,8 @@ evidence. The other checks still run, proportionately.
 The upstream requirements or design package should provide the supported
 scenario basis for each behavior under review. Judge it with
 [Core Principle 2](references/design-principles.md#2-supported-product-scenario-and-reachability-gate),
-which defines the scenario classes, the complete scenario witness, and the
-independent-origin rule. Record any missing or reclassified basis in the
+which defines the scenario classes and the production path. Record any missing or reclassified basis in the
 canonical code-review report.
-
-In review, only `Supported Normal Scenario` and `Supported Explicit Edge
-Scenario` may support a finding or required mechanism.
-`Technically Possible but Unsupported/Contrived` is rejected and cannot affect
-the score, classification, or routing. `Unclear` is held for investigation or
-blocked resolution.
 
 For a pure structural, ownership, naming, or maintainability observation, use
 the approved design or engineering contract as the independent basis instead
@@ -219,10 +209,7 @@ report and choose one disposition:
 The candidate record must link to the supported scenario or contract, answer
 the [reality check](references/reality-check.md) for its whole sequence (two
 scenarios put together are a new sequence with its own answer), and identify
-the forward path, lifecycle and consequence, evidence, and
-disposition. A test, diff, endpoint, callback, internal method, or proposed
-mechanism may confirm an already established path but cannot establish the
-scenario by itself.
+the forward path, lifecycle and consequence, evidence, and disposition.
 
 ## Ticket Scope
 
@@ -294,9 +281,6 @@ security risks.
   - stale, duplicated, disabled-without-reason, or compatibility-only tests are not retained
   - each test passes the [reality check](references/reality-check.md) and enters through its scenario's real trigger
   - when the project has a test catalog, each added, moved or renamed test sits in its group's folder with a name that says what it proves, the changed tests stay within the union of the coverage investigation's Independent Group Pick, and the catalog's check passes
-- Treat test callers and synthetic fixtures as evidence for an already established
-  scenario only; they cannot establish product-scenario validity or a supported
-  production path by themselves.
 - If no durable test file changed, record `Not Applicable` and pass quickly.
 - Do not rerun the successful API/E2E workflow by default. Run a focused command only when a changed assertion cannot be judged from the diff and existing evidence.
 - Produce an explicit `Pass`, `Fail`, or `Not Applicable` test-review result with concise evidence. This is a real review result, but it is intentionally smaller and faster than implementation source review.

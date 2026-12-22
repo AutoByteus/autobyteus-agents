@@ -321,8 +321,8 @@ Revising requirements or design re-enters that phase, so its reading gate applie
 **First, the reality check.** Before you investigate or redesign for a finding,
 whoever reported it and however serious it looks, answer the question in
 [reality-check.md](references/reality-check.md) yourself. No real reason: change
-nothing, reply to the sender that the finding is rejected and why, and record it
-in the solution revision record.
+nothing, answer the sender that the finding is rejected and why (an answer, not a
+routed result), and record it in the solution revision record.
 
 | Finding | Required work | Approval / forward-work boundary |
 | --- | --- | --- |

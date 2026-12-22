@@ -54,18 +54,13 @@ Do not apply implementation-source line limits, delta thresholds, full implement
 | Large files remain coherent and navigable rather than mixing unrelated scenarios |  |  |
 | No stale, duplicated, disabled-without-reason, or compatibility-only tests remain |  |  |
 | Added, updated, and removed coverage agrees with the coverage investigation and execution evidence |  |  |
-| Test callers and fixtures exercise an independently established supported scenario rather than proving one by themselves |  |  |
 | Each test passes the [reality check](../references/reality-check.md) and enters through its scenario's real trigger |  |  |
 
 ## Findings
 
 Record only actionable test-code quality or correctness findings. Do not inflate the report with stylistic preferences that do not affect clarity, maintainability, determinism, or requirement proof.
 
-A test may reproduce an established supported scenario, but a test caller,
-fixture, endpoint, or synthetic setup cannot establish product-scenario validity
-or a supported production path by itself. Do not create a finding from a
-test-only or technically possible scenario without an independent product,
-system, operational, or contract basis.
+A finding that depends on a scenario passes the reality check first.
 
 | Finding ID | Test Path / Scenario | Evidence | Required Action | Classification / Owner |
 | --- | --- | --- | --- | --- |

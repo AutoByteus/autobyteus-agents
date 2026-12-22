@@ -6,9 +6,6 @@ change a design because of one:
 
 **Who does this whole sequence, in this order, and why?**
 
-A finding about the structure of the code, such as duplicated logic, needs no
-reality check.
-
 1. Name who starts it: a person, or something that happens by itself in normal
    use, such as a lost network or a timer. An attacker counts when the product
    promises protection against him.
@@ -24,6 +21,9 @@ reality check.
 | A real reason, and timing that real use produces | Go on. |
 | No reason, or timing that real use never produces | Drop it: no test case, no failure, no finding, no design change, however serious the damage looks. |
 | You cannot tell | Look in the requirements and at how the product is used. Still no reason: drop it and say so in your report. |
+
+A finding about the structure of the code, such as duplicated logic, needs no
+reality check.
 
 A true observation made on the way, such as a request sent twice, is noted in
 your report. It is not a case until a sequence with a reason makes it matter.
