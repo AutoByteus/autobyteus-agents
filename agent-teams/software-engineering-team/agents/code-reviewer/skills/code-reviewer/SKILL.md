@@ -287,7 +287,7 @@ security risks.
 
 ## API/E2E Failure-Origin Review Rules
 
-- **First, the reality check.** Before you look at the code, answer the question in [reality-check.md](references/reality-check.md) for the failing case yourself; do not copy the tester's answer. Read what the test held, delayed or scripted. No real reason: the case is an invalid test. Raise no finding, and return it to API/E2E as a `Local Fix`: drop the case.
+- **First, the reality check.** Before you look at the code, answer the question in [reality-check.md](references/reality-check.md) for the failing case yourself; do not copy the tester's answer. Read what the test held, delayed or scripted. It fails the check: the case is an invalid test. Raise no finding, and return it to API/E2E as a `Local Fix`: drop the case.
 - Use the failure context in the review meta and scope, affected findings or score rationale when needed, classification/routing, and latest-result fields. Do not repeat the full source audit or scorecard.
 - Confirm only that the failing scenario still represents approved behavior; do not generally review the test suite.
 - Confirm that normal production execution reaches the failing path before attributing a source defect.

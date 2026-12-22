@@ -132,8 +132,7 @@ Probes, harnesses, processes, data and browser state this run created, and what 
 
 ## Preliminary Classification (On `Fail`)
 
-- Reality check of each failing case ([reality-check.md](../references/reality-check.md)): who does this whole sequence, and why; the coincidences it needs:
-- What the test held, delayed or scripted, and how long that takes in real use (measured, with the source): `None` / list
+- What each failing case's test really held, delayed or scripted: `None` / list. When it differs from the case's row in the plan's Reality Checks, do the check again before you report the failure.
 
 - `Local Fix`: the main issue is a bounded implementation, test, fixture, environment, execution, or report correction; identify the owning specialist.
 - `Design Impact`: the main issue is a weakness or mismatch in the reviewed design.

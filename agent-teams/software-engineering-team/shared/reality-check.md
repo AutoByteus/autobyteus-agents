@@ -23,7 +23,8 @@ change a design because of one:
    again after an error.
 
    One is normal life. Two or more: drop the case, unless the requirements name
-   that combination.
+   that combination or it has really happened: a user reported it, or a log
+   shows it.
 4. Compare the timing: what does the test hold, delay or script, and how long
    does that take in real use? Measure it, or cite a measurement. When you
    cannot, say so and judge by common sense: a missing measurement alone is no
@@ -37,13 +38,13 @@ it less likely.
 | --- | --- |
 | A real reason, at most one coincidence, and timing that real use produces | Go on. |
 | No reason, two or more coincidences, or timing that real use never produces | Drop it: no test case, no failure, no finding, no design change, however serious the damage looks. |
-| You cannot tell who does it or why | Look in the requirements and at how the product is used. Still no reason: drop it and say so in your report. |
+| You cannot tell who does it or why | Look in the requirements and at how the product is used. Still no reason: drop it and write down why. |
 
 A finding about the structure of the code, such as duplicated logic, needs no
 reality check.
 
-A true observation made on the way, such as a request sent twice, is noted in
-your report. It is not a case until a sequence with a reason makes it matter.
+A true observation made on the way, such as a request sent twice, is written
+down too. It is not a case until a sequence with a reason makes it matter.
 
 ## Examples
 

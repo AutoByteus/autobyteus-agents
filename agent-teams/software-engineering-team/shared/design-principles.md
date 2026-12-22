@@ -157,7 +157,7 @@ Read the requirements and the current code path. List the use cases in scope wit
 - **Classify the answer** before it affects a design or review decision:
   - `Supported Normal Scenario`: a person or an event does this in ordinary use.
   - `Supported Explicit Edge Scenario`: unusual, but the product or a security, operational or other governing contract explicitly supports it.
-  - `Technically Possible but Unsupported/Contrived`: the code allows it, but nobody has a reason to do it. It causes no finding, no design and no code.
+  - `Technically Possible but Unsupported/Contrived`: the code allows it, but it fails the reality check: nobody has a reason to do it, or it needs two or more coincidences. It causes no finding, no design and no code.
   - `Unclear`: evidence is missing. Investigate, or block the decision that depends on it; do not build on a guess.
 - **Then trace the production path** of a supported scenario forward, from its trigger through the real callers to the claimed state and its consequence. The trigger exists independently of the mechanism under review: a product surface and the user's action on it, a system event, an operator's action, or a governing contract with the caller that exercises it. Do not reason backward from a fallback branch, a reproduction or a test to a cause.
 - **These prove no scenario by themselves:** a method, field, endpoint, client, SDK, handler, fallback branch or proposed mechanism that exists; a state set up by hand or by a test. A test can reproduce an established path; it cannot establish one. An internal file is not a user surface unless the product exposes it.
