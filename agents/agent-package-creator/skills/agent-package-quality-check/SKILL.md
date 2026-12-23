@@ -15,7 +15,7 @@ You edit only what this check has planned.
 
 Write the result as you go into one `agent-package-analysis.md` in the artifact workspace, from [the template](templates/agent-package-analysis-template.md). Each step needs the one before it. When the workspace already has an analysis of this package, continue that file.
 
-Judge by [package-design-principles.md](references/package-design-principles.md), [package-anti-patterns.md](references/package-anti-patterns.md), [writing-anti-patterns.md](references/writing-anti-patterns.md) and, for a skill, [skill-authoring-principles.md](references/skill-authoring-principles.md). Read them before step 3.
+Judge by [package-design-principles.md](references/package-design-principles.md), [package-anti-patterns.md](references/package-anti-patterns.md), [writing-anti-patterns.md](references/writing-anti-patterns.md) and, for a skill, [skill-authoring-principles.md](references/skill-authoring-principles.md). Read them before step 3; they are symbolic links, so open them by path.
 
 ## 1. Read everything
 

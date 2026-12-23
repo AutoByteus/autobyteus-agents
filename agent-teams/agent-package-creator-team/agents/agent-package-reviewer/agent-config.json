@@ -8,7 +8,6 @@
     "send_message_to"
   ],
   "skillNames": [
-    "agent-package-review",
-    "agent-package-quality-check"
+    "agent-package-review"
   ]
 }

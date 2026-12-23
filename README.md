@@ -20,8 +20,8 @@ Only packages and repository files are committed here. Work records (`tickets/`,
 A Skill owns reusable task procedure; an Agent owns a role and its attachments;
 Team and Org configuration own their respective routing boundaries. Start with:
 
-- [Agent Package Design Principles](agents/agent-package-creator/skills/agent-package-quality-check/references/package-design-principles.md): Skill, Agent, Team, and Org boundaries, role ownership, and handoff examples.
-- [Skill Authoring Principles](agents/agent-package-creator/skills/agent-package-quality-check/references/skill-authoring-principles.md): writing a skill's text: its operating contract, grounding, and resources.
+- [Agent Package Design Principles](agent-teams/agent-package-creator-team/shared/package-design-principles.md): Skill, Agent, Team, and Org boundaries, role ownership, and handoff examples.
+- [Skill Authoring Principles](agent-teams/agent-package-creator-team/shared/skill-authoring-principles.md): writing a skill's text: its operating contract, grounding, and resources.
 - [Agent Package Authoring](docs/agent-package-authoring.md): file responsibilities, packaging, coordinator roles, handoff conventions, examples, and validation.
 - [Agent Package Quality Check skill](agents/agent-package-creator/skills/agent-package-quality-check/SKILL.md): how Agent Package Creator analyzes a package before every edit: its logic, its text, the cause and the plan.
 - [Agent Package Creation skill](agents/agent-package-creator/skills/agent-package-creation/SKILL.md): how it makes the planned change, checks it and publishes it.

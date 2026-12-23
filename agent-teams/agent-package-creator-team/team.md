@@ -16,3 +16,11 @@ category: agent-package-creation
 5. The Creator evaluates the change in live runs, publishes it and reports to the user.
 
 A failed test, a new idea or a correction later in the work starts again at 1, for that part. A small change, as `agent-package-creation` defines it, needs no review. A finding the two still disagree on after two rounds goes to the user.
+
+## Shared files
+
+Both members judge by the same files in [`shared/`](shared/), each linked into the skill that uses it:
+
+- [`package-design-principles.md`](shared/package-design-principles.md), [`package-anti-patterns.md`](shared/package-anti-patterns.md): the logic and structure of a package.
+- [`writing-anti-patterns.md`](shared/writing-anti-patterns.md), [`skill-authoring-principles.md`](shared/skill-authoring-principles.md): its text.
+- `scripts/`: `text-measures.py` lists and measures sentences, `compare-wording.py` finds lost requirements.

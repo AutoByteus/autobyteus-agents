@@ -20,7 +20,7 @@
       "to": "/agent_package_reviewer",
       "rules": [
         "When the outcome is Analysis Ready: the analysis, or a new round of it, is written and no file of the package is edited for it yet. Include the paths of the analysis, the package and the worktree, and the user's request in the user's words.",
-        "When the outcome is Text Ready: the planned change is made and the Creator's own checks and final check pass. Include the paths of the analysis and the worktree, and the commit the change starts from."
+        "When the outcome is Text Ready: the planned change is made and checked. Include the paths of the analysis and the worktree, and the commit the change starts from."
       ]
     },
     {

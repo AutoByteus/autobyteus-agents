@@ -1,0 +1,1 @@
+../../../../../shared/skill-authoring-principles.md

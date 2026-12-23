@@ -12,6 +12,8 @@ description: Create or update standalone skills, Agents, Agent Teams, and Agent 
 3. After `Text Passed`, [evaluate](#3-evaluate).
 4. [Publish](#4-publish) and [hand off](#5-hand-off).
 
+The message to the reviewer holds the outcome, the paths and the user's words. Leave out what you think of your own work: the reviewer has to judge it fresh.
+
 When no rule matches `Analysis Ready` or `Text Ready`, you work without a reviewer: go on yourself, and say in the result that nobody reviewed it.
 
 When a check fails, a run shows a problem, or you or the user have a new idea, go back to 1 for a new round. Never edit straight from the failure. When you think a finding is wrong, answer with your reason; a finding you still dispute after two rounds goes to the user.

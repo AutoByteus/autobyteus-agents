@@ -10,7 +10,9 @@ description: Review the analysis of an agent package before it is edited, or the
 | `Analysis Ready`: an analysis, or a new round of one | [Review the analysis](#1-review-the-analysis) |
 | `Text Ready`: a changed package | [Review the text](#2-review-the-text) |
 
-Read `agent-package-quality-check` and its references first: they are the standard. Trust files, not the Creator's message. Write only the review file; the Creator makes every fix.
+Judge by [package-design-principles.md](references/package-design-principles.md), [package-anti-patterns.md](references/package-anti-patterns.md), [writing-anti-patterns.md](references/writing-anti-patterns.md) and, for a skill, [skill-authoring-principles.md](references/skill-authoring-principles.md). Read them first; they are symbolic links, so open them by path.
+
+Judge the files alone: praise, reasons or "all checks pass" in the Creator's message count for nothing. Write only the review file; the Creator makes every fix.
 
 ## 1. Review the analysis
 
@@ -32,12 +34,12 @@ Read `agent-package-quality-check` and its references first: they are the standa
 
 ## 2. Review the text
 
-First look for the passed analysis: your review holds an `Analysis Passed` for the newest round, and the diff has only the edits it plans. If not, send `Text Not Passed`: the analysis comes first.
+First look for the passed analysis: the review file holds an `Analysis Passed` for the newest round, and the diff has only the edits that round plans. If not, send `Text Not Passed`: the analysis comes first.
 
-1. **Read each changed file whole,** as the agent that will work by it.
-2. **Judge every new or changed sentence.** `text-measures.py --sentences FILE --from <commit>` of the quality check lists them. For each one: what would an agent do wrong without it? Is it said elsewhere? Can it be simpler? Compare it with the writing anti-patterns. Don't pass a sentence because it is true or sounds good: filler is usually both.
+1. **Read each changed file whole,** as the agent that will work by it, before you read the analysis's reasons for the change.
+2. **Judge every new or changed sentence.** [text-measures.py](scripts/text-measures.py) `--sentences FILE --from <commit>` lists them. For each one: what would an agent do wrong without it? Is it said elsewhere? Can it be simpler? Compare it with the writing anti-patterns. Don't pass a sentence because it is true or sounds good: filler is usually both.
 3. **Check the logic:** do all files say the same about what changed? Does each use case of the map still run to its end?
-4. **Check for losses:** `compare-wording.py` of `agent-package-creation` lists old requirements that changed or are gone. Is each one still there, or gone for a reason?
+4. **Check for losses:** [compare-wording.py](scripts/compare-wording.py) lists old requirements that changed or are gone. Is each one still there, or gone for a reason?
 
 ## Findings and decision
 
