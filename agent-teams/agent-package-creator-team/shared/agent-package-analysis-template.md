@@ -83,7 +83,7 @@ One table for each thing the change adds, moves or changes that another role or 
 
 ## 7. Edits
 
-Structure first. For a review: recommended, not made. With a `draft/`: the files it replaces, each rule it changes on purpose, and each file of the package it leaves out, with the reason.
+Structure first. For a review: recommended, not made. With a `draft/`: the files it replaces, each rule the user asked to change, each contradiction it settles and how, each file of the package it leaves out, with the reason, and the follow-ups.
 
 - `<path from the repository's root>`: `<edit>`
 

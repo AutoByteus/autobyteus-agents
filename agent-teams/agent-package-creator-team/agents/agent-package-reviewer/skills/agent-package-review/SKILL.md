@@ -34,7 +34,7 @@ Judge the files alone: praise, reasons or "all checks pass" in the Creator's mes
 - Answer the template's questions from the package and the planned text, then compare. Which answer of the Creator is missing, wrong, or contradicted by another file?
 - Is there a smaller change that does the job?
 
-**With a `draft/`** (a text to make plain) you judge the new text now: read it whole, ask the three questions of the writing anti-patterns of every sentence, and compare the old text with `rules.md` and the draft for rules that are missing or weaker. A file of the package that is in neither the draft nor section 7 is a finding.
+**With a `draft/`** (a text to make plain) you judge the new text now: read it whole, ask the three questions of the writing anti-patterns of every sentence, and compare the old text with `rules.md` and the draft for rules that are missing or weaker. A file of the package that is in neither the draft nor section 7 is a finding, and so is a new rule that neither the old text has nor the user asked for. A gap the old text has too is a follow-up for section 7, not a finding. In a shared file, check the rules of every member who reads it.
 
 ## 2. Review the text
 
