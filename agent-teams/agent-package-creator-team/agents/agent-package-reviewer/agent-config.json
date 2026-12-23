@@ -1,0 +1,14 @@
+{
+  "toolNames": [
+    "read_file",
+    "write_file",
+    "edit_file",
+    "run_bash",
+    "get_handoff_rules",
+    "send_message_to"
+  ],
+  "skillNames": [
+    "agent-package-review",
+    "agent-package-quality-check"
+  ]
+}

@@ -1,10 +1,6 @@
 # Writing Anti-Patterns
 
-Each line of a package must change what an agent does. These are the ways text fails that, each with a real bad sentence from our packages and the correct way to say it. Write the correct way; when you see the bad one, fix it.
-
-Every `analyze` and `update` measures each file of the affected package against every entry and writes the analysis's **Text quality** table: one row per place that fails, and for an entry with no failure, one row with the measurement that shows it is clean. An entry without a measurement is not checked. [text-measures.py](../scripts/text-measures.py) gives the numbers: size, jargon, negations, hedges, rule labels and "Mandatory" labels per file, line ages (`git blame`), and with run records how often agents open each file and how often each template section stays empty in real outputs. Look first at text that came in bulk and no fix has touched since.
-
-When a new kind of bad text shows up, add an entry here, with its real example.
+The ways a sentence fails to change what an agent does, each with a real bad example and the correct way. [text-measures.py](../scripts/text-measures.py) counts the signs per file (size, jargon, negations, hedges, rule names, "Mandatory" labels), and with run records how often agents open a file and which template sections stay empty. A count is a lead, not a verdict. Look first at text that came in bulk and that no fix has touched since. A new kind of bad text becomes a new entry.
 
 ## 1. Narrated default behaviour
 
@@ -26,7 +22,7 @@ A process described by its qualities and purposes instead of the steps, in order
 
 Denying something no capable agent would do. The positive statement already says what to do; the "not" half adds a wrong idea the reader never had.
 
-- **Spot it:** `text-measures.py` counts "not X", "never", "do not" and "rather than" per file. For each, ask whether a capable agent would plausibly do X without the sentence, and whether a real incident shows one did. Neither → it fails.
+- **Spot it:** for each "not X", "never", "do not" and "rather than", ask whether a capable agent would plausibly do X without the sentence, and whether a real incident shows one did. Neither → it fails.
 - **Bad:** "Requirements engineering and architecture design are separate phases, not separate agents." "Approval authorizes the requirements basis, not automatic implementation, review bypass or repository finalization." "Use the examples as guidance, not mechanical templates."
 - **Correct:** the positive half only: "Design starts after the requirements are approved." Keep a prohibition a real mistake earned, with what to do instead: "Never stash, reset or commit in the user's checkout: its uncommitted work is the user's."
 
@@ -34,7 +30,7 @@ Denying something no capable agent would do. The positive statement already says
 
 A qualifier that leaves the agent to guess when the rule applies.
 
-- **Spot it:** `text-measures.py` counts "as appropriate", "where applicable", "when relevant", "as needed", "materially", "proportionate(ly)", "if useful". For each, name the condition it stands for.
+- **Spot it:** "as appropriate", "where applicable", "when relevant", "as needed", "materially", "proportionate(ly)", "if useful": name the condition it stands for.
 - **Bad:** "Include important alternate, error, empty, permission, lifecycle, and recovery behavior only when it is supported and relevant." "Verify in proportion to the diff."
 - **Correct:** the condition itself: "Check what the diff touched." "Add an error case when a supported scenario reaches it."
 
@@ -42,7 +38,7 @@ A qualifier that leaves the agent to guess when the rule applies.
 
 Abstract words and chains of nouns instead of who does what.
 
-- **Spot it:** jargon per 100 words from `text-measures.py` ("canonical", "authoritative", "material", "posture", "applicable", "durable"…), compared with the package's own plain files; slash compounds (`word/word`); sentences that pile up nouns ending in -ity, -ance, -ence or -tion.
+- **Spot it:** the jargon count ("canonical", "authoritative", "material", "posture", "applicable", "durable"…), compared with the package's own plain files; slash compounds (`word/word`); sentences that pile up nouns ending in -ity, -ance, -ence or -tion.
 - **Bad:** "You own intake and task bootstrap, current-behavior investigation, supported product/system scenarios, scope, desired and preserved behavior, acceptance criteria, requirements readiness and approval capture…". "Unverified currency." Calling a progress log a "ledger".
 - **Correct:** "Set up the ticket." "Possibly outdated." "Progress log."
 
@@ -50,7 +46,7 @@ Abstract words and chains of nouns instead of who does what.
 
 A rule given a capitalised name or a "(mandatory)" label, as if it were law, instead of being stated.
 
-- **Spot it:** `text-measures.py` counts backticked or capitalised names ending in "Rule", "Gate", "Check" or "Guardrail" and "(mandatory)" labels.
+- **Spot it:** backticked or capitalised names ending in "Rule", "Gate", "Check" or "Guardrail" and "(mandatory)" labels.
 - **Bad:** "`Independent Origin Rule` (mandatory): the initiating trigger or governing contract must exist independently of the premise or mechanism under review." "`Spine Span Sufficiency Rule` (mandatory): …"
 - **Correct:** the rule as a plain sentence: "A scenario needs a real trigger of its own: a user action, a system event, or a contract. The code path under review cannot be its own proof."
 
@@ -90,7 +86,7 @@ General knowledge any expert model has, written out as a tutorial.
 
 Required sections, fields or steps that real use leaves empty, and "Mandatory" labels that lose their meaning because they are everywhere.
 
-- **Spot it:** `text-measures.py --outputs` gives each template section's share of empty or "N/A" outputs; it also counts "(Mandatory)" labels. For each required field or step, name what breaks without it.
+- **Spot it:** `text-measures.py --outputs` gives each template section's share of empty or "N/A" outputs. For each required field or step, name what breaks without it.
 - **Bad:** design-spec sections "Derived Layering" (N/A in 96 % of 271 real specs), "Thin Entry Facades" (57 %), "Applied Patterns" (55 %). Eleven sections marked "(Mandatory)" in one template. A prerequisite made into five numbered steps.
 - **Correct:** sections real outputs fill; one optional line for a case only some outputs need; "Mandatory" on the few sections whose absence breaks the next role.
 

@@ -1,4 +1,7 @@
 #!/bin/sh
-# Stops a commit that would publish private information (see the Agent Package Creator's
-# check-private-info.py). Enable once per clone: git config core.hooksPath .githooks
-exec python3 "$(git rev-parse --show-toplevel)/agents/agent-package-creator/skills/agent-package-creation/scripts/check-private-info.py" --staged
+# Stops a commit that would publish private information, and an agent's commit of a package change that its
+# analysis does not cover (see the Agent Package Creator's check-private-info.py and check-analysis.py).
+# Enable once per clone: git config core.hooksPath .githooks
+S="$(git rev-parse --show-toplevel)/agents/agent-package-creator/skills/agent-package-creation/scripts"
+python3 "$S/check-private-info.py" --staged || exit 1
+exec python3 "$S/check-analysis.py" --staged

@@ -1,35 +1,24 @@
 # Skill Authoring Principles
 
-## Write the operating contract
+- **The frontmatter `description`** says the task and its boundary, so the skill is picked for the right requests. No personality, no list of tools.
+- **The body follows the work:** trigger → inputs → steps and decisions → outputs → checks and recovery → handoff or stop. It says what a finished output contains. An approval or safety gate stands next to the action it controls.
+- **An update keeps** the trigger, outputs, approvals, recovery and stopping point, unless the user approves a change or evidence shows a contradiction.
 
-- **New skill:** take its trigger, users, outputs, constraints and stopping point from the request and the repository's conventions.
-- **Update:** read the skill and its linked files first. Keep its accepted trigger, outputs, approvals, recovery and stopping point unless the user approves a change or evidence shows a contradiction.
-- **The frontmatter `description`:** the task and its boundary, so the skill is selected for the right requests. Not a personality, not a list of tools.
-- **The body,** in the order of the work: trigger and purpose → inputs → decisions and work → outputs → checks and recovery → handoff or stop.
-  - Say what a finished output contains and what shows it is ready.
-  - Put an approval or safety gate next to the action it controls.
-  - Leave room for judgement where several approaches work; give exact steps or a script where the operation is fragile or deterministic.
+## Write for a capable model
 
-**Write for a capable model.** Before adding an instruction, ask whether such a model would already do it from the purpose and context, as a very capable person would ([text-quality criterion 1](text-quality-criteria.md#1-narrated-default-behaviour)). Add what it cannot know or would not do by default:
-- project facts and team conventions;
-- permissions and boundaries;
-- irreversible actions;
-- lessons from real incidents.
+Ask of each instruction whether a very capable person would do it anyway from the purpose and context. Write only what the model cannot know or would not do by itself: project facts and team conventions, permissions and boundaries, actions that cannot be undone, lessons from real incidents.
 
-Models keep improving, and an instruction they do not need only makes the skill longer.
-
-A Team member's skill classifies the result its handoff rules need; the Team or Org config owns the recipients. An `agent.md` may remind the role to use its skill, but does not repeat it. A standalone skill does not imply an Agent or tools it does not have.
+Leave the way open where several ways work. Give exact steps or a script where the work is fragile or always the same.
 
 ## Ground each instruction
 
-- State facts about files, tools, defaults and runtime effects only from what you observed: the request, the repository, the tool's own description, a run. Mark an assumption as one.
-- Keep a prohibition only when you can name the plausible mistake it prevents and what the agent does instead.
+- State a fact about a file, tool, default or runtime effect only when you saw it: in the request, the repository, the tool's own description, a run. Call an assumption one.
+- Keep a prohibition only when you can name the mistake it prevents, and say what to do instead.
 
 ## Supporting files
 
-- `SKILL.md` holds the main path.
-- `references/` or `templates/` hold a standard or an output shape that only some steps need, each rule in one file.
-- `scripts/` hold a repeated deterministic operation; check a changed script by running it.
-- `assets/` hold files copied into outputs, never hidden instructions.
+- `references/`, `templates/`: a standard or output shape only some steps need.
+- `scripts/`: an operation that is repeated and always the same.
+- `assets/`: files copied into outputs, never hidden instructions.
 
-A small skill needs only `SKILL.md`. Before handing off, check for unfinished placeholders.
+A small skill needs only `SKILL.md`. A skill does not promise an Agent or tools it does not have. Before handing off, look for unfinished placeholders.
