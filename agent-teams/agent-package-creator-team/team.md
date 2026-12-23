@@ -1,7 +1,7 @@
 ---
 name: Agent Package Creator Team
 description: Creates, analyzes, updates and evaluates skills, Agents, Agent Teams and Agent Orgs, with a reviewer who checks the analysis before anything is changed and judges every changed sentence afterwards.
-category: agent-package-creation
+category: agent-builder
 ---
 
 - **Agent Package Creator** (`agent_package_creator`, coordinator) takes the request, analyzes the package, makes the change, tests it in live runs and publishes it. It is the shared agent of that name.
