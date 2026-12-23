@@ -60,14 +60,14 @@ Elsewhere, point to the owner instead of saying it again. Recipients belong in t
 
 ## 4. Apply one authoring standard
 
-A package is built like software: one owner per rule, clear interfaces, tests. Two things differ. The runtime is a model that interprets, so say the purpose, the boundary and the few things that must happen, and leave the rest to its judgement. And its bugs are silent: wrong wording or two copies that drift apart give no error.
+The runtime is a model that interprets: say the purpose, the boundary and the few things that must happen, and leave the rest to its judgement. A package's bugs are silent: wrong wording or two copies that drift apart give no error.
 
-The five levels, from the flow down to the lines. Fix the highest failing level first: work on lines is wasted when the flow is wrong.
+A package is judged on five levels, from the flow down to the lines. Fix the highest failing one first: work on lines is wasted when the flow is wrong.
 
 1. **The flow:** every use case works from its trigger to its end. Every result handed on has a receiver, every step has the tools it needs, every tool serves a step, and what a step needs comes before it.
 2. **The nodes:** as few Agents, files and steps as the work needs (§1). Every behavior, route, rule, fact and kind of record has one owner (§2, §3).
 3. **The files:** each file has one purpose, for one reader at one moment of the work, and its name says what it holds. A skill links only files it uses.
-4. **Inside each file:** the order follows the work, and an exception stands beside the action it changes. Every duty comes from something real: the request, the repository, an observed tool or file, an approval; an assumption is called one. Rules agree with each other. One thing has one name. Where a boundary would stay abstract there is an example.
+4. **Inside each file:** the order follows the work, and an exception stands beside the action it changes. Every duty comes from something real: the request, the repository, a file, the tool's own description, a run, an approval; an assumption is called one. Rules agree with each other. One thing has one name. Where a boundary would stay abstract there is an example.
 5. **The lines:** each line changes what the agent does. The [writing anti-patterns](writing-anti-patterns.md) show how lines fail that.
 
 Don't cut meaning with the words:
@@ -80,9 +80,9 @@ Don't cut meaning with the words:
 ## 5. Attach skills deliberately
 
 - **One Agent uses it:** put it in `<agent-root>/skills/<skill-name>/SKILL.md` and list the name in that Agent's `skillNames`.
-- **Several Agents use the same behavior:** a standalone skill in a skill source folder. Don't take the `.codex/skills/` links of a repository for the source of another project.
+- **Several Agents use the same behavior:** a standalone skill in a skill source folder.
 - **No procedure to follow:** no skill.
-- **Name:** lowercase with hyphens, for the work it describes; the folder, the frontmatter `name` and the config name are the same. Metadata files only in a format the runtime was seen to use.
+- **Name:** lowercase with hyphens, for the work it describes; the folder, the frontmatter `name` and the config name are the same.
 
 Give each Agent only the tools its work or handoff uses.
 
@@ -93,15 +93,14 @@ Give each Agent only the tools its work or handoff uses.
 - A route's condition names a status or file that a member really produces. Success, recovery, notification and the end each have their own condition. A review or escalation is a route for a condition, not a stage for every request.
 - A role finishes its work, saves the result, and sends each recipient the rules return a short message: the result's absolute path, the outcome, the next action, the files needed for that action. Then it stops: it invents no address, does not poll, and does not do the next role's work. It does not use `delegate_task` to go around a route.
 - When the user asks a role to bring in an agent or team, it does, also without a matching rule: `delegate_task` to delegate, `send_message_to` to message. It contacts nobody that neither the user nor the rules named.
-- A skill describes its own outcomes, not another team's internals.
 
 ## 7. Design Org membership and cross-member routing
 
-`org-config.json` has `members`, `handoffs`, `avatarUrl` and `defaultLaunchConfig` (`null` when not set), and no coordinator. An Agent that coordinates does so by its own work contract.
+`org-config.json` has `members`, `handoffs`, `avatarUrl` and `defaultLaunchConfig` (`null` when not set), and no coordinator.
 
 - **A shared Team:** `refType: "agent_team"`, `refScope: "shared"`, `ref` its catalog ID. It keeps its coordinator, skills and own handoffs.
-- **An org-local Agent or Team:** `refScope: "org_local"`, with the `ref` form the repository uses. A Team still has its `team-config.json`.
-- **Org `handoffs`** hold only routes between members, to direct Agents or members inside a Team, such as `/engineering_org/platform_engineering_manager`. Check the whole address. A Team's own routes stay in the Team.
+- **An org-local Agent or Team:** `refScope: "org_local"`, with the `ref` form the repository uses.
+- **Org `handoffs`** hold only routes between members, to direct Agents or members inside a Team, such as `/engineering_org/platform_engineering_manager`.
 
 **Delegated copies** (seen in AutoByteus, 2026-10-19): delegating starts an independent copy. A copy of a Team or Agent of the Org carries the Org's rules for its address. A message to an address reaches only the standing instance; a copy is reached only by its run ID, so a reply addressed to a Team does not reach the copy that asked. A copy has one Task at a time.
 
@@ -126,6 +125,5 @@ Ask whether you would draw these files the same way if you started fresh. Split 
 1. Start from the readers and what each needs when.
 2. Map every old file, section and name to its new home. Repeats go; no check goes.
 3. Keep each requirement as strong as it was, and update every link.
-4. See in a live run that the agents still behave as before.
 
-Remove what the change replaces. Keep an old path only for a user of it you can name, and say until when.
+Keep an old path only for a user of it you can name, and say until when.

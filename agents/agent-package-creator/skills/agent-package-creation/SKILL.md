@@ -5,8 +5,6 @@ description: Create or update standalone skills, Agents, Agent Teams, and Agent 
 
 # Agent Package Creation
 
-`agent-package-quality-check` decides what to change. This skill makes the change, checks it and publishes it.
-
 1. Run `agent-package-quality-check`, then hand off as `Analysis Ready` and wait. After `Analysis Not Passed` redo what the review names and hand off again. After `Analysis Passed` go on; a review for the user ends there: [hand off its analysis](#5-hand-off).
 2. [Make the planned edits](#1-make-the-planned-edits) and [check them](#2-check-the-files), then hand off as `Text Ready` and wait. After `Text Not Passed` fix each `Wording` finding and hand off again; a `Logic` finding starts a new round at 1.
 3. After `Text Passed`, [evaluate](#3-evaluate).
@@ -16,7 +14,7 @@ The message to the reviewer holds the outcome, the paths and the user's words. L
 
 When no rule matches `Analysis Ready` or `Text Ready`, you work without a reviewer: go on yourself, and say in the result that nobody reviewed it.
 
-When a check fails, a run shows a problem, or you or the user have a new idea, go back to 1 for a new round. Never edit straight from the failure. When you think a finding is wrong, answer with your reason; a finding you still dispute after two rounds goes to the user.
+When a check fails, a run shows a problem, or you or the user have a new idea, go back to 1 for a new round, unless the fix changes no meaning (a broken link). When you think a finding is wrong, answer with your reason; a finding you still dispute after two rounds goes to the user.
 
 When the request creates something that already exists, update it, unless the user wants a second one.
 
@@ -32,7 +30,7 @@ A small change needs no quality check, review, evaluation or result file. It is 
 
 ## 1. Make the planned edits
 
-- **Branch:** a fresh one from the remote, in its own worktree. Name the analysis for the commit check: `git config branch.<branch>.packageAnalysis <absolute path>`, or `small` for a small change.
+- **Branch:** a fresh one from the remote, in its own worktree. Name the analysis for the commit check: `git config branch.<branch>.packageAnalysis <absolute path>`, or `small` when the whole request is a small change.
 - **Edit what the plan names,** structure changes first, in their own commit. Write by the principles you judged with. Take out what the change makes stale: old paths, names, links, members, routes.
 - **A new package:** look at a similar one in the repository for the files and config fields it uses. Give each Agent an explicit tool list.
 
@@ -48,14 +46,14 @@ A small change needs no quality check, review, evaluation or result file. It is 
 | Team and Org routes | the coordinator is a member; every address resolves; one handoff entry per pair of members (the app refuses a Team with two); every outcome a role hands off has a destination |
 | Scripts you changed | run them |
 | Nothing lost | [compare-wording.py](scripts/compare-wording.py) lists requirements that changed or disappeared: read each beside its new text. After a restructure, every old file and section has a new home or a reason to go |
-| The diff | holds only what the plan names |
+| The diff | holds only what the analysis names |
 | Text and logic | the quality check's final check |
 
 Report a check you could not run as not run.
 
 ## 3. Evaluate
 
-Evaluate the finished text in live runs, old against new, with `agent-package-evaluation`: wording that is wrong gives no error, so only a run shows it. Skip it only for a small change, or when the user says so. Evaluate the whole change once, on its final text, and again only after a round that changes what agents do.
+Evaluate the finished text in live runs, old against new, with `agent-package-evaluation`. Skip it only for a small change, or when the user says so. Evaluate the whole change once, on its final text, and again only after a round that changes what agents do.
 
 ## 4. Publish
 

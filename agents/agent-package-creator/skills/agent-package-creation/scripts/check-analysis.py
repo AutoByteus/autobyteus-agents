@@ -7,9 +7,10 @@ Tell it where the branch's analysis is, once per branch:
   git config branch.<branch>.packageAnalysis /absolute/path/agent-package-analysis.md
   git config branch.<branch>.packageAnalysis small      (a small change, as agent-package-creation defines it)
 
-When files under agents/, agent-teams/ or agent-orgs/ are staged, the analysis must name each of them (its path, its
-file name, or its folder ending in /) and must have changed since the branch's last commit to these folders. A file
-the branch has committed before must be named in the newest round: a second edit needs its own analysis. `small` is refused when package files are added, removed or renamed.
+When files under agents/, agent-teams/ or agent-orgs/ are staged, the analysis must name each of them and must have changed since the branch's last commit to these folders. A file
+the branch has committed before must be named in the newest round, or under `## Final check` when the edit changes no
+meaning. A name is the path, its last two parts or more, a folder ending in / with two parts or more, or the bare file
+name when no other file has it. `small` is refused when package files are added, removed or renamed. It cannot see a rule change marked as small.
 
 People who commit by hand are not checked: it runs only in an agent's session (CLAUDECODE, AI_AGENT, CODEX_* or
 AUTOBYTEUS_* in the environment). Commits that finish a merge or rebase are not checked either. Exits 1 with the reason when the commit has to wait.
@@ -20,7 +21,8 @@ import subprocess
 import sys
 
 FOLDERS = ('agents', 'agent-teams', 'agent-orgs')
-NEXT = 'Run agent-package-quality-check (a new round when the work has already started), then commit.'
+NEXT = ('An edit that changes no meaning (a typo, a broken link, wording) needs a line under "## Final check"; '
+        'any other edit a new round of agent-package-quality-check.')
 
 
 def git(*args):
@@ -34,16 +36,23 @@ def stop(reason):
 
 
 def newest_round(text):
-    """The last '## Round N' section, or the whole analysis when there is only the first round."""
-    starts = [m.start() for m in re.finditer(r'^## Round \d+', text, re.M)]
-    return text[starts[-1]:] if starts else text
+    """The last '## Round N' section (the whole analysis when there is only the first round) and '## Final check'."""
+    parts = re.split(r'^(?=## )', text, flags=re.M)
+    rounds = [i for i, p in enumerate(parts) if re.match(r'## Round \d+', p)]
+    if not rounds:
+        return text
+    return parts[rounds[-1]] + ''.join(p for p in parts if p.startswith('## Final check'))
 
 
 def named(path, text):
     parts = path.split('/')
-    folders = ['/'.join(parts[i:j]) + '/' for j in range(2, len(parts)) for i in range(j)]
-    return path in text or re.search(r'(?<![\w.-])' + re.escape(parts[-1]) + r'(?![\w-])', text) is not None \
-        or any(re.search(r'(?<![\w.-])' + re.escape(f) + r'(?=[`\s,;)]|$)', text) for f in folders)
+    names = ['/'.join(parts[i:]) for i in range(len(parts) - 1)]
+    same = [f for f in git('ls-files').splitlines() if f.rsplit('/', 1)[-1] == parts[-1]]
+    if len(same) < 2:
+        names.append(parts[-1])
+    names += ['/'.join(parts[i:j]) + '/' for j in range(2, len(parts)) for i in range(j - 1)]
+    return any(re.search(r'(?<![\w./-])' + re.escape(n) + (r'(?=[`\s,;)]|$)' if n.endswith('/') else r'(?![\w-])'), text)
+               for n in names)
 
 
 def own_commits():

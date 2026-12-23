@@ -1,6 +1,6 @@
 # Package Anti-Patterns
 
-Real mistakes. A new entry has one cause and its incident in one or two sentences; a mistake with a cause already here extends that entry. Numbers stay as they are, because other files cite them.
+An entry has one cause, with its incident in one or two sentences. Numbers stay as they are, because other files cite them.
 
 ## Package design
 

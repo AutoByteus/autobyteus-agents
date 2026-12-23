@@ -23,4 +23,5 @@ Both members judge by the same files in [`shared/`](shared/), each linked into t
 
 - [`package-design-principles.md`](shared/package-design-principles.md), [`package-anti-patterns.md`](shared/package-anti-patterns.md): the logic and structure of a package.
 - [`writing-anti-patterns.md`](shared/writing-anti-patterns.md), [`skill-authoring-principles.md`](shared/skill-authoring-principles.md): its text.
+- [`agent-package-analysis-template.md`](shared/agent-package-analysis-template.md): what a full analysis holds.
 - `scripts/`: `text-measures.py` lists and measures sentences, `compare-wording.py` finds lost requirements.

@@ -5,7 +5,7 @@ description: Evaluate how well a skill, Agent, Team, or Org works in real runs, 
 
 # Agent Package Evaluation
 
-Wrong wording gives no error; a run shows it. Evaluate a package on its own when someone asks how good it is, or a change with the old text against the new. [live-checks.md](references/live-checks.md) says how to operate the app.
+Evaluate a package on its own when someone asks how good it is, or a change with the old text against the new. [live-checks.md](references/live-checks.md) says how to operate the app.
 
 ## 1. Write the criteria before the first run
 
@@ -48,4 +48,4 @@ Give the user the paths of the outputs: for something people read, their reading
 
 ## 5. Record the evaluation
 
-Copy the outputs out of temporary folders and write one report from [the template](templates/evaluation-report-template.md) next to the criteria; it carries the verdict. Give the user its path, and link it from the change's result. Clean up as [live-checks.md §3](references/live-checks.md#3-observe-scan-and-clean-up) says. After a fix that changes what agents do, evaluate the final text again.
+Copy the outputs out of temporary folders and write one report from [the template](templates/evaluation-report-template.md) next to the criteria; it carries the verdict. Give the user its path, and link it from the change's result. Clean up as [live-checks.md §3](references/live-checks.md#3-observe-scan-and-clean-up) says.

@@ -1,16 +1,15 @@
 ---
 name: agent-package-quality-check
-description: Analyze a skill, Agent, Agent Team or Agent Org before anything in it changes - read it whole, map it, judge its logic and every sentence, find the cause, plan the change. Use it before every edit to a package, the first and every later one, for the final check, and to review a package without changing it.
+description: Analyze a skill, Agent, Agent Team or Agent Org before anything in it changes - read it whole, map it, judge its logic and every sentence, find the cause, plan the change. Use it before every edit that changes the meaning of a package, the first and every later one, for the final check, and to review a package without changing it.
 ---
 
 # Agent Package Quality Check
-
-You edit only what this check has planned.
 
 | When | Do |
 | --- | --- |
 | A request to create, update or review a package | Steps 1 to 7 |
 | Later in the work: a check or a run failed, you or the user have a new idea, the user corrects you | [A new round](#a-new-round), before the next edit |
+| An edit that changes no meaning, at any time: a typo, a broken link, a clearer or shorter sentence, a filler sentence cut | No round. Make it, and add a line under `Final check` when the work has an analysis. After `Text Passed`, hand it off as `Text Ready` again |
 | The planned change is written | [The final check](#the-final-check) |
 
 Write the result as you go into one `agent-package-analysis.md` in the artifact workspace, from [the template](templates/agent-package-analysis-template.md). Each step needs the one before it. When the workspace already has an analysis of this package, continue that file.
@@ -38,13 +37,7 @@ Judge the map and the files by the five levels of [principles §4](references/pa
 
 ## 4. Judge every sentence
 
-[text-measures.py](scripts/text-measures.py) `--sentences FILE` prints a file's sentences with numbers. For each sentence of each file the change touches, ask:
-
-1. **What would an agent do wrong without it?** Nothing: cut it.
-2. **Is it said somewhere else?** Keep it at its owner and cut it here.
-3. **Can it be simpler:** fewer words, plainer words, steps in order? Rewrite it.
-
-A sentence stays when it carries a condition, a boundary, a fact the agent cannot know, or a lesson from a real mistake. Record how many you read, and each one that does not stay. Measure the package's other files with the same script, and read any that stands out in the same way.
+[text-measures.py](scripts/text-measures.py) `--sentences FILE` prints a file's sentences with numbers. For each sentence of each file the change touches, ask the three questions of the [writing anti-patterns](references/writing-anti-patterns.md). Record how many you read, and each one that does not stay. Measure the package's other files with the same script, and read any that stands out in the same way.
 
 ## 5. Find the cause
 
@@ -70,18 +63,18 @@ The analysis is complete. Go on as `agent-package-creation` describes; when the 
 
 ## A new round
 
-Add `## Round N` to the analysis, before you edit:
+Add `## Round N` to the analysis, before `## Final check`, and before you edit:
 
 1. **What happened,** and which step's output was wrong: the read, the map, a judgement, the cause or the design. Go back to that step and correct its part of the analysis.
 2. **Every statement about the thing you will change,** in every file. Do they agree? Is there a way around it?
 3. **The design,** walked through the use cases it affects, as in step 6.
 4. **The edits by file,** with each new sentence judged as in step 4.
 
-The failure or the remark shows one place. The round looks for the others. Then go on as after step 7.
+The failure or the remark shows one place; the round looks for the others. Then go on as after step 7.
 
 ## The final check
 
-Do steps 3 and 4 again on the changed files, as if someone else had written them, and add the result to the analysis. What you find starts a new round. The change is ready when you find nothing.
+Do steps 3 and 4 again on the changed files, as if someone else had written them, and add the result to the analysis. A fault in the logic starts a new round. The change is ready when you find nothing.
 
 ## When this check missed something
 

@@ -1,14 +1,20 @@
 # Writing Anti-Patterns
 
-The ways a sentence fails to change what an agent does, each with a real bad example and the correct way. `text-measures.py` counts the signs per file (size, jargon, negations, hedges, rule names, "Mandatory" labels), and with run records how often agents open a file and which template sections stay empty. A count is a lead, not a verdict. Look first at text that came in bulk and that no fix has touched since. A new kind of bad text becomes a new entry.
+Ask of every sentence:
+
+1. **What would an agent do wrong without it?** Nothing: cut it. A sentence stays when it carries a condition, a boundary, a fact the agent cannot know, an action that cannot be undone, or a lesson from a real mistake.
+2. **Is it said somewhere else?** Keep it at its owner and cut it here.
+3. **Can it be simpler:** fewer words, plainer words, steps in order? Rewrite it.
+
+`text-measures.py` counts the signs per file (size, jargon, negations, hedges, rule names, "Mandatory" labels), and with run records how often agents open a file and which template sections stay empty. A count is a lead, not a verdict. Look first at text that came in bulk and that no fix has touched since.
 
 ## 1. Narrated default behaviour
 
 Telling a capable model what it does anyway.
 
-- **Spot it:** for each paragraph or step, ask what the agent would do wrong without it. Nothing → it fails.
+- **Spot it:** question 1.
 - **Bad:** "1. Identify the assigned task/reporting workspace and stable package identifier. Locate existing authoritative artifacts and history before creating files." Also: telling agents to read `AGENTS.md`, which they read anyway.
-- **Correct:** leave it out. Keep only what the model would not do by itself: a project fact, a boundary, an irreversible action, a lesson from a real mistake.
+- **Correct:** leave it out.
 
 ## 2. Circling instead of steps
 
@@ -96,7 +102,7 @@ One project's names, rules or data in a package other projects use.
 
 - **Spot it:** search for repository names, product names, absolute paths and one project's domain words.
 - **Bad:** "never equate non-`SUCCEEDED` aggregate status with global startup failure" (one product's migration rules in the general architecture process). "migrating learner state" in general design principles.
-- **Correct:** "Before designing a migration, read the project's migration conventions (its `DESIGN.md` says where)", with the detail in that project's own document. Name a platform, product, company or project only when it changes the trigger, a file format, a tool or the behaviour. When an agent followed the project's document and the result was still wrong, fix that document, not the package.
+- **Correct:** "Before designing a migration, read the project's migration conventions (its `DESIGN.md` says where)", with the detail in that project's own document. Name a platform, product, company or project only when it changes the trigger, a file format, a tool or the behaviour.
 
 ## 13. Unused text
 
