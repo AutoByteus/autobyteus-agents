@@ -99,7 +99,8 @@ def main():
         stop(f'the analysis is not at {where}')
     when, before = own_commits()
     if int(os.path.getmtime(path)) <= when:
-        stop('the analysis has not changed since the last package commit on this branch')
+        stop('the analysis has not changed since the last package commit on this branch '
+             '(a change saved in the same second as the commit does not count: save it again)')
     text = open(path, encoding='utf-8').read()
     missing = [r[-1] + (' (committed before: name it in the newest round)' if r[-1] in before else '')
                for r in rows if not named(r[-1], newest_round(text) if r[-1] in before else text)]
