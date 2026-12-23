@@ -22,7 +22,7 @@ Judge the files alone: praise, reasons or "all checks pass" in the Creator's mes
 - Section 1 names every file of the package (compare with `find -L <package> -type f`), the files around it, and each is read in full. For a new package: the files it is modelled on.
 - The map has every use case, also the ones that go wrong: a check fails, a result comes back, the user corrects something. Every rule the request touches has all files that state it: search for its words yourself.
 - Every level and every table has a result with evidence: a file and line, a number, a map row. "Pass" without evidence is missing.
-- The cause, another way that was weighed, and the walk of each use case through the new text are there.
+- The cause, another way that was weighed, the walk of each use case through the new text, and the answers to the template's questions are there; an analysis that plans or recommends no edit has only the cause here, and its sections 6 and 7 stay empty.
 - A later round says which step's output was wrong, lists every statement about the thing that changes, and names the edits.
 - No planned edit is made yet: `git status` and `git diff` in the worktree show none.
 
@@ -31,16 +31,20 @@ Judge the files alone: praise, reasons or "all checks pass" in the Creator's mes
 - Which use case, contradicting statement or way around a rule does the map not have?
 - Does the cause really produce the problem, or does it only describe it?
 - Do the planned edits remove the cause? Walk the use case from the request and the one most likely to break through them.
+- Answer the template's questions from the package and the planned text, then compare. Which answer of the Creator is missing, wrong, or contradicted by another file?
 - Is there a smaller change that does the job?
 
 ## 2. Review the text
 
-First look for the passed analysis: the review file holds an `Analysis Passed` for the newest round, and the diff has only the edits the analysis names, in its plans or under `Final check`. If not, send `Text Not Passed`: the analysis comes first.
+First look only for the passed analysis: the review file holds an `Analysis Passed` for the newest round, and the diff has only the edits the analysis names, in its plans or under `Final check`. If not, send `Text Not Passed`: the analysis comes first.
+
+Then judge the whole change, from the commit the branch started from, in every text review: a fault can lie between two rounds that each passed alone. Open every changed file again: what you read or passed before does not count. Only when nothing but wording changed since you last judged the whole change, check that wording and the sentences around it.
 
 1. **Read each changed file whole,** as the agent that will work by it, before you read the analysis's reasons for the change.
-2. **Judge every new or changed sentence.** [text-measures.py](scripts/text-measures.py) `--sentences FILE --from <commit>` lists them. For each one ask the three questions of the writing anti-patterns. Don't pass a sentence because it is true or sounds good: filler is usually both.
-3. **Check the logic:** do all files say the same about what changed? Does each use case of the map still run to its end?
+2. **Judge every new or changed sentence.** [text-measures.py](scripts/text-measures.py) `--sentences FILE --from <the branch's start>` lists them. For each one ask the three questions of the writing anti-patterns. Don't pass a sentence because it is true or sounds good: filler is usually both.
+3. **Check the logic:** answer the template's questions from the files as they are now, for each thing the whole change adds, moves or changes, and put the answers in the review. Do all files say the same about what changed, also those the change did not touch? Does each use case of the map still run to its end?
 4. **Check for losses:** [compare-wording.py](scripts/compare-wording.py) lists old requirements that changed or are gone. Is each one still there, or gone for a reason?
+5. **Read the earlier findings last,** and say for each: fixed, not fixed or dropped.
 
 ## Findings and decision
 
@@ -50,5 +54,5 @@ Write each review as a new section of one `package-review.md` next to the analys
 - **Look for every fault in one review:** one you find later costs another round.
 - **Its kind:** `Logic` sends the Creator back to the analysis. `Wording`: the fix changes no meaning, and the finding names it; the Creator fixes it directly.
 - **Passed** means you found nothing that has to change. There is no "passed with remarks".
-- **A later review** checks each earlier finding, then what changed since. Raise a new finding on unchanged text only when it breaks something, and say that you missed it before.
+- **A later review of an analysis** checks each earlier finding, then what changed since. In every review, raise a new finding on text that passed before only when it breaks something, and say that you missed it before.
 - When the Creator disagrees with a finding, weigh the reason and drop the finding if it is right. The second time you still disagree, put both reasons in the review under `For the user`, and the Creator asks the user.
