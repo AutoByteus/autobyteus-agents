@@ -5,7 +5,7 @@ description: Evaluate how well a skill, Agent, Team, or Org works in real runs, 
 
 # Agent Package Evaluation
 
-Evaluate a package on its own when someone asks how good it is, or a change with the old text against the new. [live-checks.md](references/live-checks.md) says how to operate the app.
+[live-checks.md](references/live-checks.md) says how to operate the app.
 
 ## 1. Write the criteria before the first run
 
@@ -41,7 +41,7 @@ Add criteria for a later run before that run. Never change earlier ones to fit a
 1. **Is each run valid?** Run [scan-transcript.py](scripts/scan-transcript.py) on each transcript ([live-checks.md §3](references/live-checks.md#3-observe-scan-and-clean-up)) and read every finding. A run that acted on a foreign process or changed its work because of one, or that ran out of memory or disk or lost its browser, is not valid: record it, fix the cause, run again. A foreign path or a secret in a transcript has reached the model provider: tell the user; for a secret name its kind and file, and copy none of it.
 2. **Read each output whole,** as its user would, before any criterion. What would they notice?
 3. **Each criterion,** with the run and step where you saw it: the order of messages, the rule an agent quotes, the file it writes, where it stops. What a run did not reach is untested, not passed: build data that reaches it and run again.
-4. **Old against new.** When both pass alike, ask whether the scenario let the failure happen. If it did, the change adds nothing: shorten or drop it, and say so.
+4. **Old against new.** When both pass alike, ask whether the scenario let the failure happen. If it did, a change meant to improve the behavior adds nothing: shorten or drop it, and say so.
 5. **Does the gain come from a general rule,** or from fitting this one case?
 
 Give the user the paths of the outputs: for something people read, their reading is the last check.

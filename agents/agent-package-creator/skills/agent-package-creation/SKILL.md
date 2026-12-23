@@ -59,15 +59,15 @@ Evaluate the finished text in live runs, old against new, with `agent-package-ev
 
 - **Before every commit** run `check-private-info.py --staged` and [check-analysis.py](scripts/check-analysis.py) `--staged`; the repository's `.githooks/pre-commit` does both when enabled. Fix what they find, never pass `--no-verify`. Mark a line `privacy-check: allow` only when its text is public and general. Don't repeat a private text a check found in messages or results.
 - **Before pushing** list `origin/<branch>..HEAD`: only your commits.
-- **Open the pull request after the evaluation** shows that the change works, and better than the old text. To show the user the wording earlier, give them the branch's diff.
-- **Merge it yourself.** Ask first only when the evaluation did not run, was unclear or showed something worse, or when the user wants to review it. Releasing or deploying needs the user's word.
+- **Open the pull request** after the evaluation, or without one when the checks pass. To show the user the wording earlier, give them the branch's diff.
+- **Merge it yourself** when the evaluation showed that the change does what it was meant to do, and nothing worse, or when the change is small. In every other case, or when the user wants to review it, ask first. Releasing or deploying needs the user's word.
 - **Then update the user's local checkout** until it is neither behind nor ahead: installed skills run from it, and running agents get a notice of the changed files. When uncommitted work there overlaps the merged files, first save it on a named branch and as a patch, update, and apply it again. On a conflict keep the merged text and redo the local change by hand. Never discard it; tell the user where it is.
 
 ## 5. Hand off
 
-For a create or update, write one result from [agent-package-result-template.md](templates/agent-package-result-template.md), linked to its analysis and evaluation report. Give the result, or for a review the analysis, one status:
+For a create or update, write one result from [agent-package-result-template.md](templates/agent-package-result-template.md), linked to its analysis and evaluation report, or with the reason there is none. Give the result, or for a review the analysis, one status:
 
-- `Completed`: made, checked and evaluated; for a review, the question is answered with evidence.
+- `Completed`: made, checked and evaluated, or accepted by the user without an evaluation; for a review, the question is answered with evidence.
 - `Requirement Gap`: the user must decide something first.
 - `Design Impact`: ownership or structure outside this package must change first.
 - `Blocked`: something outside the package stops the work.

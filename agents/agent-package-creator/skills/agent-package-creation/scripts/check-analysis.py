@@ -7,10 +7,12 @@ Tell it where the branch's analysis is, once per branch:
   git config branch.<branch>.packageAnalysis /absolute/path/agent-package-analysis.md
   git config branch.<branch>.packageAnalysis small      (a small change, as agent-package-creation defines it)
 
-When files under agents/, agent-teams/ or agent-orgs/ are staged, the analysis must name each of them and must have changed since the branch's last commit to these folders. A file
-the branch has committed before must be named in the newest round, or under `## Final check` when the edit changes no
-meaning. A name is the path, its last two parts or more, a folder ending in / with two parts or more, or the bare file
-name when no other file has it. `small` is refused when package files are added, removed or renamed. It cannot see a rule change marked as small.
+When files under agents/, agent-teams/ or agent-orgs/ are staged, the analysis must name each of them and must have
+changed since the branch's last commit to these folders. A file the branch has committed before must be named in the
+newest round, or under `## Final check` when the edit changes no meaning or is a further step of the plan. A name is
+the path, its last two parts or more, a folder ending in / with two parts or more, or the bare file name when no other
+file has it. `small` is refused when package files are added, removed or renamed. It cannot see a rule change marked as
+small.
 
 People who commit by hand are not checked: it runs only in an agent's session (CLAUDECODE, AI_AGENT, CODEX_* or
 AUTOBYTEUS_* in the environment). Commits that finish a merge or rebase are not checked either. Exits 1 with the reason when the commit has to wait.
@@ -21,8 +23,9 @@ import subprocess
 import sys
 
 FOLDERS = ('agents', 'agent-teams', 'agent-orgs')
-NEXT = ('An edit that changes no meaning (a typo, a broken link, wording) needs a line under "## Final check"; '
-        'any other edit a new round of agent-package-quality-check.')
+NEXT = ('Under "## Final check" goes a line for an edit that changes no meaning (a typo, a broken link, wording), or for a '
+        'further step of the plan, with what the last commit\'s checks showed. Any other edit needs a new round of '
+        'agent-package-quality-check.')
 
 
 def git(*args):

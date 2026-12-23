@@ -3,7 +3,7 @@
 - Status: `Completed` / `Requirement Gap` / `Design Impact` / `Blocked`
 - Kind of work: `create` / `update`; package: `<kind and path>`
 - Request: `<the user's request or the calling Task>`
-- Analysis: `<absolute path>`; review: `<absolute path, or "nobody reviewed it">`; evaluation report: `<absolute path>`; pull request: `<URL, merge commit>`
+- Analysis: `<absolute path>`; review: `<absolute path, or "nobody reviewed it">`; evaluation report: `<absolute path, or why there is none>`; pull request: `<URL, merge commit>`
 
 ## Summary
 
