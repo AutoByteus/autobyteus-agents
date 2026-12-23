@@ -1,10 +1,12 @@
 # Writing Anti-Patterns
 
-Ask of every sentence:
+Write as you would tell a colleague who knows the craft: what to do first, what next, and what he cannot know.
+
+Ask of every sentence, also in `agent.md`, descriptions and templates:
 
 1. **What would an agent do wrong without it?** Nothing: cut it. A sentence stays when it carries a condition, a boundary, a fact the agent cannot know, an action that cannot be undone, or a lesson from a real mistake.
 2. **Is it said somewhere else?** Keep it at its owner and cut it here.
-3. **Can it be simpler:** fewer words, plainer words, steps in order? Rewrite it.
+3. **Can it be simpler:** fewer words, plainer words, steps in order? Write the simpler sentence down. When the agent would do the same with it, take it.
 
 `text-measures.py` counts the signs per file (size, jargon, negations, hedges, rule names, "Mandatory" labels), and with run records how often agents open a file and which template sections stay empty. A count is a lead, not a verdict. Look first at text that came in bulk and that no fix has touched since.
 
@@ -45,8 +47,8 @@ A qualifier that leaves the agent to guess when the rule applies.
 Abstract words and chains of nouns instead of who does what.
 
 - **Spot it:** the jargon count ("canonical", "authoritative", "material", "posture", "applicable", "durable"…), compared with the package's own plain files; slash compounds (`word/word`); sentences that pile up nouns ending in -ity, -ance, -ence or -tion.
-- **Bad:** "You own intake and task bootstrap, current-behavior investigation, supported product/system scenarios, scope, desired and preserved behavior, acceptance criteria, requirements readiness and approval capture…". "Unverified currency." Calling a progress log a "ledger".
-- **Correct:** "Set up the ticket." "Possibly outdated." "Progress log."
+- **Bad:** "You own intake and task bootstrap, current-behavior investigation, supported product/system scenarios, scope, desired and preserved behavior, acceptance criteria, requirements readiness and approval capture…". "Unverified currency." Calling a progress log a "ledger". "Follow the bundled `agent-package-creation` skill as the authoritative workflow."
+- **Correct:** "Set up the ticket." "Possibly outdated." "Progress log." "Follow `agent-package-creation`."
 
 ## 6. Invented rule names
 
@@ -68,9 +70,9 @@ Lists of near-synonyms or every possible case, where one word or the two that ma
 
 The same rule or content in more than one place: two files, two sections, or twice in one bullet. A rule or record with several owners is a design fault ([anti-pattern 4](package-anti-patterns.md#4-one-rule-fact-or-kind-of-record-in-several-places)); this entry also catches wording that repeats what its owner already says.
 
-- **Spot it:** search the package for a distinctive phrase of each rule; count the places.
-- **Bad:** "API, interface, query, and command shape should be derived from the ownership… / Interfaces, APIs, queries, commands, and reused service methods must follow ownership…" (two bullets, one rule). A skill's handoff payload list that restates the shared `handoff.md`.
-- **Correct:** the rule once, at its owner; elsewhere a pointer: "Hand off as `handoff.md` describes."
+- **Spot it:** search the package for a distinctive phrase of each rule; count the places. For each tool the text names, read the tool's own description, in your tool list or the app's source: the agent sees it with every call. Without the description, keep the line.
+- **Bad:** "API, interface, query, and command shape should be derived from the ownership… / Interfaces, APIs, queries, commands, and reused service methods must follow ownership…" (two bullets, one rule). A skill's handoff payload list that restates the shared `handoff.md`. "`run_in_computer` takes `timeoutSeconds` from 1 to 600, by default 60": the parameter says that itself.
+- **Correct:** the rule once, at its owner; elsewhere a pointer: "Hand off as `handoff.md` describes." For a tool, only when and what for: "Set a longer timeout for a build."
 
 ## 9. Text about the file
 
@@ -111,3 +113,11 @@ Files or sections agents rarely open and outputs never use.
 - **Spot it:** `text-measures.py --traces` (runs that opened each file); a search of real outputs for citations of its parts.
 - **Bad:** a 69 KB examples file opened in 24 of 130 designer runs, its tutorial examples cited once in 60 days.
 - **Correct:** what is read and used. Cut the rest, unless it guards a rare but serious case the analysis names.
+
+## 14. Explaining a clear rule
+
+A reason nobody needs, or examples of a word that is plain.
+
+- **Spot it:** what stands after "because", "since", "so that", "this keeps", "such as", "for example", or in brackets. Take it out and read the rule again.
+- **Bad:** "Use one canonical shared file plus symlinks so updates stay synchronized." "Use a Markdown link instead of a bare path. This keeps skills easy to navigate."
+- **Correct:** "Keep one shared file, and a symbolic link to it in each skill." "Link files in Markdown." Keep a reason that helps to decide a case the rule does not name, or to follow a rule that looks wrong; keep an example that draws a boundary.

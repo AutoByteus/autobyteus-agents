@@ -9,6 +9,7 @@ description: Analyze a skill, Agent, Agent Team or Agent Org before anything in 
 | --- | --- |
 | A request to create, update or review a package | Steps 1 to 7 |
 | Later in the work: a check or a run failed, you or the user have a new idea, the user corrects you | [A new round](#a-new-round), before the next edit |
+| The request is about the words: too long, hard to read, no value | Steps 1 to 7, with [a text to make plain](#a-text-to-make-plain) |
 | An edit that changes no meaning, at any time: a typo, a broken link, a clearer or shorter sentence, a filler sentence cut | No round. Make it, and add a line under `Final check` when the work has an analysis. After `Text Passed`, hand it off as `Text Ready` again |
 | The planned change is written | [The final check](#the-final-check) |
 
@@ -60,6 +61,17 @@ Name the highest level that fails and how it produces the problem; for a review,
 List the edits by file, structure changes first. Fix everything the check found in this package now; another package gets its own Task. A decision only the user can make, one where a wrong guess would make the result unusable, is a `Requirement Gap`: ask it in one short line, after checking that their files and normal use don't answer it.
 
 The analysis is complete. Go on as `agent-package-creation` describes; when the user asked only for a review, change nothing.
+
+## A text to make plain
+
+It covers all the agents of the package read: `agent.md`, the descriptions, `team.md` or `org.md`, every `SKILL.md`, reference and template. "The skill texts" in a request means all of these. When the user names one agent of a Team, it covers that agent's own files. A file that other packages use too stays as it is unless the user names it; list the filler you see there in section 7, as a follow-up.
+
+1. In step 4, list the rules of the old text in `rules.md` next to the analysis, each with its line: everything that changes what the agent does or that it cannot know.
+2. In step 6, put the old text away and write the new one from the list, into `draft/` next to the analysis: the work as steps, in order, each rule at its step.
+3. Ask the three questions of every sentence of the draft, and again after each pass that changed something.
+4. Mark each rule in the list: where it stands now, or why it went. A rule that got weaker has not been kept.
+
+The template says what sections 4 and 7 hold then.
 
 ## A new round
 

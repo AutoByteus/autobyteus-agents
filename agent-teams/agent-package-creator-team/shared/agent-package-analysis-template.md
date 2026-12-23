@@ -43,6 +43,8 @@ At commit `<commit>`, from a listing (`find -L <package> -type f`). A file not r
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
+For a request to make a text plain, two things take the place of these tables: `rules.md`, the old text's rules, each with its line and where the new text says it or why it went; and `draft/`, the new text.
+
 Each one that does not stay, or a group with the same fault:
 
 | Writing anti-pattern | Place | Before | After |
@@ -81,7 +83,7 @@ One table for each thing the change adds, moves or changes that another role or 
 
 ## 7. Edits
 
-Structure first. For a review: recommended, not made.
+Structure first. For a review: recommended, not made. With a `draft/`: the files it replaces, each rule it changes on purpose, and each file of the package it leaves out, with the reason.
 
 - `<path from the repository's root>`: `<edit>`
 
@@ -96,4 +98,6 @@ One section like this per later round.
 
 ## Final check
 
-`<steps 3 and 4 on the changed files: what was found; nothing in the last pass>`
+`<step 3 on the changed files: what was found>`
+
+Sentences changed in this check: `<file: before → after>`; nothing in the last pass.

@@ -88,7 +88,7 @@ Give each Agent only the tools its work or handoff uses.
 
 ## 6. Design Team coordination and routing
 
-- `coordinatorMemberName` in `team-config.json` names a member. It gives that member no duties: intake, approval, forwarding and the final answer belong in its own work contract, with a summary in `team.md`.
+- `coordinatorMemberName` in `team-config.json` names a member. It gives that member no duties: intake, approval, forwarding and the final answer belong in its own work contract, with a summary in `team.md`. `agent.md` and skill don't announce it.
 - Team-local members use `refType: "agent"` and `refScope: "team_local"`. Routes use rooted addresses such as `/planner`, and every one resolves.
 - A route's condition names a status or file that a member really produces. Success, recovery, notification and the end each have their own condition. A review or escalation is a route for a condition, not a stage for every request.
 - A role finishes its work, saves the result, and sends each recipient the rules return a short message: the result's absolute path, the outcome, the next action, the files needed for that action. Then it stops: it invents no address, does not poll, and does not do the next role's work. It does not use `delegate_task` to go around a route.
