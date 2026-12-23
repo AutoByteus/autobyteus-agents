@@ -67,6 +67,18 @@ Other files, measured only: `<numbers from text-measures.py, and any file that s
 | --- | --- |
 | 1 to 5 | |
 
+One table for each thing the change adds, moves or changes that another role or a later step acts on (a rule, a record, a status, a message); things with the same life share one. Quote the sentence that answers, from a file or from the plan, or say why the question does not apply. When nothing changes, leave the table out.
+
+| `<the thing>` | Answer |
+| --- | --- |
+| Every way it comes in; who changes it and who removes it? | |
+| Each role that sends it or gets it, and each role whose case, finding or work it decides about: what does it do next? | |
+| It fails, is refused or is taken back after work was done: what happens to that work? | |
+| Which cases does it not fit, and what happens to them? | |
+| Followed to the letter: what that is right, or has really happened, whoever or whatever shows it, does it stop? What that is wrong does it let through? | |
+| Which other limit decides the same, for any role, also in the same file? Quote each one, also those that seem to agree, and take the cases of the walk through both: which case do they decide differently? | |
+| Where is it written down: once? | |
+
 ## 7. Edits
 
 Structure first. For a review: recommended, not made.
@@ -79,7 +91,7 @@ One section like this per later round.
 
 - **Which step's output was wrong:** `<and what is corrected above>`
 - **Statements about what changes:** `<file: what it says; do they agree; a way around it?>`
-- **Design:** `<the change, and the use cases it was walked through>`
+- **Design:** `<the change, the use cases it was walked through, and the questions of section 6 for what it adds, moves or changes>`
 - **Edits:** `<path>`: `<before → after, or the edit>`
 
 ## Final check

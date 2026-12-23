@@ -10,7 +10,7 @@ description: Create or update standalone skills, Agents, Agent Teams, and Agent 
 3. After `Text Passed`, [evaluate](#3-evaluate).
 4. [Publish](#4-publish) and [hand off](#5-hand-off).
 
-The message to the reviewer holds the outcome, the paths and the user's words. Leave out what you think of your own work: the reviewer has to judge it fresh.
+The message to the reviewer holds the outcome, the paths, what the handoff rule asks for, and the user's words. Leave out what you think of your own work: the reviewer has to judge it fresh.
 
 When no rule matches `Analysis Ready` or `Text Ready`, you work without a reviewer: go on yourself, and say in the result that nobody reviewed it.
 

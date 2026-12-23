@@ -15,7 +15,7 @@ category: agent-package-creation
 4. The reviewer judges the changed text: does the logic hold, and is every sentence worth its place? If not, it goes back.
 5. The Creator evaluates the change in live runs, publishes it and reports to the user.
 
-A failed test, a new idea or a correction later in the work starts again at 1, for that part. A small change, as `agent-package-creation` defines it, needs no review. A finding the two still disagree on after two rounds goes to the user.
+A failed test, a new idea or a correction later in the work starts again at 1, for that part; the reviewer then judges the whole changed text again. A small change, as `agent-package-creation` defines it, needs no review. A finding the two still disagree on after two rounds goes to the user.
 
 ## Shared files
 

@@ -52,8 +52,8 @@ Name the highest level that fails and how it produces the problem; for a review,
 - Fix the highest failing level first. When the structure no longer fits, change it first ([principles §8](references/package-design-principles.md#8-update-and-restructure-safely)). When everything passes, make the smallest change that does the job, and take out the sentences it replaces.
 - Compare with at least one other way, the request's own proposal among them.
 - **Walk every use case of the map through the new text,** step by step.
-- **Follow each thing the change adds or moves** (a record, a status, a test case, a message) through its life: who creates it, who changes it, what happens when it fails or comes back, who removes it. Every file that speaks of it must say the same.
-- **A rule that joins a set others apply** (design principles, a review standard) states good general practice of the field, not this case. When the set already says it, add nothing: record the case as an example, or in the project's own documents. Otherwise read the whole set again: the new rule contradicts none and repeats none, exceptions and examples included. Ask where following it to the letter would do harm.
+- **Answer the template's questions for each thing the change adds, moves or changes.** Where no sentence answers, or two places disagree, change the design.
+- **A rule that joins a set others apply** (design principles, a review standard) states good general practice of the field, not this case. When the set already says it, add nothing: record the case as an example, or in the project's own documents. Otherwise read the whole set again: the new rule contradicts none and repeats none, exceptions and examples included.
 
 ## 7. Plan the edits
 
@@ -67,7 +67,7 @@ Add `## Round N` to the analysis, before `## Final check`, and before you edit:
 
 1. **What happened,** and which step's output was wrong: the read, the map, a judgement, the cause or the design. Go back to that step and correct its part of the analysis.
 2. **Every statement about the thing you will change,** in every file. Do they agree? Is there a way around it?
-3. **The design,** walked through the use cases it affects, as in step 6.
+3. **The design,** walked through the use cases it affects, with the questions answered for what it changes, as in step 6.
 4. **The edits by file,** with each new sentence judged as in step 4.
 
 The failure or the remark shows one place; the round looks for the others. Then go on as after step 7.
