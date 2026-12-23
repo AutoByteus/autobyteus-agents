@@ -8,9 +8,9 @@
       "refScope": "shared"
     },
     {
-      "memberName": "agent_package_creator",
-      "ref": "agent-package-creator",
-      "refType": "agent",
+      "memberName": "agent_package_creator_team",
+      "ref": "agent-package-creator-team",
+      "refType": "agent_team",
       "refScope": "shared"
     },
     {
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "from": "/agent_package_creator",
+      "from": "/agent_package_creator_team/agent_package_creator",
       "to": "/project_task_manager",
       "rules": [
         "When a package result (create, update, or analyze) for a Task the Project Task Manager delegated is complete or blocked. Include the result or analysis path, the pull request link, one line per change, the merge and local-checkout state, and follow-ups."

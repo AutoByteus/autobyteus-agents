@@ -12,6 +12,9 @@ outside the public repository (--terms FILE, $PRIVATE_TERMS_FILE, `git config pr
 ~/.config/agent-packages/private-terms.txt).
 
 Prints FILE:LINE: KIND for each finding, never the matched text, and exits 1 when there is one.
+To audit a repository's history, run it over every blob reachable from the remote's branches, tags and
+pull-request refs, written out to a folder.
+
 A line that contains `privacy-check: allow` is skipped; use it only for text that is public and general.
 """
 import os

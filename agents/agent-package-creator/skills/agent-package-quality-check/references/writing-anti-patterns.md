@@ -1,0 +1,1 @@
+../../../../../agent-teams/agent-package-creator-team/shared/writing-anti-patterns.md

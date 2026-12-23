@@ -1,6 +1,6 @@
 ---
 name: AutoByteus Org
-description: How AutoByteus is run. The user works with the Project Task Manager, which plans the work as Project Tasks and delegates each to the Software Engineering Team, the Product Team, the Marketing Team, or the Agent Package Creator, and tracks it to completion.
+description: How AutoByteus is run. The user works with the Project Task Manager, which plans the work as Project Tasks and delegates each to the Software Engineering Team, the Product Team, the Marketing Team, or the Agent Package Creator Team, and tracks it to completion.
 category: product-and-software
 ---
 
@@ -17,7 +17,7 @@ the Project Task Manager.
 | `software_engineering_team` | Product code and tests: requirements, design, implementation, review, validation, delivery. |
 | `product_team` | Product experience and UI/UX design in runnable UI references. |
 | `marketing_team` | Channel-native marketing content and its publication. |
-| `agent_package_creator` (Agent Package Creator) | The agent packages: skills, agents, Teams, and this Org, including the Project Task Manager's own package. |
+| `agent_package_creator_team` | The agent packages: skills, agents, Teams, and this Org, including the Project Task Manager's own package. |
 
 All five are shared definitions in this repository; the Org mounts them and does
 not copy or change them. Account-specific marketing data lives in the workspace
@@ -32,7 +32,7 @@ the Marketing Team runs in.
    - design → `product_team`;
    - marketing → `marketing_team`;
    - agent packages, including a problem in how any member works →
-     `agent_package_creator`.
+     `agent_package_creator_team`.
 3. **Results come back to the Project Task Manager.** The Org's handoff rules
    route each delegated result to `/project_task_manager`: a verified delivery
    from the Solution Designer, a design result, a finished marketing Task, a
@@ -49,11 +49,9 @@ the Marketing Team runs in.
    Problems they find outside their Task (what is wrong, where, the evidence,
    why it is outside the Task, a suggested Task) go to the Project Task
    Manager, which records them as Tasks.
-6. **The Agent Package Creator maintains the members' packages** (skills,
+6. **The Agent Package Creator Team maintains the members' packages** (skills,
    handoff rules, templates) when the Project Task Manager delegates a package
-   Task. It is not part of the other members' delivery flow. It opens a pull
-   request; the user merges it, and the Creator then updates the user's local
-   checkout, keeping uncommitted edits.
+   Task. It is not part of the other members' delivery flow.
 
 ## What the Org owns
 

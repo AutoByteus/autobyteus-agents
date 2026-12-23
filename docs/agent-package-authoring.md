@@ -2,11 +2,12 @@
 
 Practical file formats, packaging conventions, and authoring checks for this
 repository. For ownership and topology decisions, start with
-[Agent Package Design Principles](../agents/agent-package-creator/skills/agent-package-creation/references/package-design-principles.md).
+[Agent Package Design Principles](../agent-teams/agent-package-creator-team/shared/package-design-principles.md).
 For standalone or bundled skills, use the Creator's
-[Skill Authoring Principles](../agents/agent-package-creator/skills/agent-package-creation/references/skill-authoring-principles.md).
-The [Agent Package Creation skill](../agents/agent-package-creator/skills/agent-package-creation/SKILL.md)
-owns the create, analyze, and update procedure; this guide explains how to express a package
+[Skill Authoring Principles](../agent-teams/agent-package-creator-team/shared/skill-authoring-principles.md).
+The Creator's [quality check](../agents/agent-package-creator/skills/agent-package-quality-check/SKILL.md)
+and [creation](../agents/agent-package-creator/skills/agent-package-creation/SKILL.md) skills
+own the procedure; this guide explains how to express a package
 in repository files, not how a specialist performs its domain work.
 
 ## Contents
@@ -199,7 +200,7 @@ implementation details.
 For Creator-produced package results, the Creator's
 [result template](../agents/agent-package-creator/skills/agent-package-creation/templates/agent-package-result-template.md)
 owns the result's fields, and its skill's step 5 the classification; routing follows
-[principles §6](../agents/agent-package-creator/skills/agent-package-creation/references/package-design-principles.md#6-design-team-coordination-and-routing). Other specialists' skills own
+[principles §6](../agent-teams/agent-package-creator-team/shared/package-design-principles.md#6-design-team-coordination-and-routing). Other specialists' skills own
 their own result fields. This guide covers the shared packaging convention.
 
 Treat communication as email with attachments: `send_message_to` carries a

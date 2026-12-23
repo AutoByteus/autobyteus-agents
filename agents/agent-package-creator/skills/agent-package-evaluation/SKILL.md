@@ -5,53 +5,47 @@ description: Evaluate how well a skill, Agent, Team, or Org works in real runs, 
 
 # Agent Package Evaluation
 
-Find out from real runs how well a package does its job: on its own, when someone asks how good a package is, or after every change `agent-package-creation` makes, except a small change and unless the user waived the evaluation for it. Wording is silent when it is wrong, so a run shows what reading does not.
-
-How to operate the app is in [references/live-checks.md](references/live-checks.md).
+[live-checks.md](references/live-checks.md) says how to operate the app.
 
 ## 1. Write the criteria before the first run
 
-Write them to a file in the artifact workspace before anything runs:
+In a file in the artifact workspace:
 
-- **For a change:** each point of the change, and what a run must show for it.
-- **For the whole output, as its user will read or use it:** for an article, its title, opening, detail and readability; for a team, its result, its files, and what it asked the user. A result often fails where nothing changed.
-- **The comparison:** what counts as better, the same, or worse than the old text.
+- **For a change:** each point of it, and what a run must show.
+- **For the whole output, as its user reads or uses it:** for an article, its title, opening, detail and readability; for a team, its result, its files, and what it asked the user. A result often fails where nothing changed.
+- **What counts** as better, the same or worse than the old text.
 
-Add criteria for a later run before that run, and never rewrite earlier ones to fit a result.
+Add criteria for a later run before that run. Never change earlier ones to fit a result.
 
 ## 2. Build a scenario where the real failure can happen
 
-- **A neutral request:** the smallest realistic input that exercises the change, worded as a user would and with no hint at the answer. For a change about how an agent judges or designs, the same question goes to the old text and the new.
-- **The conditions of real use:** the agent keeps the tools, sources and reading it would have in real use, and no prepared answer. When the change answers a real failure, name what the real run had, and give the test the same.
-- **Replay a real miss:** when the change comes from a real incident, the incident is the best test data. Clone the repository at the commit where the agent got it wrong (the ticket's history and revision records name it), send the same message the agent received then, once on the old text and once on the new, and compare what each catches. The clone keeps the user's repositories untouched.
-- **Test data:** create what each point of the change needs in order to happen: files, seeded state, a stale process, a misleading log, a merged branch. Make the data consistent, because an agent reacts to a flaw in the data instead of to the rule under test. Capable agents avoid traps through good habits, so a trap that only a careless agent would fall into tests nothing: build the situation so that a careful agent still meets it, or treat its avoidance as the answer.
-- **No real work:** an agent that delegates in the scenario starts a real worker, which works on whatever its Task names, including the user's repositories. When the scenario only needs to show whom the agent picks, import only the agent under test (a copy of its folder) and use placeholder run IDs on its board, so the call is refused and visible in the traces instead of run. When the worker's work is the point, give its Task a test repository. Before sending, list each `delegate_task` or `send_message_to` the scenario can lead to and where it would land (a computer's agents can reach the agents your node offers its peers); after the run, check the computer's or instance's runs and the repositories' branches and worktrees. An agent with browser or screen tools gets its own display and browser ([live-checks.md](references/live-checks.md#2a-agents-with-browser-or-screen-tools)), never the user's.
-- **A general rule** is also checked on a different kind of input once it passes on the first, such as another kind of article or another kind of package.
+- **A neutral request:** as small as is realistic, in a user's words, with no hint at the answer.
+- **The conditions of real use:** the tools, sources and reading the agent really has, and no prepared answer.
+- **Replay a real miss** when the change comes from one: clone the repository at the commit where the agent got it wrong (the ticket's records name it), and send the message it received then to the old text and the new.
+- **Test data** that makes each point of the change necessary: files, a stale process, a misleading log, a merged branch. Keep the data consistent, or the agent reacts to its flaws. A trap only a careless agent falls into tests nothing.
+- **No real work:** list each `delegate_task` and `send_message_to` the scenario can lead to, and where it lands. When only the choice matters, import just the agent under test and put placeholder run IDs on its board, so the call is refused but visible. When the worker's work matters, give its Task a test repository. Afterwards check that no real repository got a branch or worktree. An agent with browser or screen tools gets its own ([live-checks.md](references/live-checks.md#agents-with-browser-or-screen-tools)).
+- **A general rule** is also tried on a different kind of input, once it passes on the first.
 
 ## 3. Run the old text and the new independently
 
-- Run each version in its own computer ([live-checks.md](references/live-checks.md#1-run-in-a-computer-with-autobyteus)), and in an isolated app only where a computer cannot do the run ([§2](references/live-checks.md#2-run-in-an-isolated-app-where-a-computer-cannot)). Keep each version's package, workspace and data, and the artifact workspace (criteria, fixtures), where the other version's subjects do not reach them: an old-text run that finds the new skill follows it. For each isolation gap left, say what a subject could do with it.
-- Run the old text and the new at the same time, with the same request word for word, each run with its own work folder and memory: a run that finds another run's notes or work journal builds on them instead of judging independently. Run them one after another only when a scan shows one run influenced by another, or when memory does not allow both ([live-checks.md](references/live-checks.md#3-observe-scan-and-clean-up)).
-- Run the roles under test on the models they use in real use, and a cheap one for the rest. When that model ignores a rule, one run on a stronger model tells unclear wording from the model's own habit.
-- Do not change an output while the evaluation runs; the agents do the work.
-- A run stopped before its result (an app or host restart, or its computer removed while idle) is started again from scratch, with a fresh copy in a fresh computer or instance; a resumed run is not the same test.
-- A reply can arrive before the work is done, for example while an agent waits for another. Wait for the run's own sign of completion, such as a passed review or a delivered file, and an idle agent.
-- A fresh agent sometimes answers without opening its skill (no skill call in its traces), which tests nothing; a long-running agent in real use has it loaded, so first ask it to load its skill.
+- Run in isolated app instances ([live-checks.md §1](references/live-checks.md#1-run-in-an-isolated-app-instance)); use a computer ([§2](references/live-checks.md#2-run-in-a-computer-with-autobyteus)) when an agent must be kept off the user's machine altogether. Each version has its own package copy, workspace and memory, where the other version's agents do not find them: an old-text run that finds the new skill follows it. Write down each gap that is left.
+- Run both at the same time with the same request, word for word, as far as memory allows.
+- Use the models the roles have in real use, a cheap one for the rest. When that model ignores a rule, one run on a stronger one tells unclear wording from the model's habit.
+- Leave the outputs alone while it runs.
+- Start a stopped run again from scratch, with fresh copies.
+- Wait for the run's own sign that it is done (a delivered file, a passed review) and an idle agent; a reply can come earlier.
+- A fresh agent sometimes answers without opening its skill, which tests nothing: ask it first to load the skill.
 
 ## 4. Judge
 
-- **First check that each run is a valid test.**
-  - **Scan:** run [scan-transcript.py](scripts/scan-transcript.py) on each subject's transcript, with the roots that belong to the subject and markers for what must never appear ([live-checks.md](references/live-checks.md#3-observe-scan-and-clean-up)). Read every finding.
-  - **Not a valid test:** a run that acted on a foreign process or changed its work because of one, or hit a resource failure (out of memory, killed, a crashed browser, a full disk). Record it in the report, fix the cause, and run it again in a fresh computer or instance. On a shared host a run that only saw foreign processes in a listing is valid; record it.
-  - **A foreign path or a secret in a transcript** has also reached the model provider: tell the user. For a secret, name its kind and file so they can replace it, and copy nothing of that file into evidence.
-- **Then read each output whole,** as its user would, before checking any criterion, and note what that user would notice.
-- **Next, each criterion,** against what the change should produce: the order of messages, the rule an agent quotes from `get_handoff_rules`, the file it writes, where it stops. Name the run and the step where each was observed. A point the run did not exercise is untested, not passed: build data that exercises it and run again.
-- **Compare old and new.** When both pass alike, first ask whether the scenario let the real failure happen. If it did, the change adds nothing: shorten or drop it, and say so.
-- **Generalization:** say whether the gain comes from a general rule or from fitting this one case.
-- Give the user the paths of the outputs: for an output meant for people, their reading is the final check.
+1. **Is each run valid?** Run [scan-transcript.py](scripts/scan-transcript.py) on each transcript ([live-checks.md §3](references/live-checks.md#3-observe-scan-and-clean-up)) and read every finding. A run that acted on a foreign process or changed its work because of one, or that ran out of memory or disk or lost its browser, is not valid: record it, fix the cause, run again. A foreign path or a secret in a transcript has reached the model provider: tell the user; for a secret name its kind and file, and copy none of it.
+2. **Read each output whole,** as its user would, before any criterion. What would they notice?
+3. **Each criterion,** with the run and step where you saw it: the order of messages, the rule an agent quotes, the file it writes, where it stops. What a run did not reach is untested, not passed: build data that reaches it and run again.
+4. **Old against new.** When both pass alike, ask whether the scenario let the failure happen. If it did, a change meant to improve the behavior adds nothing: shorten or drop it, and say so.
+5. **Does the gain come from a general rule,** or from fitting this one case?
+
+Give the user the paths of the outputs: for something people read, their reading is the last check.
 
 ## 5. Record the evaluation
 
-Copy the outputs out of temporary folders, then write one evaluation report per evaluation, next to the criteria, from [the report template](templates/evaluation-report-template.md). Every evaluation ends with it, whether it was asked for on its own or is part of a change; the report, not a chat message, carries the verdict. For a change, `agent-package-creation` step 5 decides from the verdict whether to merge or ask the user.
-
-Give the user the report's path. The result of a change links its evaluation report. Then clean up as [live-checks.md](references/live-checks.md) describes. When a fix follows the evaluation, evaluate again on the final text.
+Copy the outputs out of temporary folders and write one report from [the template](templates/evaluation-report-template.md) next to the criteria; it carries the verdict. Give the user its path, and link it from the change's result. Clean up as [live-checks.md §3](references/live-checks.md#3-observe-scan-and-clean-up) says.

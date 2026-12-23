@@ -12,6 +12,7 @@
     "destroy_computer"
   ],
   "skillNames": [
+    "agent-package-quality-check",
     "agent-package-creation",
     "agent-package-evaluation",
     "autobyteus-computers"
