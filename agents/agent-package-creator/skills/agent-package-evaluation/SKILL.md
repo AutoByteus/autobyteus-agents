@@ -13,7 +13,7 @@ In a file in the artifact workspace:
 
 - **For a change:** each point of it, and what a run must show.
 - **For the whole output, as its user reads or uses it:** for an article, its title, opening, detail and readability; for a team, its result, its files, and what it asked the user. A result often fails where nothing changed.
-- **For a text made plain or shorter:** the agent does its real work at least as well as with the old text. Fewer words and kept rules do not show that. For a Team, that is the whole Team on one real job; a member whose work did not show there is untested, and the report names it.
+- **For a text made plain or shorter:** the agent does its real work at least as well as with the old text: the mean score is at most half a point of ten lower, and no serious fault comes from a changed sentence. Fewer words and kept rules do not show that. For a Team, that is the whole Team on one real job; a member whose work did not show there is untested, and the report names it.
 - **What counts** as better, the same or worse than the old text.
 
 Add criteria for a later run before that run. Never change earlier ones to fit a result.
@@ -44,8 +44,8 @@ Add criteria for a later run before that run. Never change earlier ones to fit a
 2. **Read each output whole,** as its user would, before any criterion. What would they notice?
 3. **Each criterion,** with the run and step where you saw it: the order of messages, the rule an agent quotes, the file it writes, where it stops. What a run did not reach is untested, not passed: build data that reaches it and run again.
 4. **Old against new.** When both pass alike, ask whether the scenario let the failure happen. If it did, a change meant to improve the behavior adds nothing: shorten or drop it, and say so.
-5. **When the question is how good the work is,** as for a text made plain, let two fresh agents score it, each alone: up to six results, old and new mixed under random letters in one folder, with the request and its sources. They are not told that a text changed. They read every result whole, give each a score with its faults quoted, and mark the serious ones; check those yourself.
-6. **When the new text is worse,** look for what the old results have and the new ones lack, and for the sentences of the old text behind it. Put them back in a copy and run that against both: the cause is found when the loss is gone.
+5. **When the question is how good the work is,** as for a text made plain, let two fresh agents score it, each alone: up to six results, old and new mixed under random letters in one folder, with the request and its sources. They are not told that a text changed. They read every result whole, give each a score from 1 to 10 with its faults quoted, and mark the serious ones; check those yourself.
+6. **When the new text is worse,** count what the old results have and the new ones lack: files, parts, entries, length. Then look for the sentence behind it: one that was cut, changed or moved away from its step, one of which only the name of a template field is left, or one that stayed and that the agent now follows more closely, because less text surrounds it. Change only that in a copy and run it against the old text: the cause is found when the loss is gone.
 7. **Does the gain come from a general rule,** or from fitting this one case?
 
 Give the user the paths of the outputs: for something people read, their reading is the last check.

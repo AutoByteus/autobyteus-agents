@@ -122,3 +122,11 @@ A reason nobody needs, or examples of a word that is plain.
 - **Spot it:** what stands after "because", "since", "so that", "this keeps", "such as", "for example", or in brackets. Take it out and read the rule again.
 - **Bad:** "Use one canonical shared file plus symlinks so updates stay synchronized." "Use a Markdown link instead of a bare path. This keeps skills easy to navigate."
 - **Correct:** "Keep one shared file, and a symbolic link to it in each skill." "Link files in Markdown." Keep a reason that helps to decide a case the rule does not name, or to follow a rule that looks wrong; keep an example that draws a boundary.
+
+## 15. A vague limit on a result
+
+"Short", "lightweight", "concise" or "minimal" about something the agent makes, without saying what it has to hold.
+
+- **Spot it:** search for these words where the text speaks of a file, a plan, a report or a message.
+- **Bad:** "Keep the test plan short." In a long text agents hardly noticed such a sentence. In the short one they followed it, and the results held too little to go on with.
+- **Correct:** what it has to hold: "The test plan names each case with its data and expected result." When you make a text plain and it does not say what the file holds, cut the word and put nothing in its place. A real limit is a number: "One page."
