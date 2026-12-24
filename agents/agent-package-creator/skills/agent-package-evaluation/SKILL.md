@@ -25,7 +25,7 @@ Add criteria for a later run before that run. Never change earlier ones to fit a
 - **Replay a real miss** when the change comes from one: clone the repository at the commit where the agent got it wrong (the ticket's records name it), and send the message it received then to the old text and the new.
 - **Test data** that makes each point of the change necessary: files, a stale process, a misleading log, a merged branch. Keep the data consistent, or the agent reacts to its flaws. A trap only a careless agent falls into tests nothing.
 - **No real work:** list each `delegate_task` and `send_message_to` the scenario can lead to, and where it lands. When only the choice matters, import just the agent under test and put placeholder run IDs on its board, so the call is refused but visible. When the worker's work matters, give its Task a test repository. Afterwards check that no real repository got a branch or worktree. An agent with browser or screen tools gets its own ([live-checks.md](references/live-checks.md#agents-with-browser-or-screen-tools)).
-- **A general rule** is also tried on a different kind of input, once it passes on the first.
+- **A general rule,** or a repair that adds something the old text did not ask for, is also tried on a different kind of input, once it passes on the first.
 
 ## 3. Run the old text and the new independently
 
