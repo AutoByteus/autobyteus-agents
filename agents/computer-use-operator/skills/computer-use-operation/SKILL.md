@@ -57,6 +57,7 @@ None of these is a run log. Record how sites and tools work. Do not record passw
 - **Tabs:** the browser is the user's own, and other tasks use it at the same time; a tab is yours, to navigate or close, only if you opened it for this task. Work in one tab where you can: open it with `open_tab` and go from page to page in it with `navigate_to`, rather than opening a tab for each page. Keep the `tab_id` of every tab you open, and note any tab or window the site opens for you, such as a link that opens a new tab or a sign-in window. `list_tabs` also shows tabs that other tasks opened, and a tab you reach with `reuse_existing` was not opened by you.
 - **Known operation:** follow its SOP. Find each recorded control on the current screen by its look and place; if it moved or changed, locate it again and continue.
 - **New operation or first visit:** explore the site. Record how each control looks and where it is, a stable page locator for the fallback (CSS, role, label, visible text, `id`, `data-*`, `aria-*`, shadow-DOM host path), page URLs, and a working step sequence.
+- **Which screen input.** The scripts below use X11 input. On Linux with Wayland (`echo "$XDG_SESSION_TYPE"` prints `wayland`) they cannot reach the windows: use your desktop tools instead, as [Linux with Wayland](#linux-with-wayland) says.
 - **Look.** [`scripts/screen_capture.py`](scripts/screen_capture.py) captures the whole screen and prints the sizes needed to click from it. Open the PNG with the tool that shows you images (`read_file`, or your runtime's own file reader). The screenshot shows what is on top, such as a dialog or another window; a native click lands there.
 - **Click what you see.** Read the target's centre in the image and click it with [`scripts/native_click.py`](scripts/native_click.py) `--at X,Y --scale S`. `S` is `screen_per_image_px` from the capture, multiplied by (`image=` width / the width you see) when your runtime shows the image smaller than the file; it may state that factor. If the target is not in the screenshot, scroll or navigate and look again rather than guessing a point.
 - **Check what changed.** After a click whose result matters, such as opening the composer, attaching a file or switching a setting, take a new screenshot and compare it with the one before: the expected change is there and nothing else changed. A routine step with an obvious result needs no extra check.
@@ -70,6 +71,16 @@ None of these is a run log. Record how sites and tools work. Do not record passw
 - **Other native helpers:**
   - [`scripts/paste_file.py`](scripts/paste_file.py) `FILE [--mime text/html]` pastes a file's exact text into the focused field. It is safe for CJK and multi-line text.
   - [`scripts/choose_file.py`](scripts/choose_file.py) `/abs/path [--confirm return|alt+o]` completes an open native file chooser and waits for it to close.
+
+### Linux with Wayland
+
+The desktop tools see and operate the user's own screen. They need the Desktop Control extension and the user's permission.
+
+- **Look, act, look.** `view_desktop` takes a picture of the whole screen: open the file at its `path`. Act with `click_on_desktop`, `drag_on_desktop`, `scroll_on_desktop`, `type_on_desktop` or `press_keys_on_desktop`, in pixels of that picture (if your runtime shows it smaller than its `width`, scale your point up by that factor). Then look again to see what changed. A point found in the page (`--rect`) is not a point on this screen: find the target in the picture.
+- **In place of the other scripts:** `type_on_desktop` pastes plain text into the focused field (`terminal: true` in a terminal); formatted pasting has no desktop tool. In a file chooser press `ctrl+l`, type the absolute path, press `enter`, and look.
+- **When a tool is refused,** tell the user its message and do what it says. After a message that the user stopped Desktop Control, do nothing on the desktop until they say they pressed Resume. Do not retry, and do not reach the desktop another way.
+- **The permission window is the user's.** Never click or type into a window of the desktop that asks to share the screen or to allow remote control.
+- **No secrets by typing.** Never type a password or another secret: ask the user to type it.
 
 ### Computer tools
 
