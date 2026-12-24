@@ -66,10 +66,10 @@ The analysis is complete. Go on as `agent-package-creation` describes; when the 
 
 It covers all the agents of the package read: `agent.md`, the descriptions, `team.md` or `org.md`, every `SKILL.md`, reference and template. "The skill texts" in a request means all of these. When the user names one agent of a Team, it covers that agent's own files and the Team's shared files it reads. In those, a rule for any member counts: read the other members' files too. It goes only when that member's own files say it as well; a section number they name stays. A file that other packages use too stays as it is unless the user names it; list the filler you see there in section 7, as a follow-up.
 
-1. In step 4, list the rules of the old text in `rules.md` next to the analysis, each with its line: everything that changes what the agent does or that it cannot know.
-2. In step 6, put the old text away and write the new one from the list, into `draft/` next to the analysis: the work as steps, in order, each rule at its step.
+1. In step 4, list the rules of the old text in `rules.md` next to the analysis, each with its line: everything that changes what the agent does or how good its result is, or that it cannot know. Keep each as wide and as strong as it is: a general rule is more than the case named with it, and a purpose, a default or a preference is not a limit.
+2. In step 6, put the old text away and write the new one from the list, into `draft/` next to the analysis: the work as steps, in order, each rule at its step, and each file the agent makes named in the step that makes it.
 3. Ask the three questions of every sentence of the draft, and again after each pass that changed something.
-4. Mark each rule in the list: where it stands now, or why it went. A rule that got weaker has not been kept.
+4. Mark each rule in the list: where it stands now, or why it went. A rule that got weaker, narrower or stricter has not been kept.
 
 Apart from what the user asks to change, the new text asks for the same as the old one. Where two old rules contradict each other, settle it and name it in section 7. A rule you find missing goes there as a follow-up, not into the text.
 

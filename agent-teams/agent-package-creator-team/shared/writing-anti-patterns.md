@@ -4,7 +4,7 @@ Write as you would tell a colleague who knows the craft: what to do first, what 
 
 Ask of every sentence, also in `agent.md`, descriptions and templates:
 
-1. **What would an agent do wrong without it?** Nothing: cut it. A sentence stays when it carries a condition, a boundary, a fact the agent cannot know, an action that cannot be undone, or a lesson from a real mistake.
+1. **What would an agent do wrong, or less well, without it?** Nothing: cut it. A sentence stays when it carries a condition, a boundary, a fact the agent cannot know, an action that cannot be undone, a lesson from a real mistake, or what a result is for and what makes it good.
 2. **Is it said somewhere else?** Keep it at its owner and cut it here.
 3. **Can it be simpler:** fewer words, plainer words, steps in order? Write the simpler sentence down. When the agent would do the same with it, take it.
 
@@ -25,6 +25,7 @@ A process described by its qualities and purposes instead of the steps, in order
 - **Spot it:** a paragraph about a process that has no verbs telling the agent what to do first, then next.
 - **Bad:** "Own the complete investigation–requirements–architecture loop so a conversation about the solution can refine evidence, intended behavior and technical design without transferring responsibility."
 - **Correct:** "Your job: 1. Investigate. 2. Write the requirements and get them approved. 3. Design. 4. Hand off. Design starts after the requirements are approved."
+- **Keep,** in one sentence at its step, who goes on with a result and what it must do for them: "The test plan lets a new tester start without asking you." In real runs, results got rough where this sentence was cut.
 
 ## 3. Defensive negation
 
@@ -32,7 +33,7 @@ Denying something no capable agent would do. The positive statement already says
 
 - **Spot it:** for each "not X", "never", "do not" and "rather than", ask whether a capable agent would plausibly do X without the sentence, and whether a real incident shows one did. Neither → it fails.
 - **Bad:** "Requirements engineering and architecture design are separate phases, not separate agents." "Approval authorizes the requirements basis, not automatic implementation, review bypass or repository finalization." "Use the examples as guidance, not mechanical templates."
-- **Correct:** the positive half only: "Design starts after the requirements are approved." Keep a prohibition a real mistake earned, with what to do instead: "Never stash, reset or commit in the user's checkout: its uncommitted work is the user's."
+- **Correct:** the positive half only: "Design starts after the requirements are approved." Keep a prohibition a real mistake earned, with what to do instead: "Never stash, reset or commit in the user's checkout: its uncommitted work is the user's." Keep a "not" half that says how far a result goes or what makes it good: "Write an outline, not the finished text."
 
 ## 4. Hedges that hide the decision
 
@@ -72,7 +73,7 @@ The same rule or content in more than one place: two files, two sections, or twi
 
 - **Spot it:** search the package for a distinctive phrase of each rule; count the places. For each tool the text names, read the tool's own description, in your tool list or the app's source: the agent sees it with every call. Without the description, keep the line.
 - **Bad:** "API, interface, query, and command shape should be derived from the ownership… / Interfaces, APIs, queries, commands, and reused service methods must follow ownership…" (two bullets, one rule). A skill's handoff payload list that restates the shared `handoff.md`. "`run_in_computer` takes `timeoutSeconds` from 1 to 600, by default 60": the parameter says that itself.
-- **Correct:** the rule once, at its owner; elsewhere a pointer: "Hand off as `handoff.md` describes." For a tool, only when and what for: "Set a longer timeout for a build."
+- **Correct:** the rule once, at its owner; elsewhere a pointer: "Hand off as `handoff.md` describes." For a tool, only when and what for: "Set a longer timeout for a build." A file the agent makes is named in the step that makes it, also when a shared file shows the whole layout.
 
 ## 9. Text about the file
 

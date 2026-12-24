@@ -13,6 +13,7 @@ In a file in the artifact workspace:
 
 - **For a change:** each point of it, and what a run must show.
 - **For the whole output, as its user reads or uses it:** for an article, its title, opening, detail and readability; for a team, its result, its files, and what it asked the user. A result often fails where nothing changed.
+- **For a text made plain or shorter:** the agent does its real work at least as well as with the old text. Fewer words and kept rules do not show that. For a Team, that is the whole Team on one real job; a member whose work did not show there is untested, and the report names it.
 - **What counts** as better, the same or worse than the old text.
 
 Add criteria for a later run before that run. Never change earlier ones to fit a result.
@@ -30,6 +31,7 @@ Add criteria for a later run before that run. Never change earlier ones to fit a
 
 - Run in isolated app instances ([live-checks.md §1](references/live-checks.md#1-run-in-an-isolated-app-instance)); use a computer ([§2](references/live-checks.md#2-run-in-a-computer-with-autobyteus)) when an agent must be kept off the user's machine altogether. Each version has its own package copy, workspace and memory, where the other version's agents do not find them: an old-text run that finds the new skill follows it. Write down each gap that is left.
 - Run both at the same time with the same request, word for word, as far as memory allows.
+- To compare how good the work is, make five runs per text: two runs once showed a gap of 1.75 points that was about 0.5 after five.
 - Use the models the roles have in real use, a cheap one for the rest. When that model ignores a rule, one run on a stronger one tells unclear wording from the model's habit.
 - Leave the outputs alone while it runs.
 - Start a stopped run again from scratch, with fresh copies.
@@ -42,7 +44,9 @@ Add criteria for a later run before that run. Never change earlier ones to fit a
 2. **Read each output whole,** as its user would, before any criterion. What would they notice?
 3. **Each criterion,** with the run and step where you saw it: the order of messages, the rule an agent quotes, the file it writes, where it stops. What a run did not reach is untested, not passed: build data that reaches it and run again.
 4. **Old against new.** When both pass alike, ask whether the scenario let the failure happen. If it did, a change meant to improve the behavior adds nothing: shorten or drop it, and say so.
-5. **Does the gain come from a general rule,** or from fitting this one case?
+5. **When the question is how good the work is,** as for a text made plain, let two fresh agents score it, each alone: up to six results, old and new mixed under random letters in one folder, with the request and its sources. They are not told that a text changed. They read every result whole, give each a score with its faults quoted, and mark the serious ones; check those yourself.
+6. **When the new text is worse,** look for what the old results have and the new ones lack, and for the sentences of the old text behind it. Put them back in a copy and run that against both: the cause is found when the loss is gone.
+7. **Does the gain come from a general rule,** or from fitting this one case?
 
 Give the user the paths of the outputs: for something people read, their reading is the last check.
 
