@@ -74,13 +74,9 @@ None of these is a run log. Record how sites and tools work. Do not record passw
 
 ### Linux with Wayland
 
-The desktop tools see and operate the user's own screen. They need the Desktop Control extension and the user's permission.
+The Desktop Control extension gives you the desktop tools (`view_desktop`, `click_on_desktop` and the others) and the skill `desktop-control`. Use them in place of the scripts below, as that skill says. A point found in the page (`--rect`) is not a point on this screen: find the target in the picture.
 
-- **Look, act, look.** `view_desktop` takes a picture of the whole screen: open the file at its `path`. Act with `click_on_desktop`, `drag_on_desktop`, `scroll_on_desktop`, `type_on_desktop` or `press_keys_on_desktop`, in pixels of that picture (if your runtime shows it smaller than its `width`, scale your point up by that factor). Then look again to see what changed. A point found in the page (`--rect`) is not a point on this screen: find the target in the picture.
-- **In place of the other scripts:** `type_on_desktop` pastes plain text into the focused field (`terminal: true` in a terminal); formatted pasting has no desktop tool. In a file chooser press `ctrl+l`, type the absolute path, press `enter`, and look.
-- **When a tool is refused,** tell the user its message and do what it says. After a message that the user stopped Desktop Control, do nothing on the desktop until they say they pressed Resume. Do not retry, and do not reach the desktop another way.
-- **The permission window is the user's.** Never click or type into a window of the desktop that asks to share the screen or to allow remote control.
-- **No secrets by typing.** Never type a password or another secret: ask the user to type it.
+When you do not have these tools, ask the user to install and turn on Desktop Control under Settings → Extensions, and to check that it is ticked under Extensions on this agent.
 
 ### Computer tools
 

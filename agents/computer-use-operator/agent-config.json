@@ -18,17 +18,14 @@
     "download_media",
     "download_video",
     "download_audio",
-    "view_desktop",
-    "click_on_desktop",
-    "drag_on_desktop",
-    "scroll_on_desktop",
-    "type_on_desktop",
-    "press_keys_on_desktop",
     "get_handoff_rules",
     "send_message_to"
   ],
   "skillNames": [
     "web-ui-automation",
     "computer-use-operation"
+  ],
+  "extensionIds": [
+    "desktop-control"
   ]
 }
