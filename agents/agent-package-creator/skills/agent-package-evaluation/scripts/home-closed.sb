@@ -1,0 +1,14 @@
+(version 1)
+; Closes the user's home folder for a test instance: nothing in it can be listed, read or written, except the
+; runtimes' programs and logins. The instance gets a home folder of its own; test-home.sh starts it that way.
+; Rules for one operation win over rules with a *, so every rule here names the same operations.
+(allow default)
+(deny file-read-data file-write* (subpath (param "HOME"))) ; add here: your test material, and the user's repositories and data outside the home folder
+(allow file-read-data
+  (subpath (param "NODE"))
+  (subpath (string-append (param "HOME") "/.local/bin"))
+  (subpath (string-append (param "HOME") "/.local/share/claude")))
+(allow file-read-data file-write* ; the logins; a runtime renews its own
+  (subpath (string-append (param "HOME") "/Library/Keychains"))
+  (literal (string-append (param "HOME") "/.gemini/antigravity-cli/antigravity-oauth-token")))
+(allow process-exec (with no-sandbox) (literal "/bin/ps")) ; the launcher's `stop` needs it
