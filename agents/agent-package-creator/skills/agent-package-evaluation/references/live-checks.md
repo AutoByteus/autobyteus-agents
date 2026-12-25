@@ -47,7 +47,7 @@ A disposable desktop in a container, with its own AutoByteus node; `autobyteus-c
 - **Scan** each transcript with [scan-transcript.py](../scripts/scan-transcript.py). An instance's own roots are its workspace, `dataRoot`, package copy and the app; its markers are the user's data folder and the other instances' folders. A computer's own roots are `--allow /home/autobyteus --allow /opt --allow /root`; its markers are the host's paths. <!-- privacy-check: allow (the computer image's own paths) -->
 - **Memory:** start runs only when the user's apps keep at least 2 GB free and swap is not nearly full (macOS `memory_pressure`, Linux `/proc/meminfo`). A computer uses up to 6 GiB. Agents that build, test or run servers go one at a time until you have measured their peak (`ps -o rss=` over the process tree).
 - **Clean up** whatever the outcome:
-  1. Copy what the report needs into the artifact workspace, not following links out of a computer's folders.
+  1. Check that the artifact workspace has every run's results, the scores with their key and the tried texts. Don't follow links out of a computer's folders when you copy.
   2. End the runs (`terminateAgentRun`, `terminateAgentTeamRun`, `terminateAgentOrgRun`), stop the instances, `destroy_computer` and remove its kept folder.
   3. Stop leftover servers and scripts the agents started: stopping an instance does not end them. Find them by the test folder's path.
   4. Remove package copies, the copy of the app, temporary folders and copies of the user's material.

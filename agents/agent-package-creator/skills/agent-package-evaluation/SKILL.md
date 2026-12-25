@@ -35,7 +35,7 @@ Add criteria for a later run before that run. Never change earlier ones to fit a
 - To compare how good the work is, make five runs per text first: they show a large loss. When they show none, make twelve before you say so: chance moves the difference of five by about half a point.
 - **The runs use the user's own accounts.** Before you start many, tell him which account and about how many runs; don't wait for an answer. When a provider refuses because its limit is reached, tell him at once and wait for the time it names. After that, start in each period at most half as many runs as used it up, so that he can work too.
 - Use the models the roles have in real use, a cheap one for the rest. When that model ignores a rule, one run on a stronger one tells unclear wording from the model's habit.
-- Leave the outputs alone while it runs.
+- Leave the outputs alone while it runs. When it ends, save its results and transcript in the artifact workspace at once, as one archive that no other run can read by a search. Save each score, the key to the letters and each tried copy of the text the same way. macOS empties `/private/tmp` at every restart.
 - Start a stopped run again from scratch, with fresh copies.
 - Wait for the run's own sign that it is done (a delivered file, a passed review) and an idle agent; a reply can come earlier.
 - A fresh agent sometimes answers without opening its skill, which tests nothing: ask it first to load the skill.
@@ -59,4 +59,4 @@ Give the user the paths of the outputs: for something people read, their reading
 
 ## 5. Record the evaluation
 
-Copy the outputs out of temporary folders and write one report from [the template](templates/evaluation-report-template.md) next to the criteria; it carries the verdict. Give the user its path, and link it from the change's result. Clean up as [live-checks.md §3](references/live-checks.md#3-observe-scan-and-clean-up) says.
+Write one report from [the template](templates/evaluation-report-template.md) next to the criteria; it carries the verdict. Give the user its path, and link it from the change's result. Clean up as [live-checks.md §3](references/live-checks.md#3-observe-scan-and-clean-up) says.
