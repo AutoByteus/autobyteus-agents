@@ -4,8 +4,6 @@
 
 ## Purposes
 
-Why the user goes to events. Each purpose names the people the user wants to meet; an event is relevant when those people are likely to be there and can be met.
-
 ### <for example: find a technical co-founder>
 
 | Kind of person | Counts | Does not count |
@@ -40,7 +38,7 @@ Why the user goes to events. Each purpose names the people the user wants to mee
 
 - Cost limit per event: <amount, or free only>
 - Languages: <languages the user follows>
-- Never: <topics, formats, or hosts to skip>
+- Never: <anything the user never wants: topics, formats, hosts>
 
 ## Registration details the user approved
 

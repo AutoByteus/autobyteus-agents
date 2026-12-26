@@ -16,6 +16,8 @@
 
 If the form asks anything not listed here, needs a different email or account, or shows a different price, do not submit; report `Needs Decision` with the exact question or difference.
 
+Login, 2FA, CAPTCHA, payment and permission prompts go to the user: stop there.
+
 ## Approval
 
 - User approval: "<user's words>" — <timestamp>
