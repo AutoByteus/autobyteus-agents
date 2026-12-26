@@ -35,7 +35,7 @@ skill, references, templates, or scripts only when the role needs them.
 | `team.md` | Team purpose, member boundaries, entry contract, concise cooperation paths, and team-wide communication expectations. |
 | `org.md` | Org purpose, Agent/Team member boundaries, and cross-member cooperation contract. |
 | `org-config.json` | Agent/Team placements (`ref`, `refType`, `refScope`), cross-member handoffs, `avatarUrl`, and `defaultLaunchConfig`; no coordinator field. |
-| `team-config.json` | `coordinatorMemberName`, member names and references (`ref`, `refType`, `refScope`), rooted addresses, and conditional handoff rules. |
+| `team-config.json` | `coordinatorMemberName`, member names and references (`ref`, `refType`, `refScope`), rooted addresses, and conditional handoff rules; optionally `toolNames`, the tools every member gets on top of its own. |
 | `templates/` | Artifact schemas, required sections, tables, and report skeletons. |
 | `references/` or team `shared/` | Detailed principles, examples, and reusable standards linked by their consumers. |
 | `README.md` | Human-facing package overview and navigation. |
