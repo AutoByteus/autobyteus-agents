@@ -5,11 +5,11 @@ description: Show, choose or change the runtime, model and effort that delegated
 
 # Agent Runtime and Model Management
 
-The user decides what his agents run on. Show it, change it only when he asks, and let no stopped team start on settings he has not seen.
+The user decides what his agents run on: change it only when he asks, and let no stopped team start on settings he has not seen.
 
 ## Read what an agent runs on
 
-`get_agent_status` says whether it works; `get_agent_runtime_model` gives the saved runtime, model and settings. Both also list a team's members and start nothing. Give a team's `target_team_run_id` or a single agent's `target_agent_run_id`, never a team member's ID. They work only for agents and teams on this node that you delegated yourself.
+`get_agent_status` says whether it works; `get_agent_runtime_model` gives the saved runtime, model and settings. Give a team's `target_team_run_id` or a single agent's `target_agent_run_id`, never a team member's ID. They work only for agents and teams on this node that you delegated yourself.
 
 Effort is one of the settings, or part of the model ID on some runtimes (`…-high`). When neither shows it, say that no effort is set.
 
@@ -26,10 +26,10 @@ When the tools refuse to read a team (it is on another node, or another chat of 
 
 ## Change a runtime, model or effort
 
-This is a settings change: do not pass the request on to the worker, and do not delegate the Task again.
+Do not pass the request on to the worker, and do not delegate the Task again.
 
-1. Read the status and the saved settings. Find the model with `list_available_agent_runtimes`; called with one `runtime` ID, it gives that runtime's exact model IDs and allowed settings.
-2. If an agent the change affects is running, tell the user whose work would be cut off and ask whether to wait or to stop it. A change to the whole team affects every member. If he waits, leave the work alone and make the change when that agent has reported to you and is idle.
+1. Read the status and the saved settings. Call `list_available_agent_runtimes` with one `runtime` ID for its exact model IDs and allowed settings.
+2. If an agent the change affects is running, tell the user whose work would be cut off and ask whether to wait or to stop it. A change to the whole team affects every member. If he waits, make the change when that agent has reported to you and is idle.
 3. Call `update_agent_runtime_model`. It stops what has to change and starts nothing.
    - **Single members:** use only `runtime_model.members`; the others keep working. A runtime and model at the top level change the whole team and stop it.
    - **Runtime and model go together,** even when only the effort changes. A setting you leave out goes back to the model's default, so repeat the ones he did not ask to change.
@@ -40,4 +40,4 @@ This is a settings change: do not pass the request on to the worker, and do not 
 
 ## Choose for a new agent or team
 
-A new agent or team gets its choice in `delegate_task` with `runtime_model`, not by a change afterwards. Pass it only when the user has chosen; otherwise leave it out, and the normal selection applies. Report what it started on, from `launches` in the answer.
+A new agent or team gets its choice in `delegate_task` with `runtime_model`, not by a change afterwards. Pass it only when the user has chosen. Report what it started on, from `launches` in the answer.
