@@ -16,5 +16,8 @@
     "agent-package-creation",
     "agent-package-evaluation",
     "autobyteus-computers"
+  ],
+  "extensionIds": [
+    "computer-engine"
   ]
 }
