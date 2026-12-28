@@ -19,7 +19,7 @@ After writing the result, call `get_handoff_rules`, send it to each exact
 If no rule matches, return it to the user or caller.
 ```
 
-The last paragraph is for members of a Team or Org; they need both tools in `agent-config.json`.
+The last paragraph is for members of a Team or Org; they need both tools in `agent-config.json`, or in the Team's `team-config.json`: its optional `toolNames` gives every member these tools on top of its own.
 
 ## Skill folders
 

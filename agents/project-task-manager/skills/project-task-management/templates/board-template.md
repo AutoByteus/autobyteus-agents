@@ -5,7 +5,7 @@
 
 ## Workers
 
-Who has delivered each kind of work well.
+Who has delivered each kind of work well. Only addresses that delivered a checked result.
 
 | Kind of work | Address | Note |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Who has delivered each kind of work well.
 
 ## Waiting for something other than a Task
 
-Tasks created for later dispatch that wait for the user's word, a release, or another trigger. A Task that waits only for other Tasks needs no row: its `depends_on` records that. Move a row to open dispatches when you dispatch it.
+Tasks to dispatch later that wait for the user's go-ahead, a release, a busy copy or another trigger. What a Task depends on or is part of is stored on the Task, not here. Move a row to open dispatches when you dispatch it.
 
 | Key | Task | Waiting for | Created |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Tasks created for later dispatch that wait for the user's word, a release, or an
 
 ## Your questions waiting for the user
 
-Your own questions to the user, such as a dispatch approval or a plan change. Remove a row once the user answers.
+Remove a row once the user answers.
 
 | Key or plan | Question | Asked |
 | --- | --- | --- |
@@ -29,15 +29,15 @@ Your own questions to the user, such as a dispatch approval or a plan change. Re
 
 ## Open dispatches
 
-Tasks you delegated that are not yet closed. Copy ID: what `delegate_task` takes for a follow-up (a Team's `target_team_run_id`, an Agent's `target_agent_run_id`). Message ID: what `send_message_to` takes (the Agent's run, or the Team's `target_team_coordinator_agent_run_id`).
+Copy ID: what `delegate_task` takes for a follow-up (a Team's `target_team_run_id`, an Agent's `target_agent_run_id`). Message ID: what `send_message_to` takes (the Agent's run, or the Team's `target_team_coordinator_agent_run_id`).
 
 | Key | Task | Worker | Copy ID | Message ID | Dispatched | Approval |
 | --- | --- | --- | --- | --- | --- | --- |
-| `<key>` | <short title> | `<address>` | `<target_team_run_id or target_agent_run_id>` | `<agent run ID>` | <date> | <user's words> |
+| `<key>` | <short title> | `<address, and its node when on another>` | `<target_team_run_id or target_agent_run_id>` | `<agent run ID>` | <date> | <user's words> |
 
 ## Closed dispatches
 
-Recent Tasks that are DONE or CANCELLED, kept for follow-up Tasks to the same copy or for reopening. Keep the row of the copy that cut the latest release: the next release goes to it as a follow-up. Move other rows to an archive file beside the board once neither is likely.
+Recent Tasks that are DONE or CANCELLED, for a follow-up to the same copy or for reopening. Keep the row of the copy that cut the latest release. Move other rows to an archive file beside the board once neither is likely.
 
 | Key | Task | Worker | Copy ID | Message ID | Closed | Follow-ups → homes |
 | --- | --- | --- | --- | --- | --- | --- |

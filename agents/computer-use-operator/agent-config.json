@@ -24,5 +24,8 @@
   "skillNames": [
     "web-ui-automation",
     "computer-use-operation"
+  ],
+  "extensionIds": [
+    "desktop-control"
   ]
 }
