@@ -50,7 +50,7 @@ Trace a normal path and each way back, from intake to the end. A handoff carries
 | Tools, skills, runtime settings | `agent-config.json` |
 | How the work is done: inputs, steps, decisions, records, checks, recovery, outcomes | the skill's `SKILL.md` |
 | What the Team is for, what each member does, how a request enters | `team.md` |
-| Members, coordinator, addresses, handoff rules inside the Team | `team-config.json` |
+| Members, coordinator, addresses, handoff rules inside the Team, tools every member gets on top of its own (`toolNames`) | `team-config.json` |
 | What the Org is for, how its members work together | `org.md` |
 | Its members and the handoff rules between them | `org-config.json` |
 | Longer standards, examples, output shapes | the skill's references and templates |
