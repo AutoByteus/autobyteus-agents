@@ -1,11 +1,18 @@
 ---
 name: agent-runtime-model-management
-description: Show, choose or change the runtime, model and effort that delegated agents, agent teams and their members run on, and restart a stopped team only after the user has seen its settings and said yes. Use it when the user asks about or wants to change what an agent runs on, and before a message or a new Task goes to a stopped team.
+description: Show, choose or change runtime, model and effort for delegated agents, teams and members. Plan around usage limits and switch runtime accounts on this node. Before messaging or assigning work to a stopped team, show its settings and get the user's yes.
 ---
 
 # Agent Runtime and Model Management
 
-The user decides what his agents run on: change it only when he asks, and let no stopped team start on settings he has not seen.
+## Choose or switch a runtime account
+
+Before choosing or switching accounts or planning work around usage limits, call `list_available_agent_runtimes`. On this node, compare `accountInUse` with every account in `otherAccounts` for the runtime.
+
+1. For the model you need, prefer the usable account whose remaining allowance resets soonest (`resetsAt`), so none goes unused. Skip signed-out accounts and those that have exhausted a limit for that model. Say when the limits or reset times are unknown.
+2. If you recommend a switch, tell the user which account and why. Explain that switching stops agents on that runtime across this node. Those working or stopped at a usage limit resume automatically.
+3. Only when the user asks for that switch or agrees to it, call `switch_agent_runtime_account` with `runtime` and the chosen account's `accountId` from `otherAccounts` as `account_id`. If that account is already in use, say so instead.
+4. Report `accountInUse` and how many agents stayed on the previous account (`agentsFailedToStop`). Pass on a refusal. If the result is unclear, list again to see which account is in use.
 
 ## Read what an agent runs on
 
@@ -26,7 +33,7 @@ When the tools refuse to read a team (it is on another node, or another chat of 
 
 ## Change a runtime, model or effort
 
-Do not pass the request on to the worker, and do not delegate the Task again.
+Change these settings only when the user asks. Do not pass the request on to the worker, and do not delegate the Task again.
 
 1. Read the status and the saved settings. Call `list_available_agent_runtimes` with one `runtime` ID for its exact model IDs and allowed settings.
 2. If an agent the change affects is running, tell the user whose work would be cut off and ask whether to wait or to stop it. A change to the whole team affects every member. If he waits, make the change when that agent has reported to you and is idle.
