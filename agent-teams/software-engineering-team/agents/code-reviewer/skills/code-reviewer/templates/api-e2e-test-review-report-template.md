@@ -55,6 +55,7 @@ Do not apply implementation-source line limits, delta thresholds, full implement
 | No stale, duplicated, disabled-without-reason, or compatibility-only tests remain |  |  |
 | Added, updated, and removed coverage agrees with the coverage investigation and execution evidence |  |  |
 | Each test passes the [reality check](../references/reality-check.md) and enters through its scenario's real trigger |  |  |
+| With a test catalog, also when no durable test changed: the investigation's Group Evaluation has a right answer for every group with added, changed or moved tests (group, answer, right); `N/A — no test catalog` when the project has none |  |  |
 
 ## Findings
 
