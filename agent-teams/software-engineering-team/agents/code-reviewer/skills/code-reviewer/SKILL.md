@@ -64,7 +64,7 @@ For implementation review:
 
 For successful API/E2E test-code review:
 
-- Accept the passed package from API/E2E, with every added, updated, or removed durable test path.
+- Accept the passed package from API/E2E, with every added, updated, moved, or removed durable test path.
 
 For API/E2E failure-origin review:
 
@@ -253,7 +253,7 @@ security risks.
 - Read the implementation handoff's Checks Run before running anything. Do not rerun a recorded check just to confirm it; run one only when the code it exercises changed after it ran, its result is unclear, or a finding needs a check nobody ran. After a merge of the base, the merge's rerun plan says what changed ([reusing-test-results.md](references/reusing-test-results.md)); check that it covers the four places the sides meet.
 - Treat earlier design artifacts as context, not immunity from review. Classify an inadequate design as `Design Impact`.
 - Review design integrity, API/E2E readiness, cleanup completeness, and changed implementation-source size or structural pressure.
-- When the project's testing guideline has a test catalog, compare the handoff's Test Impact Plan with the diff in the report's Test Plan And Placement rows: tests the change touched outside the picked groups, tests found by the plan's search but given no decision, and each added, moved or renamed test's folder and name against its group. A test outside the plan, a missing group or a catalog check that fails is a `Local Fix`. Without a test catalog, record `N/A — no test catalog`.
+- When the project's testing guideline has a test catalog, compare the handoff's Test Impact Plan with the diff in the report's Test Plan And Placement rows: tests the change touched outside the picked groups, other than tests that the plan's Group Evaluation records as moved or put in a new group; tests found by the plan's search but given no decision; each added, moved or renamed test's folder and name against its group; and the Group Evaluation: an answer for every group with added, changed or moved tests, each checked against that group's files. On a later round, the investigation's Group Evaluation counts for the groups and moves the API/E2E engineer recorded there. A test outside the plan, a missing group, an answer that is missing or that the group's files contradict, or a catalog check that fails is a `Local Fix`. Without a test catalog, record `N/A — no test catalog`.
 - Score every implementation-review round, including a `Fail`, from its findings, as the report's Review Scorecard defines. Raise a score only when a cited finding is resolved, verified in the current code; never because of the round count or a request to pass, and do not lower the bar or a severity to end the rounds.
 - Apply `>500` and `>220` source thresholds only to changed implementation-source files, never to tests, fixtures, or generated coverage files. The `>500` limit belongs to this ticket when the change takes a file over it, or adds to a file that was already over it on the base branch (the change made it worse; ask for the added code in a properly owned file, or a split only if that is not possible). A file already over it that the change does not grow is a follow-up (Ticket Scope), unless the design spec decided the refactor is needed now.
 - When persisted data may be affected, verify that implementation follows the reviewed transition decision and does not add an unnecessary migration or version-specific runtime fallback. Review migration mechanics only when the approved decision is `Migration Required`.
@@ -266,7 +266,7 @@ security risks.
 ## Successful API/E2E Test-Code Review Rules
 
 - Use only [templates/api-e2e-test-review-report-template.md](templates/api-e2e-test-review-report-template.md). Do not reopen or append this result to `code-review-report.md`.
-- Review only durable test files added, updated, or removed during API/E2E. Do not review temporary probes or execution artifacts as production source code.
+- Review only durable test files added, updated, moved, or removed during API/E2E. Do not review temporary probes or execution artifacts as production source code.
 - An unrelated problem you notice here is a follow-up (Ticket Scope).
 - When the changed tests reveal a source defect the change caused, for example an assertion weakened so a wrong result passes, classify an implementation-owned `Local Fix`. It returns through source review, API/E2E and this review.
 - Do not apply implementation-source line limits, delta thresholds, full implementation source-review score categories, or forced file splitting to tests.
@@ -279,8 +279,9 @@ security risks.
   - unrelated scenarios are not collapsed into one unstructured file
   - stale, duplicated, disabled-without-reason, or compatibility-only tests are not retained
   - each test passes the [reality check](references/reality-check.md) and enters through its scenario's real trigger
-  - when the project has a test catalog, each added, moved or renamed test sits in its group's folder with a name that says what it proves, the changed tests stay within the union of the coverage investigation's Independent Group Pick, and the catalog's check passes
-- If no durable test file changed, record `Not Applicable` and pass quickly.
+  - when the project has a test catalog, each added, moved or renamed test sits in its group's folder with a name that says what it proves, the changed tests stay within the union of the coverage investigation's Independent Group Pick, other than tests that its Group Evaluation records as moved or put in a new group, and the catalog's check passes
+  - when the project has a test catalog, the investigation's Group Evaluation has an answer for every group with added, changed or moved tests, and the group's files bear it out
+- If no durable test file changed: with a test catalog, first check the investigation's Group Evaluation. An answer that is missing or that the group's files contradict is a `Local Fix`, and the result is `Fail`. Otherwise record `Not Applicable` and pass quickly.
 - Do not rerun the successful API/E2E workflow by default. Run a focused command only when a changed assertion cannot be judged from the diff and existing evidence.
 - Produce an explicit `Pass`, `Fail`, or `Not Applicable` test-review result with concise evidence. This is a real review result, but it is intentionally smaller and faster than implementation source review.
 - After every completed proportional test-review result, update its canonical report and append the corresponding entry to `code-review-revision-record.md`.

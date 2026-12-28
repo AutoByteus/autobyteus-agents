@@ -47,8 +47,10 @@ When the project keeps a test catalog, a document that groups the tests by the
 feature they prove: where it is, the command that lists a group's test files
 and the check that keeps it true, how to pick groups for a change (the groups
 it touches, the groups the catalog names for its kind of change, and a search
-for the names it removes or renames), and how a new test or a new feature gets
-its group and folder. Delete this section when the project has none.
+for the names it removes or renames), how a new test or a new feature gets its
+group and folder, and how to tell that a group no longer holds one feature
+(its size alone is no reason), and how to reorganize it. Delete this section
+when the project has none.
 
 ## Environments, Credentials And Data
 

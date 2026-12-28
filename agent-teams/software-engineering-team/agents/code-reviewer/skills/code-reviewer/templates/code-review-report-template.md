@@ -171,9 +171,10 @@ Judge each check by its purpose ([The Approach](../references/design-principles.
 | Relevant test scenarios and assertions are clear and requirement-aligned | 11 |  |  |  |
 | Test fixtures/helpers are reasonably reusable and test structure remains coherent | 11 |  |  |  |
 | No stale, duplicated, or compatibility-only tests are retained in changed scope | 11 |  |  |  |
-| Test Plan And Placement: tests changed outside the union of the picked groups in the handoff's Test Impact Plan (path, finding, or `None`); `N/A — no test catalog` when the project has none | 11 |  |  |  |
+| Test Plan And Placement: tests changed outside the union of the picked groups in the handoff's Test Impact Plan, other than tests that the plan's Group Evaluation, or on a later round the investigation's, records as moved or put in a new group (path, finding, or `None`); `N/A — no test catalog` when the project has none | 11 |  |  |  |
 | Test Plan And Placement: each added, moved or renamed test is in its group's folder and its name says what it proves (path, folder right, name right) | 11 |  |  |  |
 | Test Plan And Placement: catalog entries the change made or needs (a new group, a new folder line), and the catalog's check result | 11 |  |  |  |
+| Test Plan And Placement: the plan's Group Evaluation, on a later round together with the investigation's, has an answer for every group with added, changed or moved tests, and the group's files bear it out (group, answer, right) | 11 |  |  |  |
 | API/E2E readiness for the next workflow stage | 11 |  |  |  |
 
 The source-file audit below belongs to category 7. In the legacy section, the compatibility and old-behavior rows belong to category 9; its dead-code row and the dead-items table belong to category 10.
@@ -274,7 +275,7 @@ This scorecard is the code review's own: it scores the code in eleven categories
   - category 8: a domain word given a second meaning, or a concept given a second name, in code, stored, wire, or UI names (Principle 9);
   - category 9: a compatibility path, dual read/write, or old behavior kept that the user did not approve; a fix wrapped around an earlier fix instead of reshaping the code;
   - category 10: dead code left in the touched files or modules;
-  - category 11: a test that does not prove the criterion it claims, or enters through a setup real use does not produce; a stale or compatibility-only test kept.
+  - category 11: a test that does not prove the criterion it claims, or enters through a setup real use does not produce; a stale or compatibility-only test kept; a group answer that is missing or that the group's files contradict; a group the change touches that the plan left out, so that nobody judged its tests; a catalog check that fails.
 - `Low`: a problem that changes neither behavior nor structure: an unclear name, local readability, or an unclear comment (category 8); a misplaced file that mixes no owners, or an over-split layout (category 7); a comment or doc that still describes code the change removed or replaced (category 10); a small repetition in tests (category 11).
 - Not a finding, so it cannot lower a score: a structure you would prefer where the code works and causes no problem; a recorded deviation whose reason holds; a candidate that is rejected, held for evidence, or `Not Reachable`; a follow-up outside this ticket.
 

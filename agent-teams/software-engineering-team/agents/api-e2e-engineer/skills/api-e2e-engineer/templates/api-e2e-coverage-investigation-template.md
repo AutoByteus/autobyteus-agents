@@ -112,6 +112,14 @@ Union, after reading the Test Impact Plan:
 | --- | --- | --- |
 |  |  |  |
 
+### Group Evaluation
+
+One row for every group where the ticket adds, changes or moves tests, by you or by the implementation engineer; `None` when there is no such group. Fill it after your cases have run, before a `Pass`.
+
+| Group | Test Files Now | Your Answer (`Still one feature`, or what needs to change) | Reason | The Plan's Answer | Where They Differ: What Decided, And What You Reorganized |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
 ## Existing Durable Coverage Inventory
 
 List relevant repository-resident API, E2E, integration, lifecycle, CLI, or executable coverage artifacts for the changed scope.
@@ -204,7 +212,7 @@ Complete this before deleting or disabling existing durable coverage.
 ## Investigation Decision
 
 - Proceed To API/E2E Execution: `Yes` / `No`
-- Repository-Resident Durable Coverage Will Be Added / Updated / Removed: `No` / `Yes`
+- Repository-Resident Durable Coverage Will Be Added / Updated / Moved / Removed: `No` / `Yes`
 - Reroute Required Before Validation Execution: `No` / `Yes`
 - Recommended Owner If Reroute Required:
 - Notes:
