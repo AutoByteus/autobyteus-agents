@@ -122,7 +122,7 @@ Coverage decisions: the picked groups' tests and the search's hits. A new test g
 
 ### Group Evaluation
 
-One row for every group where this change adds, changes or moves tests, groups that received files included; `None` when it touches no test. Fill it when the tests are in place.
+One row for every group where this change adds, changes or moves tests, groups that received files included; `None` when there is no such group. Fill it when the tests are in place.
 
 | Group | Test Files Before → After | Answer (`Still one feature`, or what you changed: split, merged, renamed, files moved, new group) | Reason |
 | --- | --- | --- | --- |

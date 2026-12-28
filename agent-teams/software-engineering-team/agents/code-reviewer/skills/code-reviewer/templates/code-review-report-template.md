@@ -171,10 +171,10 @@ Judge each check by its purpose ([The Approach](../references/design-principles.
 | Relevant test scenarios and assertions are clear and requirement-aligned | 11 |  |  |  |
 | Test fixtures/helpers are reasonably reusable and test structure remains coherent | 11 |  |  |  |
 | No stale, duplicated, or compatibility-only tests are retained in changed scope | 11 |  |  |  |
-| Test Plan And Placement: tests changed outside the union of the picked groups in the handoff's Test Impact Plan, other than moves the plan's Group Evaluation records (path, finding, or `None`); `N/A — no test catalog` when the project has none | 11 |  |  |  |
+| Test Plan And Placement: tests changed outside the union of the picked groups in the handoff's Test Impact Plan, other than tests that the plan's Group Evaluation, or on a later round the investigation's, records as moved or put in a new group (path, finding, or `None`); `N/A — no test catalog` when the project has none | 11 |  |  |  |
 | Test Plan And Placement: each added, moved or renamed test is in its group's folder and its name says what it proves (path, folder right, name right) | 11 |  |  |  |
 | Test Plan And Placement: catalog entries the change made or needs (a new group, a new folder line), and the catalog's check result | 11 |  |  |  |
-| Test Plan And Placement: the plan's Group Evaluation has an answer for every group with added, changed or moved tests, and the group's files bear it out (group, answer, right) | 11 |  |  |  |
+| Test Plan And Placement: the plan's Group Evaluation, on a later round together with the investigation's, has an answer for every group with added, changed or moved tests, and the group's files bear it out (group, answer, right) | 11 |  |  |  |
 | API/E2E readiness for the next workflow stage | 11 |  |  |  |
 
 The source-file audit below belongs to category 7. In the legacy section, the compatibility and old-behavior rows belong to category 9; its dead-code row and the dead-items table belong to category 10.

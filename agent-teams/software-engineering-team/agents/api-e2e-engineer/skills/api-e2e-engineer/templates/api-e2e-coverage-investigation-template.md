@@ -114,11 +114,11 @@ Union, after reading the Test Impact Plan:
 
 ### Group Evaluation
 
-One row for every group where the ticket adds, changes or moves tests, by you or by the implementation engineer; `None` when it touches no test. Fill it after your cases have run, before a `Pass`.
+One row for every group where the ticket adds, changes or moves tests, by you or by the implementation engineer; `None` when there is no such group. Fill it after your cases have run, before a `Pass`.
 
-| Group | Test Files Now | Your Answer (`Still one feature`, or what needs to change) | Reason | The Plan's Answer; Where They Differ, What Decided And What You Changed |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| Group | Test Files Now | Your Answer (`Still one feature`, or what needs to change) | Reason | The Plan's Answer | Where They Differ: What Decided, And What You Reorganized |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
 
 ## Existing Durable Coverage Inventory
 
