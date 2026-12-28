@@ -24,15 +24,15 @@ When the request creates something that already exists, update it, unless the us
 
 A small change needs no quality check, review, evaluation or result file. It is small when the request names the exact edit and the edit changes no meaning, route, role or file structure: a tool added to or removed from `agent-config.json`, a typo or clearer word, a broken link, a stale name, a config value.
 
-- Read the files you edit. For a line about a tool, read the tool's own description and say only what it says; without a description, add the tool with no line and say so.
+- Read the files you edit. A new tool gets a line only for when to use it, and only after you have read its own description: the line agrees with it and does not repeat it. Without a description, add the tool with no line and say so.
 - Make the edit, run the [checks](#2-check-the-files) the files need and [publish](#4-publish). The pull request is the result.
 - When it needs a decision after all (a conflict with a rule, an unclear owner, a changed duty), run the quality check.
 
 ## 1. Make the planned edits
 
 - **Branch:** a fresh one from the remote, in its own worktree. Name the analysis for the commit check: `git config branch.<branch>.packageAnalysis <absolute path>`, or `small` when the whole request is a small change.
-- **Edit what the plan names,** structure changes first, in their own commit. Write by the principles you judged with. Take out what the change makes stale: old paths, names, links, members, routes.
-- **A new package:** look at a similar one in the repository for the files and config fields it uses. Give each Agent an explicit tool list.
+- **Edit what the plan names,** structure changes first, in their own commit. A draft that passed goes in as it is. Write by the principles you judged with. Take out what the change makes stale: old paths, names, links, members, routes.
+- **A new package:** look at a similar one in the repository for the files and config fields it uses, not for its wording. Give each Agent an explicit tool list.
 
 **Private information.** Anyone can clone a public package repository. Nothing about the user goes in: names, contacts, employers, clients, plans, family, journals, chats, home-folder paths, secrets, private repositories or their data. Material from the user's own work goes in only generalized (`/Users/<user>/`, `user@example.com`, neutral names); otherwise it stays in a private repository. Run [check-private-info.py](scripts/check-private-info.py) `PATH...` on it before you copy it in. The user's own terms are in a private list (the script's `--help` says where): add a term you meet there, never in a public file, and tell the user when the list does not exist.
 

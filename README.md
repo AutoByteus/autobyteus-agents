@@ -22,7 +22,7 @@ Team and Org configuration own their respective routing boundaries. Start with:
 
 - [Agent Package Design Principles](agent-teams/agent-package-creator-team/shared/package-design-principles.md): Skill, Agent, Team, and Org boundaries, role ownership, and handoff examples.
 - [Skill Authoring Principles](agent-teams/agent-package-creator-team/shared/skill-authoring-principles.md): writing a skill's text: its operating contract, grounding, and resources.
-- [Agent Package Authoring](docs/agent-package-authoring.md): file responsibilities, packaging, coordinator roles, handoff conventions, examples, and validation.
+- [Agent Package Authoring](docs/agent-package-authoring.md): how a package looks as files: `agent.md`, skill folders, shared files, links.
 - [Agent Package Quality Check skill](agents/agent-package-creator/skills/agent-package-quality-check/SKILL.md): how Agent Package Creator analyzes a package before every edit: its logic, its text, the cause and the plan.
 - [Agent Package Creation skill](agents/agent-package-creator/skills/agent-package-creation/SKILL.md): how it makes the planned change, checks it and publishes it.
 - [Agent Package Evaluation skill](agents/agent-package-creator/skills/agent-package-evaluation/SKILL.md): how Agent Package Creator evaluates a package in real runs, old text against new.

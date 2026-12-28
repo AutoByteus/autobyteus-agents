@@ -36,9 +36,9 @@ An entry has one cause, with its incident in one or two sentences. Numbers stay 
 
 ### 12. Hard-coding recipients in a skill
 
-- **Incident:** Five STORM Team skills named their next member and the agents had no `get_handoff_rules`, so the Team's ways back and any renamed member depended on skill text (2026-10-07). Two Article Writing Team agents lacked the tool too, so their configured routes were out of reach (2026-10-14).
+- **Incident:** Five STORM Team skills named their next member, so the Team's ways back and any renamed member depended on skill text (2026-10-07).
 - **Instead:** The skill finishes, names the outcome and says "hand off"; the recipients come from `get_handoff_rules` ([§3](package-design-principles.md#3-give-each-rule-one-authoritative-file)).
-- **Check:** Search each skill for its Team's `memberName` values and addresses. Every agent in a Team with `handoffs` has the tool, and the transition in its `agent.md`.
+- **Check:** Search each skill for its Team's `memberName` values and addresses. Every agent in a Team with `handoffs` has the transition in its `agent.md`.
 
 ### 18. Handoffs that forward everything
 
@@ -124,7 +124,7 @@ An entry has one cause, with its incident in one or two sentences. Numbers stay 
 
 - **Incident:** The Article Writer had `generate_speech` without a step that makes speech, and a step that edits images without `edit_image` (2026-10-14).
 - **Instead:** Make the list from the skill's actions ([§5](package-design-principles.md#5-attach-skills-deliberately)).
-- **Check:** Each tool has a step, and each step that edits an image, hands off or runs a process has its tool.
+- **Check:** Each tool has a step, and each step that edits an image or runs a process has its tool.
 
 ### 22. A review standard the reviewer cannot read
 
