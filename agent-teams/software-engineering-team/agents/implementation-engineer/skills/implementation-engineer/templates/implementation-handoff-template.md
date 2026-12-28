@@ -120,6 +120,14 @@ Coverage decisions: the picked groups' tests and the search's hits. A new test g
 
 - Selected to run: <Check IDs in Checks Run>
 
+### Group Evaluation
+
+One row for every group where this change adds, changes or moves tests, groups that received files included; `None` when it touches no test. Fill it when the tests are in place.
+
+| Group | Test Files Before → After | Answer (`Still one feature`, or what you changed: split, merged, renamed, files moved, new group) | Reason |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
 ## Checks Run
 
 The implementation-scoped checks you ran, such as build, typecheck, unit tests, narrow integration checks around the changed code, and the preview setup for frontend self-validation. Code review and API/E2E read this first and reuse a result instead of repeating it when the code it exercises has not changed, so record what lets them judge that. Evidence files follow [evidence-files.md](../references/evidence-files.md). These are not API/E2E sign-off: do not stand up broader downstream environments here or report API, E2E, or broader checks as passed.
