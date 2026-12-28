@@ -15,6 +15,7 @@
     "get_agent_runtime_model",
     "update_agent_runtime_model",
     "list_available_agent_runtimes",
+    "switch_agent_runtime_account",
     "list_peer_nodes",
     "delegate_task",
     "send_message_to",
