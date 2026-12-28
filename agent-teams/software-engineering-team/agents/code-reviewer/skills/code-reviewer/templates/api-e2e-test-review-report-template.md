@@ -34,7 +34,7 @@ Keep one canonical report path across reruns. Reuse finding IDs for unresolved f
 
 Temporary probes, logs, screenshots, generated coverage, and execution-only artifacts are evidence, not durable test code under review.
 
-| Durable Test Path | Change (`Added`/`Updated`/`Removed`) | Related Use Case / Requirement (`UC-*`, AC) | Coherent Test Responsibility | Notes |
+| Durable Test Path | Change (`Added`/`Updated`/`Moved`/`Removed`) | Related Use Case / Requirement (`UC-*`, AC) | Coherent Test Responsibility | Notes |
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
@@ -53,8 +53,11 @@ Do not apply implementation-source line limits, delta thresholds, full implement
 | Test isolation and determinism are appropriate for the exercised boundary |  |  |
 | Large files remain coherent and navigable rather than mixing unrelated scenarios |  |  |
 | No stale, duplicated, disabled-without-reason, or compatibility-only tests remain |  |  |
-| Added, updated, and removed coverage agrees with the coverage investigation and execution evidence |  |  |
+| Added, updated, moved, and removed coverage agrees with the coverage investigation and execution evidence |  |  |
 | Each test passes the [reality check](../references/reality-check.md) and enters through its scenario's real trigger |  |  |
+| With a test catalog: each added, moved or renamed test is in its group's folder and its name says what it proves (path, folder right, name right); `N/A — no test catalog` when the project has none |  |  |
+| With a test catalog: the changed tests stay within the union of the investigation's Independent Group Pick, other than tests that its Group Evaluation records as moved or put in a new group (path, or `None`); `N/A — no test catalog` when the project has none |  |  |
+| With a test catalog: the catalog's check passes (command, result); `N/A — no test catalog` when the project has none |  |  |
 | With a test catalog, also when no durable test changed: the investigation's Group Evaluation has an answer for every group with added, changed or moved tests, and the group's files bear it out (group, answer, right); `N/A — no test catalog` when the project has none |  |  |
 
 ## Findings

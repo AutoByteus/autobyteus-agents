@@ -275,7 +275,7 @@ This scorecard is the code review's own: it scores the code in eleven categories
   - category 8: a domain word given a second meaning, or a concept given a second name, in code, stored, wire, or UI names (Principle 9);
   - category 9: a compatibility path, dual read/write, or old behavior kept that the user did not approve; a fix wrapped around an earlier fix instead of reshaping the code;
   - category 10: dead code left in the touched files or modules;
-  - category 11: a test that does not prove the criterion it claims, or enters through a setup real use does not produce; a stale or compatibility-only test kept; a group answer that is missing or that the group's files contradict.
+  - category 11: a test that does not prove the criterion it claims, or enters through a setup real use does not produce; a stale or compatibility-only test kept; a group answer that is missing or that the group's files contradict; a group the change touches that the plan left out, so that nobody judged its tests; a catalog check that fails.
 - `Low`: a problem that changes neither behavior nor structure: an unclear name, local readability, or an unclear comment (category 8); a misplaced file that mixes no owners, or an over-split layout (category 7); a comment or doc that still describes code the change removed or replaced (category 10); a small repetition in tests (category 11).
 - Not a finding, so it cannot lower a score: a structure you would prefer where the code works and causes no problem; a recorded deviation whose reason holds; a candidate that is rejected, held for evidence, or `Not Reachable`; a follow-up outside this ticket.
 

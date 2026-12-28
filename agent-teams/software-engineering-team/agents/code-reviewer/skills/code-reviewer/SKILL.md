@@ -64,7 +64,7 @@ For implementation review:
 
 For successful API/E2E test-code review:
 
-- Accept the passed package from API/E2E, with every added, updated, or removed durable test path.
+- Accept the passed package from API/E2E, with every added, updated, moved, or removed durable test path.
 
 For API/E2E failure-origin review:
 
@@ -266,7 +266,7 @@ security risks.
 ## Successful API/E2E Test-Code Review Rules
 
 - Use only [templates/api-e2e-test-review-report-template.md](templates/api-e2e-test-review-report-template.md). Do not reopen or append this result to `code-review-report.md`.
-- Review only durable test files added, updated, or removed during API/E2E. Do not review temporary probes or execution artifacts as production source code.
+- Review only durable test files added, updated, moved, or removed during API/E2E. Do not review temporary probes or execution artifacts as production source code.
 - An unrelated problem you notice here is a follow-up (Ticket Scope).
 - When the changed tests reveal a source defect the change caused, for example an assertion weakened so a wrong result passes, classify an implementation-owned `Local Fix`. It returns through source review, API/E2E and this review.
 - Do not apply implementation-source line limits, delta thresholds, full implementation source-review score categories, or forced file splitting to tests.

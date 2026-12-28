@@ -107,13 +107,13 @@ Decide after the post-repository scores.
 
 ## Durable Coverage Changed In The Codebase
 
-- Repository-resident durable coverage added, updated, or removed this round: `No` / `Yes`
+- Repository-resident durable coverage added, updated, moved, or removed this round: `No` / `Yes`
 
-| Path / Test | Change (`Added`/`Updated`/`Removed`) | Case IDs | For A Removal: Obsolete Assertion, Upstream Evidence, And Replacement Or No-Replacement Rationale |
+| Path / Test | Change (`Added`/`Updated`/`Moved`/`Removed`) | Case IDs | For A Removal: Obsolete Assertion, Upstream Evidence, And Replacement Or No-Replacement Rationale |
 | --- | --- | --- | --- |
 |  |  |  |  |
 
-- Added or updated paths attached for proportional test-code review: `Yes` / `No` / `Not Applicable`
+- Added, updated or moved paths attached for proportional test-code review: `Yes` / `No` / `Not Applicable`
 - Diff or repository evidence supplied for removed paths:
 
 ## Dependencies Mocked Or Emulated

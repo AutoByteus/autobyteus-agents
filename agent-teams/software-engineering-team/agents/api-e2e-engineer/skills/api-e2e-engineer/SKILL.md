@@ -261,7 +261,7 @@ Finish validation, persist the reports and the revision entry, and preserve the 
 
 Per result:
 
-- `Pass`: record every added, updated, or removed durable coverage path and the two classification fields. On the direct `Small` or `Medium` + `Low` route, record the test-review decision `Not Required — direct low-risk route`. On the reviewed `Large` or `High` route, request proportional test-code review of the changed durable test code. The message states the result, final confidence, broader-validation decision, residual risks, the coverage paths, and the test-review decision or request.
+- `Pass`: record every added, updated, moved, or removed durable coverage path and the two classification fields. On the direct `Small` or `Medium` + `Low` route, record the test-review decision `Not Required — direct low-risk route`. On the reviewed `Large` or `High` route, request proportional test-code review of the changed durable test code. The message states the result, final confidence, broader-validation decision, residual risks, the coverage paths, and the test-review decision or request.
 - `Fail`: record the preliminary classification and recommended owner, and request focused failure-origin review, not successful-test review. The message states the failing case and acceptance-criteria IDs, its Reality Checks row, what the test held, delayed or scripted, exact commands or execution mode, expected versus observed behavior, relevant logs/screenshots/artifacts, and the preliminary classification.
 - `Blocked` (waiting for an evidence decision you already requested; When A Check Cannot Run Here): no handoff. Preserve the reports, logs, and temporary evidence, and record what you tried, what ran, what waits for the decision, and how work resumes.
 

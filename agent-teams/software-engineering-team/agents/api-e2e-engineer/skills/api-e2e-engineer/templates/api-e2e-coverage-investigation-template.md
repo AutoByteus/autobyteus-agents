@@ -212,7 +212,7 @@ Complete this before deleting or disabling existing durable coverage.
 ## Investigation Decision
 
 - Proceed To API/E2E Execution: `Yes` / `No`
-- Repository-Resident Durable Coverage Will Be Added / Updated / Removed: `No` / `Yes`
+- Repository-Resident Durable Coverage Will Be Added / Updated / Moved / Removed: `No` / `Yes`
 - Reroute Required Before Validation Execution: `No` / `Yes`
 - Recommended Owner If Reroute Required:
 - Notes:
