@@ -103,7 +103,7 @@ Record each reply, also one the user tells you about, and set `replied`, `meetin
 
 ## 9. Day-of list
 
-When the user asks, and when they come back the day before or on the morning of the event, write `day-of.md` for reading on a phone: first the agreed meetings (time and place, who the person is in one line, what to talk about), then the shortlisted people to look out for, then the people who have not answered. Deliver it as "Day-of list" in the profile says; if that is not set yet, ask the user once how they want it on their phone and record the answer there.
+From the day before the event until it ends, once there is a shortlist, end each turn with `day-of.md` written or brought up to date, without waiting for the user to ask. Earlier, write it when they ask. It is for reading on a phone: first the agreed meetings (time and place, who the person is in one line, what to talk about), then the shortlisted people to look out for, then the people who have not answered. Deliver it as "Day-of list" in the profile says; if that is not set yet, ask the user once how they want it on their phone and record the answer there.
 
 ## 10. Debrief
 
