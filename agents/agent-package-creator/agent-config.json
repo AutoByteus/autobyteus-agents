@@ -9,7 +9,9 @@
     "send_message_to",
     "create_computer",
     "run_in_computer",
-    "destroy_computer"
+    "destroy_computer",
+    "start_evaluation_instance",
+    "stop_evaluation_instance"
   ],
   "skillNames": [
     "agent-package-quality-check",
