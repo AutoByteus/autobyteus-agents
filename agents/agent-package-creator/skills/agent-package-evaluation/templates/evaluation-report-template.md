@@ -1,19 +1,19 @@
 # Evaluation Report
 
-- Evaluated: `<package, path, commit>`; for a change, the old commit and the new
+- Evaluated: `<package, path>`; for a change, the old text and the new: `<commit, or the folder of the saved copy>`
 - Question: `<what the user asked, or what the change must show>`
-- Date, app version, runtime:
+- Date, app version:
 - Criteria: `<path to the criteria file>`, written `<when, before which run>`
 
 ## Verdict
 
-`Better` / `No difference` / `Worse` / `Inconclusive` / `Could not run`, or for a package on its own, how far its user can rely on it. In two to four sentences: what the runs showed, and the next action.
+`Better` / `No difference` / `Worse` / `Inconclusive` / `Could not run` (with what was missing), or for a package on its own, how far its user can rely on it. In two to four sentences: what the runs showed, and the next action.
 
 ## Runs
 
-| Run | Text (old/new) | Request | Model | Computer or instance | Isolation and scan | Output |
-| --- | --- | --- | --- | --- | --- | --- |
-| | | | | | `<own process list (computer) or shared host (instance); memory peak of a heavy subject; scan: clean, or each finding and what was done>` | `<path>` |
+| Run | Text (old/new) | Request | Runtime, model, settings | Gaps and scan | Output |
+| --- | --- | --- | --- | --- | --- |
+| | | | | `<what the run could reach and should not have; the scan: clean, or each finding and what was done; "in a computer" when it ran there>` | `<path>` |
 
 ## Read as its user
 
