@@ -13,7 +13,7 @@
 
 | Run | Text (old/new) | Request | Runtime, model, settings | Gaps and scan | Output |
 | --- | --- | --- | --- | --- | --- |
-| | | | | `<what the run could reach and should not have; the scan: clean, or each finding and what was done; "in a computer" when it ran there>` | `<path>` |
+| | | | | `<what the run could reach and should not have; the scan: clean, or each finding and what was done; "in a computer" when it ran there>` | `<link, relative to this file>` |
 
 ## Read as its user
 
