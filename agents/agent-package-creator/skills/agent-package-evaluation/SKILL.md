@@ -32,9 +32,9 @@ Never run a test in the user's own app, data or agents. For each run:
 
 1. **Copy the text.** A new folder for the run, outside the home folder, which an agent looking for its skill searches. In it a copy of the run's text as an agent package: `agents/<id>/`, `agent-teams/<id>/`, or `agent-orgs/<id>/` with an `agents/` folder beside it, even an empty one; for a skill alone a small agent that has it. Put in what the text needs: shared members beside it, a skill kept elsewhere under the agent's `skills/`, and files instead of links (`cp -RL`).
 2. **Start** an instance of its own with `start_evaluation_instance`, write the answer into a file in the folder, and put all the agent has to find into `workFolder`, test repositories too: the sandbox can hide what lies elsewhere.
-3. **Run** the agent and speak to it as the user, with [instance.mjs](scripts/instance.mjs): its head says how.
+3. **Run** the agent and speak to it as the user, with [instance.mjs](scripts/instance.mjs). `nodeJsProgram` runs it; its head lists the commands.
 4. **Wait** for the run's own sign that the work is done (a delivered file, a passed review). `wait` tells only that every agent is idle.
-5. **Save and scan** as soon as it ends: put `memoryFolder` and `workFolder` into the artifact workspace, as one archive that no other run can read by a search, and run [scan-transcript.mjs](scripts/scan-transcript.mjs) on `memoryFolder`. Its markers are the folders of the other text, the criteria and the other runs, and the user's data folder.
+5. **Save and scan** as soon as it ends: put `memoryFolder` and `workFolder` into the artifact workspace, as one archive that no other run can read by a search; readable copies wait for section 5. Run [scan-transcript.mjs](scripts/scan-transcript.mjs) on `memoryFolder`. Its markers are the folders of the other text, the criteria and the other runs, and the user's data folder.
 6. **Stop** it with `stop_evaluation_instance`, also when the run failed.
 
 **When no instance can be had,** because the tools are missing or refuse for a reason you can't put right, the evaluation could not run: tell the user the reason.
