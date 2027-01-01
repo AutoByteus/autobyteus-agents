@@ -80,7 +80,7 @@ Don't cut meaning with the words:
 ## 5. Attach skills deliberately
 
 - **One Agent uses it:** put it in `<agent-root>/skills/<skill-name>/SKILL.md` and list the name in that Agent's `skillNames`.
-- **Several Agents use the same behavior:** a standalone skill in a skill source folder.
+- **Several Agents use the same behavior:** a standalone skill in a skill source folder; or, when it is one Agent's own procedure and the others are in the same repository, that Agent's skill, named in the others' `skillNames`.
 - **No procedure to follow:** no skill.
 - **Name:** lowercase with hyphens, for the work it describes; the folder, the frontmatter `name` and the config name are the same.
 

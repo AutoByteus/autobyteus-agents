@@ -34,7 +34,7 @@ agents/<agent-id>/                  (or agent-teams/<team-id>/agents/<agent-id>/
     templates/  references/  scripts/
 ```
 
-The app attaches a skill only when `skillNames` lists it. A skill several agents share lies in a skill source folder, as `<source>/skills/<skill-name>/SKILL.md` or `<source>/<skill-name>/SKILL.md`.
+The app attaches a skill only when `skillNames` lists it. A skill several agents share lies in a skill source folder, as `<source>/skills/<skill-name>/SKILL.md` or `<source>/<skill-name>/SKILL.md`, or stays with the agent it belongs to, when both are in this repository. The others name it in `skillNames`; a second copy of a name is refused, and a symbolic link to the skill folder is ignored.
 
 ## Files a Team shares
 

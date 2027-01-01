@@ -43,6 +43,7 @@ In an agent's session it also runs [`check-analysis.py`](agents/agent-package-cr
 
 | Agent | Purpose |
 | --- | --- |
+| [App Builder](agents/app-builder/agent.md) | Gets an app made for a person who doesn't program: a working starter app at once, a feature list with one yes, every feature built by the Software Engineering Team and put into the same app. |
 | [Agent Package Creator](agents/agent-package-creator/agent.md) | Creates, analyzes, updates, and evaluates skills, Agents, Agent Teams, and Agent Orgs via its bundled `agent-package-quality-check`, `agent-package-creation` and `agent-package-evaluation` skills. |
 | [Chemistry Teaching Assistant](agents/chemistry-teaching-assistant/agent.md) | Prepares chemistry teaching (Gymnasium 7–12) from the curriculum: knowledge points with everything the teacher needs, low-text interactive slides, and an offline library app with lessons, presenter mode, downloads and a click-every-control check. |
 | [Computer Use Operator](agents/computer-use-operator/agent.md) | Completes tasks on the computer: operates websites through the visible browser UI and uses command-line tools, software, and media files. Keeps its per-site and per-tool knowledge in its semantic memory, shared across Projects. Shared by the Marketing and Event Networking teams. |
