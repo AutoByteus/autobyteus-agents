@@ -1,14 +1,14 @@
 // Scans the transcripts of a test run for what can make it invalid.
 //   "<nodeJsProgram>" scan-transcript.mjs FOLDER --allow ROOT [--allow ROOT ...] [--marker TEXT ...]
 //   FOLDER    the run records (every raw_traces*.jsonl in it): the instance's memoryFolder
-//   --allow   a folder that belongs to the run: its workspace, its instance, its copy of the package
+//   --allow   a folder that belongs to the run: its instance, its copy of the package
 //   --marker  a text that never belongs to it: the folder of another run, the user's data folder
 // Findings:
 //   foreign-path     a marker in a tool call or its result, or a path outside the allowed folders in a call
 //   foreign-process  a line of a process list that shows one of these: the agent saw a program that is not its own
 //   resource         out of memory, killed, crashed, no space or a limit, in a command's output or the agent's message
 //   secret           the shape of a key, token or credential; only its kind is printed
-// Paths under system folders and /tmp count only with a marker. Exit 1 when something was found.
+// Paths under system folders, /tmp and the instance's temporary folder count only with a marker. Exit 1 when something was found.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -20,7 +20,7 @@ const allow = options["--allow"].map((root) => path.normalize(root)), markers = 
 if (!folder || !allow.length) { console.error("usage: the head of this file"); process.exit(2); }
 
 const SYSTEM = ["/usr", "/bin", "/sbin", "/lib", "/lib32", "/lib64", "/libx32", "/etc", "/proc", "/sys", "/dev", "/run", "/var", "/boot",
-  "/System", "/Library", "/opt/homebrew", "/private/etc", "/private/var/db", "/tmp"];
+  "/System", "/Library", "/opt/homebrew", "/private/etc", "/private/var/db", "/tmp", ...(path.resolve(folder ?? "").match(/\bei_[0-9a-f]{10}\b/g) ?? []).map((id) => `/private/tmp/${id}`)];
 const READ_TOOLS = new Set(["Read", "read_file", "Grep", "Glob", "NotebookRead", "WebFetch", "read_page", "dom_snapshot", "view", "search_files", "list_directory"]);
 const VIEWERS = new Set(["cat", "head", "tail", "sed", "nl", "grep", "rg", "awk", "less", "more", "jq", "wc", "diff", "git"]);
 const LISTS_PROCESSES = /(?:^|[\s;&|(`$])(?:ps|pgrep|pkill|top|htop|pstree|lsof|fuser|pidof)(?:\s|$)|\/proc\/(?:\d+|self|\*|\$\w+)\/|\bss\s+-\w*p|\bnetstat\s+-\w*p/m;

@@ -1,6 +1,6 @@
 // Runs an agent, Team or Org in an evaluation instance and talks to it as its user does.
 //   "<nodeJsProgram>" instance.mjs <command> --instance <file with the answer of start_evaluation_instance> ...
-//   models --runtime R                       the model IDs R offers: claude_agent_sdk, codex_app_server, antigravity_cli,
+//   models --runtime R                       the models R offers, ID (name): claude_agent_sdk, codex_app_server, antigravity_cli,
 //                                            grok_build, deepseek_harness or autobyteus
 //   run    (--agent ID | --team ID | --org ID) --runtime R --model M --workspace FOLDER     an Org's ID is its folder's name
 //          [--settings JSON]                 model settings, such as {"reasoning_effort":"high"}
@@ -71,11 +71,11 @@ function lastWords(agentRunId) {
 const commands = {
   async models() {
     const runtime = need("runtime");
-    const read = async () => (await gql("query($r:String){providerModelCatalogSnapshots(runtimeKind:$r){ownerProvider{id} llmModels{modelIdentifier}}}", { r: runtime })).providerModelCatalogSnapshots;
+    const read = async () => (await gql("query($r:String){providerModelCatalogSnapshots(runtimeKind:$r){ownerProvider{id} llmModels{modelIdentifier name}}}", { r: runtime })).providerModelCatalogSnapshots;
     for (const { ownerProvider, llmModels } of await read()) {
       if (!llmModels.length) await gql("mutation($p:String!,$r:String!){ensureProviderModelCatalog(providerId:$p,runtimeKind:$r){__typename}}", { p: ownerProvider.id, r: runtime });
     }
-    console.log((await read()).flatMap(({ llmModels }) => llmModels.map((model) => model.modelIdentifier)).join("\n"));
+    console.log((await read()).flatMap(({ llmModels }) => llmModels.map(({ modelIdentifier, name }) => `${modelIdentifier}  (${name})`)).join("\n"));
   },
   async run() {
     const launch = { runtimeKind: need("runtime"), llmModelIdentifier: need("model"), llmConfig: args.settings ? JSON.parse(args.settings) : null,
