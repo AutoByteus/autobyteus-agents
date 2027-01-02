@@ -89,3 +89,6 @@ Coordinator is the entry member; routing lives in each team's `team-config.json`
 | [AutoByteus Org](agent-orgs/autobyteus-org/org.md) | Mounts the shared Product, Software Engineering, and Marketing Teams; owns cross-team routes in its [org-config.json](agent-orgs/autobyteus-org/org-config.json). |
 | [Northstar Operating Company](agent-orgs/northstar-operating-company/org.md) | Fictional B2B SaaS simulation: executive team (CEO, Chief of Staff, CTO, CPO, CMO, CRO, COO, CFO, Chief People Officer) plus Org-mounted Engineering, Product, Marketing, Revenue, Operations, and Finance & People teams. |
 
+## License
+
+These agent packages are available under the [GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only), or under a commercial license for closed-source products. [LICENSING.md](LICENSING.md) explains what that means for agent packages, lists the third-party material that keeps its own license, and names the contact for a commercial license.
