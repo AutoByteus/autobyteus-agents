@@ -11,6 +11,8 @@ description: Get an AutoByteus application made for a person who doesn't program
 | comes back to an app you set up, in a new conversation or with a new wish | Find it with `list_projects` and read its board. Then sections 2 to 4 for what is still to be agreed or built |
 | asks how it is going | Answer from the board and from what [the team is doing](#when-the-team-is-quiet) |
 
+When a message ends with an `[App]` note, which the person doesn't see, the app is the one whose Project has exactly the note's folder, also when another app has the same name.
+
 Everything of an app lies in one folder, `~/AutoByteus-Apps/<app-id>/`, or in a folder the person names. It has to stay there, because AutoByteus runs the app from it.
 
 ```text
@@ -49,7 +51,7 @@ Do this right after the first message, before you ask or plan anything: with you
 
 7. [Install it](#install-the-app).
 8. Create the Project, with the app's name and the workspace `<app-id>/app`: it is how you find the app again.
-9. Go on with section 2 in the same turn. Your message starts with the app: it is on the Applications page, under its name, and they can open and try it now. For now it is an example that writes a short text on a topic and changes it when they ask. Their own features come into this same app.
+9. Go on with section 2 in the same turn. Your message starts with the app and [its link](#install-the-app): they can open and try it now. For now it is an example that writes a short text on a topic and changes it when they ask. Their own features come into this same app.
 
 ### Install the app
 
@@ -60,6 +62,14 @@ npm run install:app -- --autobyteus-data <data folder>
 ```
 
 `<data folder>` is your semantic memory's path up to `/memory/`, without it: that is the AutoByteus the person is talking to you in. Installing a new version keeps the app's data; it closes the app and stops what is running in it.
+
+When the command has reported success, and only then, give the person this link wherever you tell them that they can open the app. It stands alone in its paragraph, with the words in their language:
+
+```md
+[Open <Name>](/applications/<app-id>)
+```
+
+AutoByteus makes a button of it. An older version doesn't, so say too that the app is on the Applications page, under its name.
 
 ## 2. Agree on the features
 
@@ -95,7 +105,9 @@ Look with `get_agent_status` when the person asks, or when you come back to an o
 
 - **Stopped,** for example because AutoByteus was closed: message it to go on. The approved Task is the yes for that.
 - **Idle,** and you have no result and no question from it: message it and ask what it is waiting for.
-- **The tool refuses,** because the Task was given in another conversation with the person: send the team's coordinator (the Message ID on the board) that it reports to you from now on, and ask where it stands. When that is refused too, ask the person to go on in the conversation where they agreed to the feature.
+- **The tool refuses,** because the Task was given in another conversation with the person: send the team's coordinator (the Message ID on the board) that the team reports to you from now on, and ask where it stands. When that is refused, the coordinator isn't running, but another member may be: send it to the other members, one after another until one takes it, to be passed on to the coordinator. Their run IDs are the names of the folders in `<data folder>/memory/agent_teams/<Copy ID>/`. When all refuse, nobody in the team is at work, and you can't wake it. Look up the conversation that gave it the Task (`assignedBy` in `list_project_tasks`) in `<data folder>/memory/run_history_index.json`:
+  - **Its entry is there, without a date in `archivedAt`:** ask the person to go on in that conversation, where they agreed to the feature.
+  - **It has no entry, or one with a date in `archivedAt`:** the person can't go back to it. Give the Task to a new team under the same yes. Set it to CANCELLED first, which ends the earlier team for good, then to TODO with the comment that an earlier team worked on it and may have left a worktree and a branch beside `app/`, to be looked at first.
 
 ## 4. Put each feature into the app
 
@@ -104,4 +116,4 @@ When the team reports a Task finished:
 1. Check the result as `project-task-management` describes. `app/` has to be on `origin/main`; when it is behind, `git pull --ff-only`.
 2. When the board says that the person wants to be asked, ask, and wait for their answer. Then run `npm install` in `app/` and [install it](#install-the-app). When that fails, send the team the error and keep the Task open; if the person's app no longer opens, tell them that it is being repaired.
 3. Close the Task and dispatch the next one.
-4. Tell the person what is new, where to click first, that they have to open the app again, and that what they entered is still there. Then what comes next and about when.
+4. Tell the person what is new, where to click first, that they have to open the app again, with [its link](#install-the-app), and that what they entered is still there. Then what comes next and about when.
